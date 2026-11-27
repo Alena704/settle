@@ -1,11 +1,15 @@
 import { test, expect } from "@playwright/test";
-test("стартовый экран и запрос к серверу доступны без ключей", async ({
-  page,
-}) => {
+
+test("экран Settle и API-маршрут доступны", async ({ page }) => {
   await page.goto("/");
-  await expect(
-    page.getByRole("heading", { name: "Мой цифровой продукт" }),
-  ).toBeVisible();
-  await page.getByRole("link", { name: "Проверить серверный маршрут" }).click();
+
+  await expect(page.getByText("Ваш помощник для комфортного заселения")).toBeVisible();
+  await expect(page.getByRole("tab", { name: "Вход" })).toBeVisible();
+  await expect(page.getByPlaceholder("Электронная почта")).toBeVisible();
+  await expect(page.getByPlaceholder("Пароль")).toBeVisible();
+
+  const response = await page.goto("/api/health");
+  expect(response.ok()).toBeTruthy();
   await expect(page.locator("body")).toContainText('"ok":true');
+  await expect(page.locator("body")).toContainText('"layer":"server"');
 });
