@@ -14,7 +14,7 @@ export function CourseCard({
   return (
     <article
       className={cn(
-        "rounded-card border border-line bg-surface shadow-card",
+        "border border-line bg-surface",
         compact ? "p-4" : "p-6",
       )}
     >
