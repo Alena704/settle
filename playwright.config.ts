@@ -20,9 +20,9 @@ export default defineConfig({
     env: {
       COURSE_DEMO: "true",
       LLM_MODE: "fixture",
-      // Public, non-secret placeholders let unauthenticated smoke tests start in CI.
-      NEXT_PUBLIC_SUPABASE_URL: "https://ci-placeholder.supabase.co",
-      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_ci_placeholder",
+      // Use the local project's Supabase settings when provided; placeholders keep CI smoke tests bootable.
+      NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://ci-placeholder.supabase.co",
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "sb_publishable_ci_placeholder",
     },
   },
 });

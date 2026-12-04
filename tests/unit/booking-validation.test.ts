@@ -20,6 +20,23 @@ describe("server-side booking validation", () => {
     if (result.ok) expect(result.value.currency).toBe("RUB");
   });
 
+  it("accepts ordinary decimal currency values without floating-point false rejections", () => {
+    const form = validForm();
+    form.set("total_amount", "0.29");
+    form.set("paid_amount", ".29");
+    expect(validateBookingForm(form).ok).toBe(true);
+  });
+
+  it("rejects values with more than two decimal places and amounts above NUMERIC(12,2)'s range", () => {
+    const overprecise = validForm();
+    overprecise.set("paid_amount", "1.001");
+    expect(validateBookingForm(overprecise).ok).toBe(false);
+
+    const tooLarge = validForm();
+    tooLarge.set("total_amount", "10000000000");
+    expect(validateBookingForm(tooLarge).ok).toBe(false);
+  });
+
   it("rejects checkout on or before check-in", () => {
     const form = validForm();
     form.set("check_out", "2027-01-10");
@@ -40,5 +57,18 @@ describe("server-side booking validation", () => {
     const form = validForm();
     form.set("guest_count", "13");
     expect(validateBookingForm(form).ok).toBe(false);
+  });
+
+  it("accepts floor boundaries and rejects values outside the database constraint", () => {
+    for (const floor of ["-20", "300"]) {
+      const form = validForm();
+      form.set("floor", floor);
+      expect(validateBookingForm(form).ok).toBe(true);
+    }
+    for (const floor of ["-21", "301"]) {
+      const form = validForm();
+      form.set("floor", floor);
+      expect(validateBookingForm(form).ok).toBe(false);
+    }
   });
 });

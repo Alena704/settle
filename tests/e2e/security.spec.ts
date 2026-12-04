@@ -7,9 +7,38 @@ const adminPassword = process.env.SETTLE_E2E_ADMIN_PASSWORD;
 const guestPassword = process.env.SETTLE_E2E_GUEST_PASSWORD;
 const accountsAvailable = Boolean(supabaseUrl && publishableKey && adminPassword && guestPassword);
 
+type ApiResult = { status: number; body: any };
+
+function recordEvidence(evidence: Record<string, unknown>, key: string, value: unknown) {
+  evidence[key] = value;
+  console.info(`SUPABASE_API_EVIDENCE ${key}=${JSON.stringify(value)}`);
+}
+
+async function apiRequest(path: string, token?: string, method = "GET", body?: unknown): Promise<ApiResult> {
+  const headers: Record<string, string> = { apikey: publishableKey! };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  if (body !== undefined) {
+    headers["Content-Type"] = "application/json";
+    headers.Prefer = "return=representation";
+  }
+  const response = await fetch(`${supabaseUrl}${path}`, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
+  let responseBody: any = null;
+  try {
+    responseBody = await response.json();
+  } catch {
+    // Keep an empty/non-JSON response as null in the redacted evidence.
+  }
+  return { status: response.status, body: responseBody };
+}
+
 test("Supabase RLS, roles, constraints, and admin CRUD", async () => {
   test.skip(!accountsAvailable, "Установите SETTLE_E2E_ADMIN_PASSWORD и SETTLE_E2E_GUEST_PASSWORD для интеграционной проверки без хранения паролей в проекте.");
 
+  const evidence: Record<string, unknown> = {};
   const anonymous = createClient(supabaseUrl!, publishableKey!, { auth: { persistSession: false, autoRefreshToken: false } });
   const admin = createClient(supabaseUrl!, publishableKey!, { auth: { persistSession: false, autoRefreshToken: false } });
   const guest = createClient(supabaseUrl!, publishableKey!, { auth: { persistSession: false, autoRefreshToken: false } });
@@ -20,19 +49,36 @@ test("Supabase RLS, roles, constraints, and admin CRUD", async () => {
   if (adminSignInError || !adminSession.user) throw new Error("Admin test account could not sign in.");
   const { data: guestSession, error: guestSignInError } = await guest.auth.signInWithPassword({ email: "guest@settle.example", password: guestPassword! });
   if (guestSignInError || !guestSession.user) throw new Error("Guest test account could not sign in.");
+  const adminToken = adminSession.session?.access_token;
+  const guestToken = guestSession.session?.access_token;
+  if (!adminToken || !guestToken) throw new Error("Test accounts did not return user sessions.");
   const adminId = adminSession.user.id;
   const guestId = guestSession.user.id;
 
   let createdIds: string[] = [];
   let originalMetadata: Record<string, unknown> | null = null;
+  let shouldRestoreMetadata = false;
   const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   try {
     expect(guestSession.user.app_metadata?.role).toBe("guest");
+
+    const anonymousApi = await apiRequest("/rest/v1/bookings?select=id&limit=1");
+    recordEvidence(evidence, "anonymous", { http: anonymousApi.status, code: anonymousApi.body?.code ?? null });
+    expect(anonymousApi.status).toBe(401);
+    expect(anonymousApi.body?.code).toBe("42501");
+
     originalMetadata = guestSession.user.user_metadata ?? {};
-    const { data: attemptedRole, error: metadataError } = await guest.auth.updateUser({ data: { ...originalMetadata, role: "admin" } });
-    expect(metadataError).toBeNull();
-    expect(attemptedRole.user?.app_metadata?.role).toBe("guest");
-    await guest.auth.updateUser({ data: originalMetadata });
+    shouldRestoreMetadata = true;
+    const editableMetadataAttempt = await apiRequest("/auth/v1/user", guestToken, "PUT", { data: { ...originalMetadata, role: "admin" } });
+    const editableMetadataAfter = await apiRequest("/auth/v1/user", guestToken);
+    recordEvidence(evidence, "userMetadataRoleAttempt", {
+      http: editableMetadataAttempt.status,
+      userMetadataRoleAfter: editableMetadataAfter.body?.user_metadata?.role ?? null,
+      appRoleAfter: editableMetadataAfter.body?.app_metadata?.role ?? null,
+    });
+    expect(editableMetadataAttempt.status).toBe(200);
+    expect(editableMetadataAfter.body?.user_metadata?.role).toBe("admin");
+    expect(editableMetadataAfter.body?.app_metadata?.role).toBe("guest");
 
     const { data: hotelRows, error: hotelError } = await admin.from("hotels").select("id").limit(1);
     expect(hotelError).toBeNull();
@@ -52,6 +98,22 @@ test("Supabase RLS, roles, constraints, and admin CRUD", async () => {
     expect(insertError).toBeNull();
     const fixtureId = inserted!.id as string;
     createdIds.push(fixtureId);
+
+    const foreignRead = await apiRequest(`/rest/v1/bookings?select=id&id=eq.${fixtureId}`, guestToken);
+    recordEvidence(evidence, "foreignBookingRead", { http: foreignRead.status, rows: Array.isArray(foreignRead.body) ? foreignRead.body.length : null });
+    expect(foreignRead.status).toBe(200);
+    expect(Array.isArray(foreignRead.body) && foreignRead.body.length).toBe(0);
+
+    const foreignUpdate = await apiRequest(`/rest/v1/bookings?id=eq.${fixtureId}`, guestToken, "PATCH", { room_type: "Гостевое изменение запрещено" });
+    const unchangedRow = await apiRequest(`/rest/v1/bookings?select=room_type&id=eq.${fixtureId}`, adminToken);
+    recordEvidence(evidence, "foreignBookingUpdate", {
+      http: foreignUpdate.status,
+      returnedRows: Array.isArray(foreignUpdate.body) ? foreignUpdate.body.length : null,
+      originalValueUnchanged: unchangedRow.body?.[0]?.room_type === basePayload.room_type,
+    });
+    expect(foreignUpdate.status).toBe(200);
+    expect(Array.isArray(foreignUpdate.body) && foreignUpdate.body.length).toBe(0);
+    expect(unchangedRow.body?.[0]?.room_type).toBe(basePayload.room_type);
 
     const { data: guestRows, error: guestReadError } = await guest.from("bookings").select("id,guest_id");
     expect(guestReadError).toBeNull();
@@ -74,15 +136,38 @@ test("Supabase RLS, roles, constraints, and admin CRUD", async () => {
 
     const { error: invalidDateError } = await admin.from("bookings").insert({ ...basePayload, external_booking_id: `${suffix}-invalid`, check_out: basePayload.check_in });
     expect(invalidDateError?.code).toBe("23514");
+
+    const invalidPayloads = [
+      { name: "floor", values: { floor: 301 } },
+      { name: "decimalScale", values: { paid_amount: 1.001 } },
+      { name: "amountRange", values: { total_amount: 10_000_000_000 } },
+    ];
+    for (const [index, invalid] of invalidPayloads.entries()) {
+      const result = await apiRequest("/rest/v1/bookings", adminToken, "POST", {
+        ...basePayload,
+        external_booking_id: `${suffix}-invalid-${index}`,
+        ...invalid.values,
+      });
+      if (result.status >= 200 && result.status < 300) {
+        const insertedRows = Array.isArray(result.body) ? result.body : result.body?.id ? [result.body] : [];
+        createdIds.push(...insertedRows.map((row: { id: string }) => row.id));
+      }
+      recordEvidence(evidence, `invalid_${invalid.name}`, { http: result.status, code: result.body?.code ?? null });
+      expect(result.status).toBe(400);
+      expect(result.body?.code).toBe("23514");
+    }
+
     const { error: updateError } = await admin.from("bookings").update({ room_type: "Обновлённый тестовый номер" }).eq("id", fixtureId);
     expect(updateError).toBeNull();
     const { error: duplicateError } = await admin.from("bookings").insert(basePayload);
     expect(duplicateError?.code).toBe("23505");
   } finally {
-    if (originalMetadata) await guest.auth.updateUser({ data: originalMetadata });
+    if (originalMetadata && shouldRestoreMetadata) await guest.auth.updateUser({ data: originalMetadata });
     const { data: fixtures } = await admin.from("bookings").select("id")
       .eq("external_source", "settle-e2e").in("external_booking_id", [suffix, `${suffix}-guest`]);
     const fixtureIds = [...createdIds, ...(fixtures ?? []).map((row) => row.id as string)];
     if (fixtureIds.length) await admin.from("bookings").delete().in("id", [...new Set(fixtureIds)]);
   }
+
+  console.info(`SUPABASE_API_EVIDENCE=${JSON.stringify(evidence)}`);
 });

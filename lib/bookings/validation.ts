@@ -23,6 +23,8 @@ export type ValidationResult =
   | { ok: true; value: BookingInput }
   | { ok: false; error: string };
 
+const MAX_AMOUNT = 9_999_999_999.99;
+
 function value(form: FormData, key: string): string {
   return String(form.get(key) ?? "").trim();
 }
@@ -31,6 +33,12 @@ function validDate(input: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(input)) return false;
   const date = new Date(`${input}T00:00:00Z`);
   return !Number.isNaN(date.valueOf()) && date.toISOString().slice(0, 10) === input;
+}
+
+function parseMoneyAmount(input: string): number | null {
+  if (!/^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/.test(input)) return null;
+  const amount = Number(input);
+  return Number.isFinite(amount) ? amount : null;
 }
 
 export function validateBookingForm(form: FormData): ValidationResult {
@@ -61,17 +69,14 @@ export function validateBookingForm(form: FormData): ValidationResult {
   }
 
   const guest_count = Number(guestCountValue);
-  const total_amount = Number(totalValue);
-  const paid_amount = Number(paidValue);
+  const total_amount = parseMoneyAmount(totalValue);
+  const paid_amount = parseMoneyAmount(paidValue);
   const floor = floorValue === "" ? null : Number(floorValue);
   if (!Number.isInteger(guest_count) || guest_count < 1 || guest_count > 12) {
     return { ok: false, error: "Количество гостей должно быть от 1 до 12." };
   }
-  if (!Number.isFinite(total_amount) || total_amount <= 0 || !Number.isFinite(paid_amount) || paid_amount < 0 || paid_amount > total_amount) {
+  if (total_amount === null || paid_amount === null || total_amount <= 0 || paid_amount < 0 || total_amount > MAX_AMOUNT || paid_amount > MAX_AMOUNT || paid_amount > total_amount) {
     return { ok: false, error: "Проверьте стоимость и оплаченную сумму." };
-  }
-  if (Math.round(total_amount * 100) !== total_amount * 100 || Math.round(paid_amount * 100) !== paid_amount * 100) {
-    return { ok: false, error: "Суммы могут содержать не более двух знаков после запятой." };
   }
   if (floor !== null && (!Number.isInteger(floor) || floor < -20 || floor > 300)) {
     return { ok: false, error: "Укажите корректный этаж." };

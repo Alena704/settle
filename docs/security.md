@@ -26,7 +26,49 @@
 
 ## Прямые проверки после применения миграции
 
-Ниже — сценарии для Supabase REST API или SQL Editor с корректно установленными ролью PostgreSQL и JWT claims. Ожидаемые результаты описывают политики, но не заменяют фактический прогон.
+Ниже — воспроизводимые запросы к Supabase API. Переменные `$GUEST_JWT`, `$ADMIN_JWT` и `$FOREIGN_BOOKING_ID` задаются локально; токены и ID не вставляйте в документацию или чат. `Prefer: return=representation` позволяет видеть строки, реально затронутые записью.
+
+```bash
+# Анонимное чтение (только publishable key, без Authorization)
+curl -i "$SUPABASE_URL/rest/v1/bookings?select=id&limit=1" \
+  -H "apikey: $SUPABASE_PUBLISHABLE_KEY"
+
+# Чтение чужой записи гостем
+curl -i "$SUPABASE_URL/rest/v1/bookings?select=id&id=eq.$FOREIGN_BOOKING_ID" \
+  -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Authorization: Bearer $GUEST_JWT"
+
+# Изменение чужой записи гостем; ответ показывает затронутые строки
+curl -i -X PATCH "$SUPABASE_URL/rest/v1/bookings?id=eq.$FOREIGN_BOOKING_ID" \
+  -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Authorization: Bearer $GUEST_JWT" \
+  -H 'Content-Type: application/json' -H 'Prefer: return=representation' \
+  --data '{"room_type":"Проверка запрета изменения"}'
+
+# Попытка записать admin в изменяемые user_metadata гостя.
+# Затем GET /auth/v1/user показывает, что app_metadata.role остаётся guest.
+curl -i -X PUT "$SUPABASE_URL/auth/v1/user" \
+  -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Authorization: Bearer $GUEST_JWT" \
+  -H 'Content-Type: application/json' --data '{"data":{"role":"admin"}}'
+
+# Некорректные данные напрямую через REST API (подставьте существующие UUID отеля/профиля)
+curl -i -X POST "$SUPABASE_URL/rest/v1/bookings" \
+  -H "apikey: $SUPABASE_PUBLISHABLE_KEY" -H "Authorization: Bearer $ADMIN_JWT" \
+  -H 'Content-Type: application/json' -H 'Prefer: return=representation' \
+  --data '{"guest_id":"<GUEST_UUID>","hotel_id":"<HOTEL_UUID>","external_source":"audit","external_booking_id":"<UNIQUE_ID>","check_in":"2027-01-10","check_out":"2027-01-12","room_type":"Проверочный номер","guest_count":1,"total_amount":1000,"paid_amount":0,"currency":"RUB","floor":301}'
+```
+
+Фактические ответы получены 4 декабря 2026 автоматизированным тестом `tests/e2e/security.spec.ts` с тестовыми аккаунтами. Ниже приведена только безопасная проекция ответов; значения токенов, аккаунтов и UUID не сохранялись.
+
+| Запрос | Фактический HTTP и тело/эффект |
+| --- | --- |
+| Анонимный `GET /rest/v1/bookings` | `401`, JSON `{"code":"42501"}` |
+| Гостевой `GET` по ID чужого бронирования | `200`, тело `[]` |
+| Гостевой `PATCH` чужого бронирования с `return=representation` | `200`, тело `[]`; последующее чтение администратором подтвердило, что исходное значение не изменилось |
+| `PUT /auth/v1/user` с `user_metadata.role=admin`, затем чтение пользователя | `200`; `user_metadata.role` стал `admin`, доверенный `app_metadata.role` остался `guest` |
+| `POST /rest/v1/bookings` с `floor=301` | `400`, JSON-код `23514` |
+| Такой же `POST` с `paid_amount=1.001` | `400`, JSON-код `23514` |
+| Такой же `POST` с `total_amount=10000000000` | `400`, JSON-код `23514` |
+
+Проверка самоназначения показывает, что редактирование пользовательских метаданных возможно, но само по себе не меняет доверенную роль. Попытка передать `app_metadata` через обычный `/auth/v1/user` в тесте не выполнялась; назначение роли остаётся только серверной административной операцией.
 
 | Проверка | Ожидаемый результат |
 | --- | --- |
@@ -54,20 +96,20 @@
 
 ## Статус проверок — 4 декабря 2026
 
-Схема и политики, по сообщению владельца проекта, применены в Supabase. В финальном локальном прогоне пользователя все три E2E-сценария прошли. Этот результат подтверждает прохождение тестовых сценариев приложения и RLS, но сам по себе не является независимой проверкой содержимого удалённой схемы.
+Схема и политики применены в Supabase. 4 декабря 2026 повторно выполнен полный локальный E2E-прогон с тестовыми аккаунтами: все три сценария прошли. `security.spec.ts` обращается к Supabase API с пользовательскими JWT и проверяет фактические ответы, а не только SQL Editor.
 
 | Проверка | Результат |
 | --- | --- |
 | Анонимный прямой запрос `GET /rest/v1/bookings` | HTTP 401, код PostgREST `42501`, строки не возвращены; анонимное чтение закрыто |
-| Вход гостя и администратора, перенаправление по роли, административный CRUD и переход к списку после удаления | E2E `tests/e2e/auth-admin.spec.ts` пройден локально пользователем; сценарий проверяет URL списка и исчезновение удалённой записи |
-| RLS, роли, запрет гостю менять бронирования, ограничения и административные операции | E2E `tests/e2e/security.spec.ts` пройден локально пользователем |
-| Главный экран и `/api/health` | E2E `tests/e2e/start.spec.ts` пройден локально пользователем |
-| Совокупный E2E-прогон | Финальный прогон пользователя: 3 пройдены, ошибок нет, Chromium |
-| Серверная валидация | Unit-тесты в `tests/unit/booking-validation.test.ts` ранее пройдены; E2E security также прошёл проверки ограничений, перечисленные выше |
+| Вход гостя и администратора, перенаправление по роли, административный CRUD и переход к списку после удаления | `tests/e2e/auth-admin.spec.ts` — пройдено в Chromium; проверены URL списка, создание, изменение, удаление и отсутствие удалённой записи |
+| RLS, роли, запрет гостю менять бронирования, ограничения и административные операции | `tests/e2e/security.spec.ts` — пройдено; прямые API-ответы приведены выше |
+| Главный экран и `/api/health` | `tests/e2e/start.spec.ts` — пройдено в Chromium |
+| Совокупный E2E-прогон | `CI=1 npm run test:e2e`: 3 пройдены, ошибок нет, Chromium |
+| Серверная валидация | `npm test` и прямые API-проверки ограничений — пройдены |
 | Фото отелей на `/bookings` | Safari и Chromium визуально проверены: фото заполняет контейнер `object-fit: cover`, края и кнопка находятся внутри карточки; экран деталей проверен в Safari |
 | `.env.local`, отчёты и трассы Playwright | `.env.local` и содержимое `test-results/` игнорируются Git; проверено через `git check-ignore`, эти файлы не отслеживаются |
-| Gitleaks по доступной Git-истории | В предыдущей проверке Gitleaks 8.30.1 с маскированием были просканированы все 5 доступных на тот момент коммитов; совпадений не найдено. После подготовки текущих коммитов историю следует проверить повторно |
-| Финальный просмотр изменений для Git | Изменённые и новые файлы проверены на приватные ключи, токены, JWT и непустые значения ключей окружения; действующих секретов не обнаружено. Пароль Wi-Fi в seed — синтетическое тестовое поле. Gitleaks и Homebrew в текущей среде недоступны, поэтому финальное сканирование Gitleaks этой версии истории не выполнялось |
+| Gitleaks по доступной Git-истории | Gitleaks 8.30.1 из официального релиза; SHA-256 архива проверен по опубликованному файлу контрольных сумм. `gitleaks git --log-opts="--all --full-history" --redact .` завершился без срабатываний. Отчёт: [`docs/security/gitleaks-history-2026-12-04.json`](security/gitleaks-history-2026-12-04.json) |
+| Изменения рабочей копии | Исторический отчёт выше не включает незакоммиченные правки. Дополнительное сканирование всей рабочей папки нашло 14 совпадений только в игнорируемых `.env.local` и `.next/`: локальные значения окружения и автоматически созданные Next.js ключи runtime. Эти файлы не отслеживаются Git и исключены `.gitignore`; совпадений в файлах проекта не найдено |
 | Локальные и временные файлы | `.env.local`, `.next/`, `test-results/` и `playwright-report/` исключены правилами `.gitignore`; они не отслеживаются Git |
 
 ### Покрытие требований документацией
@@ -81,7 +123,7 @@
 | Секреты | `README.md`, этот документ, `.gitignore`, `.env.example` | Описаны правила хранения, проверены история и текущее дерево с маскированием; локальные секреты не отслеживаются |
 | Ограничения агента | `CLAUDE.md`, раздел «Ограничения агента» | Зафиксированы запрет гостевого CRUD, самоназначения admin, отключения RLS и применения `service_role` в обычных операциях |
 
-Homebrew в среде отсутствует. Для установки Gitleaks на этом Mac используйте Homebrew после его установки либо скачайте бинарный файл для Apple Silicon со страницы [официальных релизов Gitleaks](https://github.com/gitleaks/gitleaks/releases), проверив файл контрольных сумм. Команда аудита:
+Gitleaks 8.30.1 для Apple Silicon был загружен из [официального релиза](https://github.com/gitleaks/gitleaks/releases/tag/v8.30.1); SHA-256 архива совпал с опубликованным файлом контрольных сумм. Команда аудита:
 
 ```bash
 gitleaks git --log-opts="--all --full-history" --redact .
@@ -124,7 +166,7 @@ ROLLBACK;
 
 ```sql
 BEGIN;
-SELECT set_config('settle.kt3.source', 'kt3-' || gen_random_uuid()::text, true);
+SELECT set_config('settle.audit.source', 'audit-' || gen_random_uuid()::text, true);
 SELECT set_config('request.jwt.claim.sub', '<ADMIN_USER_UUID>', true);
 SELECT set_config('request.jwt.claim.role', 'authenticated', true);
 SELECT set_config(
@@ -138,15 +180,15 @@ SET LOCAL ROLE authenticated;
 INSERT INTO public.bookings
   (guest_id, hotel_id, external_source, external_booking_id, check_in, check_out,
    room_type, total_amount, paid_amount, currency)
-SELECT auth.uid(), h.id, current_setting('settle.kt3.source'), gen_random_uuid()::text,
-       current_date + 30, current_date + 32, 'KT-3 временный номер', 1000, 0, 'RUB'
+SELECT auth.uid(), h.id, current_setting('settle.audit.source'), gen_random_uuid()::text,
+       current_date + 30, current_date + 32, 'Временный проверочный номер', 1000, 0, 'RUB'
 FROM public.hotels AS h ORDER BY h.id LIMIT 1
 RETURNING id, external_source;
 
-UPDATE public.bookings SET room_type = 'KT-3 обновлённый номер'
-WHERE external_source = current_setting('settle.kt3.source') RETURNING id;
+UPDATE public.bookings SET room_type = 'Проверочный номер обновлён'
+WHERE external_source = current_setting('settle.audit.source') RETURNING id;
 DELETE FROM public.bookings
-WHERE external_source = current_setting('settle.kt3.source') RETURNING id;
+WHERE external_source = current_setting('settle.audit.source') RETURNING id;
 ROLLBACK;
 ```
 
@@ -156,9 +198,9 @@ ROLLBACK;
 
 ```sql
 BEGIN;
-SELECT set_config('settle.kt3.source', 'kt3-guest-' || gen_random_uuid()::text, true);
-SELECT set_config('settle.kt3.hotel_id', (SELECT id::text FROM public.hotels LIMIT 1), true);
-SELECT set_config('settle.kt3.target_id', coalesce((
+SELECT set_config('settle.audit.source', 'audit-guest-' || gen_random_uuid()::text, true);
+SELECT set_config('settle.audit.hotel_id', (SELECT id::text FROM public.hotels LIMIT 1), true);
+SELECT set_config('settle.audit.target_id', coalesce((
   SELECT id::text FROM public.bookings WHERE guest_id = '<GUEST_USER_UUID>' LIMIT 1
 ), ''), true);
 SELECT set_config('request.jwt.claim.sub', '<GUEST_USER_UUID>', true);
@@ -174,15 +216,15 @@ SET LOCAL ROLE authenticated;
 SELECT current_user, auth.uid(), auth.jwt() -> 'app_metadata' ->> 'role';
 SELECT id, guest_id FROM public.bookings;
 UPDATE public.bookings SET room_type = room_type
-WHERE id = nullif(current_setting('settle.kt3.target_id'), '')::uuid RETURNING id;
+WHERE id = nullif(current_setting('settle.audit.target_id'), '')::uuid RETURNING id;
 DELETE FROM public.bookings
-WHERE id = nullif(current_setting('settle.kt3.target_id'), '')::uuid RETURNING id;
+WHERE id = nullif(current_setting('settle.audit.target_id'), '')::uuid RETURNING id;
 INSERT INTO public.bookings
   (guest_id, hotel_id, external_source, external_booking_id, check_in, check_out,
    room_type, total_amount, paid_amount, currency)
 VALUES
-  (auth.uid(), current_setting('settle.kt3.hotel_id')::uuid,
-   current_setting('settle.kt3.source'), gen_random_uuid()::text,
-   current_date + 30, current_date + 32, 'KT-3 guest write check', 1000, 0, 'RUB');
+  (auth.uid(), current_setting('settle.audit.hotel_id')::uuid,
+   current_setting('settle.audit.source'), gen_random_uuid()::text,
+   current_date + 30, current_date + 32, 'Проверка записи гостем', 1000, 0, 'RUB');
 ROLLBACK;
 ```
