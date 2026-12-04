@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
+import { createClient } from "@/lib/supabase/client";
 
 type AuthMode = "login" | "signup";
 type Provider = "apple" | "google" | "vk";
@@ -63,8 +64,8 @@ function TextField({
         placeholder={field.label}
         autoComplete={field.autoComplete}
         required
-        minLength={kind === "password" ? 8 : undefined}
-        pattern={kind === "password" ? "(?=.*[A-Za-zА-Яа-яЁё])(?=.*[0-9]).{8,}" : undefined}
+        minLength={kind === "password" && mode === "signup" ? 8 : undefined}
+        pattern={kind === "password" && mode === "signup" ? "(?=.*[A-Za-zА-Яа-яЁё])(?=.*[0-9]).{8,}" : undefined}
         aria-describedby={kind === "password" && mode === "signup" ? "password-hint" : undefined}
       />
       {kind === "password" && onToggleVisibility && (
@@ -103,9 +104,61 @@ function SocialSignIn() {
 export default function Home() {
   const [mode, setMode] = useState<AuthMode>("login");
   const [passwordVisible, setPasswordVisible] = useState(false);
+  const [message, setMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setMessage("");
+    setIsSubmitting(true);
+    const formData = new FormData(event.currentTarget);
+    const supabase = createClient();
+
+    try {
+      if (mode === "login") {
+        const { data, error } = await supabase.auth.signInWithPassword({
+          email: String(formData.get("email") ?? "").trim(),
+          password: String(formData.get("password") ?? ""),
+        });
+        if (error) throw error;
+        window.location.replace(data.user.app_metadata?.role === "admin" ? "/admin/bookings" : "/bookings");
+      } else {
+        const { data, error } = await supabase.auth.signUp({
+          email: String(formData.get("email") ?? "").trim(),
+          password: String(formData.get("password") ?? ""),
+          options: { data: { full_name: String(formData.get("name") ?? "").trim() } },
+        });
+        if (error) throw error;
+        if (data.session) {
+          window.location.replace("/bookings");
+        } else {
+          setMessage("Аккаунт создан. Проверьте почту и подтвердите адрес, чтобы войти.");
+        }
+      }
+    } catch (error) {
+      const description = error instanceof Error ? error.message : "Не удалось выполнить запрос.";
+      setMessage(description === "Invalid login credentials" ? "Неверная почта или пароль." : description);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }
+
+  async function handlePasswordRecovery() {
+    const email = document.querySelector<HTMLInputElement>('input[name="email"]')?.value.trim();
+    if (!email) {
+      setMessage("Сначала укажите электронную почту.");
+      return;
+    }
+    setIsSubmitting(true);
+    setMessage("");
+    try {
+      const { error } = await createClient().auth.resetPasswordForEmail(email);
+      setMessage(error ? error.message : "Если адрес зарегистрирован, на него отправлена ссылка для восстановления.");
+    } catch {
+      setMessage("Не удалось отправить ссылку. Попробуйте позже.");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -127,24 +180,25 @@ export default function Home() {
           <section className="login-content" aria-label="Вход в Settle">
             <div className="auth-tabs" role="tablist" aria-label="Выберите форму">
               <button className="auth-tab active" type="button" role="tab" aria-selected="true">Вход</button>
-              <button className="auth-tab" type="button" role="tab" aria-selected="false" onClick={() => setMode("signup")}>Регистрация</button>
+              <button className="auth-tab" type="button" role="tab" aria-selected="false" onClick={() => { setMessage(""); setMode("signup"); }}>Регистрация</button>
             </div>
             <form className="login-form" onSubmit={handleSubmit}>
               <div className="login-fields">
                 <TextField kind="email" mode={mode} />
                 <TextField kind="password" mode={mode} visible={passwordVisible} onToggleVisibility={() => setPasswordVisible(!passwordVisible)} />
               </div>
-              <button className="forgot-password" type="button">Забыли пароль?</button>
-              <Button className="auth-submit login-submit" type="submit">
+              <button className="forgot-password" type="button" onClick={handlePasswordRecovery} disabled={isSubmitting}>Забыли пароль?</button>
+              <Button className="auth-submit login-submit" type="submit" disabled={isSubmitting}>
                 <Image src="/assets/auth/arrow-right.svg" alt="" width={24} height={24} />
                 <span>Войти</span>
               </Button>
             </form>
+            <p className="auth-feedback" role="status" aria-live="polite">{message}</p>
           </section>
         </>
       ) : (
         <>
-          <button className="back-button" type="button" aria-label="Назад ко входу" onClick={() => setMode("login")}>
+          <button className="back-button" type="button" aria-label="Назад ко входу" onClick={() => { setMessage(""); setMode("login"); }}>
             <Image src="/assets/auth/back-arrow.svg" alt="" width={32} height={32} />
           </button>
           <BrandLockup login={false} />
@@ -155,11 +209,12 @@ export default function Home() {
               <TextField kind="password" mode={mode} visible={passwordVisible} onToggleVisibility={() => setPasswordVisible(!passwordVisible)} />
             </div>
             <p className="password-hint" id="password-hint">Минимум 8 символов, включая буквы и цифры</p>
-            <Button className="auth-submit signup-submit" type="submit">
+            <Button className="auth-submit signup-submit" type="submit" disabled={isSubmitting}>
               <Image src="/assets/auth/arrow-right.svg" alt="" width={24} height={24} />
               <span>Зарегистрироваться</span>
             </Button>
           </form>
+          <p className="auth-feedback auth-feedback-signup" role="status" aria-live="polite">{message}</p>
         </>
       )}
 

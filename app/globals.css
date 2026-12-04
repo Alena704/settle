@@ -200,6 +200,10 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .visibility-toggle { display: flex; width: 20px; height: 24px; flex: 0 0 20px; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; opacity: .5; }
 .visibility-toggle img { display: block; width: 16px; height: 16px; }
 .forgot-password { display: block; height: 15px; margin: var(--spacing-gap-element) 0 var(--spacing-gap-element) auto; padding: 0; border: 0; background: transparent; color: var(--color-ink); cursor: pointer; font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); letter-spacing: -0.6px; line-height: 15px; opacity: .7; text-decoration: underline; }
+.forgot-password:disabled { cursor: wait; }
+.auth-feedback { min-height: 0; margin: 0; color: var(--color-danger); font-size: var(--text-body-s-regular); line-height: 1.4; text-align: center; }
+.auth-feedback:not(:empty) { margin-top: var(--spacing-gap-small); }
+.auth-feedback-signup { position: absolute; top: 589px; left: var(--spacing-auth-screen-gutter); width: calc(100% - var(--spacing-auth-screen-gutter) - var(--spacing-auth-screen-gutter)); }
 .auth-submit { display: flex; width: 100%; height: var(--spacing-button-large-height); min-height: var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); border: 0; background: var(--color-primary); color: var(--color-on-primary); cursor: pointer; font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); letter-spacing: -0.8px; }
 .auth-submit:hover { background: var(--color-primary); }
 .auth-submit:active:not(:disabled) { background: var(--color-button-pressed); }
