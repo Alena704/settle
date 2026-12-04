@@ -1,0 +1,21 @@
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="repeat-group-inner" data-figma-trr="r9u1.38-0f">
+<rect x="11.0024" y="4.42578" width="2.66667" height="12.3182" transform="rotate(-40 11.0024 4.42578)" fill="#181818"/>
+</g>
+<use href="#repeat-group-inner" xlink:href="#repeat-group-inner" transform="translate(14.0205 -6.53161) rotate(40)"/>
+<use href="#repeat-group-inner" xlink:href="#repeat-group-inner" transform="translate(28.9593 -2.52291) rotate(80)"/>
+<use href="#repeat-group-inner" xlink:href="#repeat-group-inner" transform="translate(37.8263 10.1504) rotate(120)"/>
+<use href="#repeat-group-inner" xlink:href="#repeat-group-inner" transform="translate(36.4726 25.5583) rotate(160)"/>
+<use href="#repeat-group-inner" xlink:href="#repeat-group-inner" transform="translate(25.5316 36.4913) rotate(-160)"/>
+<use href="#repeat-group-inner" xlink:href="#repeat-group-inner" transform="translate(10.1227 37.8337) rotate(-120)"/>
+<use href="#repeat-group-inner" xlink:href="#repeat-group-inner" transform="translate(-2.54414 28.9574) rotate(-80)"/>
+<use href="#repeat-group-inner" xlink:href="#repeat-group-inner" transform="translate(-6.54189 14.0157) rotate(-40)"/>
+<path d="M26.6665 0H31.9998V1.33333H26.6665V0Z" fill="#181818"/>
+<path d="M30.6665 5.33333V0H31.9998V5.33333H30.6665Z" fill="#181818"/>
+<path d="M26.6665 32H31.9998V30.6667H26.6665V32Z" fill="#181818"/>
+<path d="M30.6665 26.6667V32H31.9998V26.6667H30.6665Z" fill="#181818"/>
+<path d="M5.3335 0H0.000162125V1.33333H5.3335V0Z" fill="#181818"/>
+<path d="M1.3335 5.33333V0H0.000162125V5.33333H1.3335Z" fill="#181818"/>
+<path d="M5.3335 32H0.000162125V30.6667H5.3335V32Z" fill="#181818"/>
+<path d="M1.3335 26.6667V32H0.000162125V26.6667H1.3335Z" fill="#181818"/>
+</svg>

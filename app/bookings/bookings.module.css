@@ -1,0 +1,98 @@
+.screen {
+  position: relative;
+  width: min(100%, 390px);
+  height: 100svh;
+  margin-inline: auto;
+  overflow: hidden;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.scrollArea {
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+.scrollArea::-webkit-scrollbar { display: none; }
+
+.hero { position: relative; height: 635px; overflow: hidden; color: #fff; }
+.heroBackdrop { position: absolute; z-index: 0; inset: -12px -12px auto; height: 679px; overflow: visible; -webkit-filter: blur(12px); filter: blur(12px); pointer-events: none; }
+.backdropImageClip { position: absolute; inset: 0; overflow: hidden; }
+.backdropPhoto { left: calc(15.1344px - 13.06%) !important; top: 12px !important; width: calc(125.96% - 30.2304px) !important; height: calc(100% - 24px) !important; max-width: none !important; object-fit: cover; }
+.backdropShade { position: absolute; inset: 0; background: rgb(0 0 0 / 10%); }
+.statusBar { top: 20px; color: #fff; }
+.statusBar :global(.status-time) { color: #fff; }
+.statusBar :global(.cell-bars i) { background: #fff; }
+.statusBar :global(.status-indicators > img) { filter: brightness(0) invert(1); opacity: .9; }
+.statusBar :global(.battery) { border-color: rgb(255 255 255 / 65%); }
+.statusBar :global(.battery::after) { background: rgb(255 255 255 / 65%); }
+.statusBar :global(.battery i) { background: #fff; }
+
+.heroInner { position: relative; z-index: 1; width: calc(100% - 40px); max-width: 350px; margin-inline: auto; padding-top: 72px; }
+.header { display: flex; height: 32px; align-items: center; justify-content: space-between; }
+.logo, .profileButton img { display: block; width: 32px; height: 32px; }
+.logo { filter: brightness(0) invert(1); }
+.profileButton { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 0; background: transparent; }
+.profileButton img { filter: brightness(0) invert(1); }
+.currentHeading { display: flex; flex-direction: column; gap: 2px; margin-top: 32px; }
+.currentHeading p { margin: 0; font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; }
+.currentHeading h1 { margin: 0; font-size: 20px; font-weight: 600; line-height: normal; letter-spacing: -1px; }
+
+.currentCard { position: relative; width: 100%; height: 424px; margin-top: 12px; }
+.currentPhotoWrap { position: absolute; top: 12px; left: 50%; width: calc(100% - 24px); height: 400px; transform: translateX(-50%); overflow: hidden; }
+.currentPhoto { display: block; object-fit: cover; }
+.photoShade { position: absolute; inset: 0; background: linear-gradient(21.964deg, rgb(0 0 0 / 45%) 24.033%, transparent 50.814%); }
+.stayBadge { position: absolute; top: 238px; left: 28px; display: flex; min-width: 117px; height: 22px; align-items: center; padding: 4px; background: var(--color-green-main); color: var(--color-ink); font-size: 12px; font-weight: 400; line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.currentDetails { position: absolute; top: 269px; left: 28px; display: flex; width: 220px; flex-direction: column; gap: 4px; color: #fff; }
+.currentDates { margin: 0; font-size: 14px; font-weight: 500; line-height: 17px; letter-spacing: -.7px; }
+.currentHotelDetails { display: flex; flex-direction: column; gap: 2px; }
+.currentDetails h2 { margin: 0; font-size: 14px; font-weight: 500; line-height: 17px; letter-spacing: -.7px; }
+.currentCity { margin: 0; font-size: 12px; font-weight: 400; line-height: 15px; letter-spacing: -.6px; }
+.corner { position: absolute; z-index: 1; width: 24px; height: 24px; }
+.cornerTopLeft { top: 0; left: 0; }
+.cornerTopRight { top: 0; right: 0; transform: rotate(90deg); }
+.cornerBottomRight { right: 0; bottom: 0; transform: rotate(180deg); }
+.cornerBottomLeft { bottom: 0; left: 0; transform: rotate(270deg); }
+.detailsButton { position: absolute; top: 348px; left: 28px; display: flex; width: min(294px, calc(100% - 56px)); height: 48px; align-items: center; justify-content: center; gap: 4px; padding: 12px; border: 0; background: var(--color-page); color: var(--color-ink); cursor: pointer; font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.8px; }
+.detailsButton img { display: block; width: 24px; height: 24px; filter: brightness(0); }
+
+.content { display: flex; width: calc(100% - 40px); max-width: 350px; flex-direction: column; gap: 32px; margin: 32px auto 0; padding-bottom: 100px; }
+.upcomingSection, .pastSection { display: flex; flex-direction: column; gap: 12px; }
+.sectionHeading { display: flex; min-height: 19px; align-items: center; justify-content: space-between; gap: 8px; }
+.sectionHeading h2, .pastSection > h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 19px; letter-spacing: -.8px; }
+.sectionHeading span { flex-shrink: 0; color: var(--color-status-muted); font-size: 12px; line-height: 15px; letter-spacing: -.6px; }
+.upcomingTrack { display: flex; gap: 8px; margin-right: -20px; overflow-x: auto; padding-right: 20px; scrollbar-width: none; }
+.upcomingTrack::-webkit-scrollbar { display: none; }
+.upcomingCard { display: flex; width: 201px; min-height: 256px; flex: 0 0 201px; flex-direction: column; align-items: flex-end; gap: 24px; padding: 16px; background: var(--color-page); }
+.upcomingContent { display: flex; width: 169px; flex-direction: column; align-items: flex-start; gap: 24px; }
+.upcomingMeta { display: flex; width: 114px; min-height: 34px; flex-direction: column; align-items: flex-start; gap: 2px; overflow: hidden; }
+.upcomingMeta h3 { overflow: hidden; max-width: 100%; margin: 0; font-size: 14px; font-weight: 500; line-height: 17px; letter-spacing: -.7px; text-overflow: ellipsis; white-space: nowrap; }
+.upcomingMeta p { margin: 0; color: var(--color-status-muted); font-size: 12px; font-weight: 400; line-height: 15px; letter-spacing: -.6px; }
+.upcomingPhotoWrap { position: relative; width: 169px; height: 130px; }
+.upcomingPhoto { position: absolute; top: 0; left: 27px !important; display: block; width: 115px !important; height: 130px !important; object-fit: cover; }
+.upcomingDates { margin: 0; color: var(--color-status-muted); font-size: 12px; font-weight: 400; line-height: 15px; letter-spacing: -.6px; white-space: nowrap; }
+.emptyState { margin: 0; color: var(--color-status-muted); font-size: 14px; line-height: 20px; }
+
+.pastList { display: flex; flex-direction: column; gap: 8px; }
+.pastCard { display: flex; width: 100%; min-height: 52px; align-items: center; gap: 8px; padding: 8px; background: var(--color-page); }
+.pastPhoto { display: block; width: 36px; height: 36px; flex: 0 0 36px; object-fit: cover; }
+.pastInfo { display: flex; min-width: 0; height: 36px; flex: 1; flex-direction: column; gap: 4px; }
+.pastDetails { display: flex; min-width: 0; align-items: center; justify-content: space-between; gap: 8px; }
+.pastDetails h3 { overflow: hidden; margin: 0; font-size: 14px; font-weight: 500; line-height: 17px; letter-spacing: -.7px; text-overflow: ellipsis; white-space: nowrap; }
+.pastDetails p, .pastCity { overflow: hidden; margin: 0; color: var(--color-status-muted); font-size: 12px; line-height: 15px; letter-spacing: -.6px; text-overflow: ellipsis; white-space: nowrap; }
+.pastDetails p { flex-shrink: 0; }
+
+.bottomNav { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: flex; height: 74px; align-items: center; justify-content: center; gap: 24px; padding: 8px 12px; border-top: 1px solid var(--color-grey-light); background: rgb(255 255 255 / 94%); backdrop-filter: blur(7.5px); }
+.navItem { position: relative; display: flex; min-width: 58px; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 16px; color: var(--color-ink); font-size: 14px; font-weight: 500; line-height: 17px; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
+.navItem img { display: block; width: 24px; height: 24px; }
+.navItemInactive { opacity: .7; }
+.navItemActive::before { position: absolute; top: -3px; left: 50%; width: 5px; height: 5px; transform: translateX(-50%); background: var(--color-ink); content: ""; }
+
+@media (max-width: 350px) {
+  .heroInner, .content { width: calc(100% - 32px); }
+  .currentDetails { width: 200px; }
+  .detailsButton { width: calc(100% - 56px); }
+  .upcomingTrack { margin-right: -16px; padding-right: 16px; }
+}
