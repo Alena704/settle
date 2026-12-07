@@ -84,12 +84,6 @@
 .pastDetails p, .pastCity { overflow: hidden; margin: 0; color: var(--color-status-muted); font-size: 12px; line-height: 15px; letter-spacing: -.6px; text-overflow: ellipsis; white-space: nowrap; }
 .pastDetails p { flex-shrink: 0; }
 
-.bottomNav { position: absolute; z-index: 3; right: 0; bottom: 0; left: 0; display: flex; height: 74px; align-items: center; justify-content: center; gap: 24px; padding: 8px 12px; border-top: 1px solid var(--color-grey-light); background: rgb(255 255 255 / 94%); backdrop-filter: blur(7.5px); }
-.navItem { position: relative; display: flex; min-width: 58px; flex-direction: column; align-items: center; justify-content: center; gap: 0; padding: 4px 16px; color: var(--color-ink); font-size: 14px; font-weight: 500; line-height: 17px; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
-.navItem img { display: block; width: 24px; height: 24px; }
-.navItemInactive { opacity: .7; }
-.navItemActive::before { position: absolute; top: -3px; left: 50%; width: 5px; height: 5px; transform: translateX(-50%); background: var(--color-ink); content: ""; }
-
 @media (max-width: 350px) {
   .heroInner, .content { width: calc(100% - 32px); }
   .currentDetails { width: 200px; }
