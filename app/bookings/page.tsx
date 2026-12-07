@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
+import { BottomNavigation } from "@/components/bookings/bottom-navigation";
 import { CurrentBookingCard, PastBookingCard, UpcomingBookingCard } from "@/components/bookings/booking-cards";
 import { LogoutButton } from "@/components/auth/logout-button";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
@@ -15,25 +16,6 @@ function StatusBar() {
         <span className="battery"><i /></span>
       </span>
     </div>
-  );
-}
-
-function BottomNavigation() {
-  return (
-    <nav className={styles.bottomNav} aria-label="Основная навигация">
-      <a className={`${styles.navItem} ${styles.navItemActive}`} href="/bookings" aria-current="page">
-        <Image src="/assets/bookings/home.svg" alt="" width={24} height={24} />
-        <span>Главная</span>
-      </a>
-      <a className={`${styles.navItem} ${styles.navItemInactive}`} href="#map">
-        <Image src="/assets/bookings/map.svg" alt="" width={24} height={24} />
-        <span>Карта</span>
-      </a>
-      <a className={`${styles.navItem} ${styles.navItemInactive}`} href="#profile">
-        <Image src="/assets/bookings/account.svg" alt="" width={24} height={24} />
-        <span>Профиль</span>
-      </a>
-    </nav>
   );
 }
 
