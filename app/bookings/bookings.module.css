@@ -17,7 +17,7 @@
 }
 .scrollArea::-webkit-scrollbar { display: none; }
 
-.hero { position: relative; height: 635px; overflow: hidden; color: #fff; }
+.hero { position: relative; height: 627px; overflow: hidden; color: #fff; }
 .heroBackdrop { position: absolute; z-index: 0; inset: -12px -12px auto; height: 679px; overflow: visible; -webkit-filter: blur(12px); filter: blur(12px); pointer-events: none; }
 .backdropImageClip { position: absolute; inset: 0; overflow: hidden; }
 .backdropPhoto { left: calc(15.1344px - 13.06%) !important; top: 12px !important; width: calc(125.96% - 30.2304px) !important; height: calc(100% - 24px) !important; max-width: none !important; object-fit: cover; }
@@ -31,34 +31,36 @@
 .statusBar :global(.battery i) { background: #fff; }
 
 .heroInner { position: relative; z-index: 1; width: calc(100% - 40px); max-width: 350px; margin-inline: auto; padding-top: 72px; }
-.header { display: flex; height: 32px; align-items: center; justify-content: space-between; }
-.logo, .profileButton img { display: block; width: 32px; height: 32px; }
+.header { display: flex; height: 40px; align-items: center; justify-content: space-between; }
+.logo { display: block; width: 32px; height: 32px; }
 .logo { filter: brightness(0) invert(1); }
-.profileButton { display: grid; width: 32px; height: 32px; place-items: center; padding: 0; border: 0; background: transparent; }
-.profileButton img { filter: brightness(0) invert(1); }
-.currentHeading { display: flex; flex-direction: column; gap: 2px; margin-top: 32px; }
-.currentHeading p { margin: 0; font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; }
-.currentHeading h1 { margin: 0; font-size: 20px; font-weight: 600; line-height: normal; letter-spacing: -1px; }
+.profileButton { display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 0; background: transparent; }
+.profileButton img { display: block; width: 40px; height: 40px; clip-path: polygon(26.6667% 0, 73.3333% 0, 100% 26.6667%, 100% 73.3333%, 73.3333% 100%, 26.6667% 100%, 0 73.3333%, 0 26.6667%); object-fit: cover; }
+.currentHeading { display: flex; flex-direction: column; gap: 2px; margin-top: 24px; }
+.currentHeading p { margin: 0; font-size: 14px; font-weight: 400; line-height: 17px; letter-spacing: -.7px; }
+.currentHeading h1 { margin: 0; font-size: 20px; font-weight: 600; line-height: 24px; letter-spacing: -1px; }
 
 .currentCard { position: relative; width: 100%; height: 424px; margin-top: 12px; }
-.currentPhotoWrap { position: absolute; top: 12px; left: 50%; width: calc(100% - 24px); height: 400px; transform: translateX(-50%); overflow: hidden; }
+.currentPhotoWrap { position: absolute; top: 12px; left: 0; width: 100%; height: 400px; overflow: hidden; }
 .currentPhoto { display: block; object-fit: cover; }
 .photoShade { position: absolute; inset: 0; background: linear-gradient(21.964deg, rgb(0 0 0 / 45%) 24.033%, transparent 50.814%); }
-.stayBadge { position: absolute; top: 238px; left: 28px; display: flex; min-width: 117px; height: 22px; align-items: center; padding: 4px; background: var(--color-green-main); color: var(--color-ink); font-size: 12px; font-weight: 400; line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
-.currentDetails { position: absolute; top: 269px; left: 28px; display: flex; width: 220px; flex-direction: column; gap: 4px; color: #fff; }
+.stayBadge { display: flex; width: 117px; height: 22px; align-items: center; padding: 4px; background: var(--color-green-main); color: var(--color-ink); font-size: 12px; font-weight: 400; line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.currentContent { position: absolute; right: 16px; bottom: 28px; left: 16px; display: flex; flex-direction: column; gap: 24px; }
+.currentSummary { display: flex; width: 137px; flex-direction: column; align-items: flex-start; gap: 8px; }
+.currentDetails { display: flex; width: 100%; flex-direction: column; gap: 4px; color: #fff; }
 .currentDates { margin: 0; font-size: 14px; font-weight: 500; line-height: 17px; letter-spacing: -.7px; }
 .currentHotelDetails { display: flex; flex-direction: column; gap: 2px; }
 .currentDetails h2 { margin: 0; font-size: 14px; font-weight: 500; line-height: 17px; letter-spacing: -.7px; }
 .currentCity { margin: 0; font-size: 12px; font-weight: 400; line-height: 15px; letter-spacing: -.6px; }
 .corner { position: absolute; z-index: 1; width: 24px; height: 24px; }
-.cornerTopLeft { top: 0; left: 0; }
-.cornerTopRight { top: 0; right: 0; transform: rotate(90deg); }
-.cornerBottomRight { right: 0; bottom: 0; transform: rotate(180deg); }
-.cornerBottomLeft { bottom: 0; left: 0; transform: rotate(270deg); }
-.detailsButton { position: absolute; top: 348px; left: 28px; display: flex; width: min(294px, calc(100% - 56px)); height: 48px; align-items: center; justify-content: center; gap: 4px; padding: 12px; border: 0; background: var(--color-page); color: var(--color-ink); cursor: pointer; font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.8px; }
+.cornerTopLeft { top: 0; left: -12px; }
+.cornerTopRight { top: 0; right: -12px; transform: rotate(90deg); }
+.cornerBottomRight { right: -12px; bottom: 0; transform: rotate(180deg); }
+.cornerBottomLeft { bottom: 0; left: -12px; transform: rotate(270deg); }
+.detailsButton { display: flex; width: 100%; height: 48px; align-items: center; justify-content: center; gap: 4px; padding: 12px; border: 0; background: var(--color-page); color: var(--color-ink); cursor: pointer; font-size: 16px; font-weight: 600; line-height: 20px; letter-spacing: -.8px; }
 .detailsButton img { display: block; width: 24px; height: 24px; filter: brightness(0); }
 
-.content { display: flex; width: calc(100% - 40px); max-width: 350px; flex-direction: column; gap: 32px; margin: 32px auto 0; padding-bottom: 100px; }
+.content { display: flex; width: min(350px, calc(100% - 32px)); flex-direction: column; gap: 32px; margin: 32px 0 0 max(16px, calc((100% - 344px) / 2)); padding-bottom: 100px; }
 .upcomingSection, .pastSection { display: flex; flex-direction: column; gap: 12px; }
 .sectionHeading { display: flex; min-height: 19px; align-items: center; justify-content: space-between; gap: 8px; }
 .sectionHeading h2, .pastSection > h2 { margin: 0; font-size: 16px; font-weight: 600; line-height: 19px; letter-spacing: -.8px; }
@@ -92,7 +94,8 @@
 
 @media (max-width: 350px) {
   .heroInner, .content { width: calc(100% - 32px); }
-  .currentDetails { width: 200px; }
-  .detailsButton { width: calc(100% - 56px); }
+  .content { margin-left: 16px; }
+  .currentContent { right: 12px; left: 12px; }
+  .currentSummary { width: min(137px, 100%); }
   .upcomingTrack { margin-right: -16px; padding-right: 16px; }
 }
