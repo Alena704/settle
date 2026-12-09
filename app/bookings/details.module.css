@@ -1,13 +1,98 @@
-.page { width: min(100% - 32px, 680px); margin: 24px auto 64px; color: var(--color-ink); }
-.back { display: inline-block; margin-bottom: 20px; color: inherit; text-decoration: none; }
-.photo { position: relative; width: 100%; aspect-ratio: 1.55; overflow: hidden; background: var(--color-muted); }
-.photo img { object-fit: cover; }
-.details { padding: 24px 4px; }
-.kicker { margin: 0 0 8px; color: var(--color-grey-dark); font-size: 12px; letter-spacing: .08em; }
-.details h1 { margin: 0; font-size: clamp(24px, 6vw, 32px); }
-.details > p:not(.kicker) { color: #666; }
-.details dl { display: grid; gap: 0; margin-top: 24px; }
-.details dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--color-line); }
-.details dt { color: #666; }
-.details dd { margin: 0; text-align: right; }
-@media (max-width: 420px) { .details dl > div { display: block; } .details dd { margin-top: 4px; text-align: left; } }
+.page {
+  width: min(100%, 390px);
+  min-height: 973px;
+  margin: 0 auto;
+  padding-top: 10px;
+  background: var(--color-background-grey);
+  color: var(--color-black-main);
+}
+
+.page .statusBar { position: static; z-index: auto; top: auto; left: auto; width: 350px; height: 28px; margin: 0 20px; }
+.statusBar > span:last-child { gap: 11px; }
+.statusBar > span:last-child > img { width: 19.458px; height: 13.785px; }
+.statusBar .battery { width: 24.348px; height: 11.033px; border-width: 1.141px; }
+.statusBar .battery::after { top: 3.8px; right: -3.424px; width: 1.522px; height: 3.424px; }
+.statusBar .battery i { inset: .76px; }
+.header { display: flex; width: 236px; height: 32px; align-items: center; justify-content: space-between; margin: 24px 20px 12px; }
+.back { display: flex; width: 32px; height: 32px; flex: 0 0 32px; align-items: center; justify-content: center; }
+.back img { display: block; width: 32px; height: 32px; transform: rotate(180deg); }
+.header h1 { margin: 0; font-family: var(--font-heading-screen); font-size: 26px; font-weight: 700; line-height: normal; letter-spacing: -.52px; }
+.content { display: flex; width: 350px; flex-direction: column; gap: 32px; margin-left: 20px; }
+
+.bookingCard { display: flex; width: 350px; height: 397px; flex: 0 0 397px; flex-direction: column; gap: 24px; padding: 16px; background: var(--color-white-main); }
+.gallery { position: relative; width: 318px; height: 175px; flex: 0 0 175px; overflow: hidden; background: var(--color-grey-light); }
+.galleryTrack { display: flex; width: 100%; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.galleryTrack::-webkit-scrollbar { display: none; }
+.gallerySlide { position: relative; width: 318px; height: 175px; flex: 0 0 318px; scroll-snap-align: start; }
+.gallerySlide img { object-fit: cover; }
+.galleryShade { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(143.8646deg, rgb(0 0 0 / 20%) 10.031%, rgb(102 102 102 / 0%) 21.248%); }
+.galleryCount { position: absolute; z-index: 2; top: 4px; left: 4px; display: flex; min-height: 24px; align-items: center; padding: 4px; backdrop-filter: blur(3px); background: rgb(255 255 255 / 20%); color: var(--color-white-main); font-size: 12px; font-weight: 400; line-height: 14px; letter-spacing: -.6px; }
+
+.bookingDetails { display: flex; width: 318px; flex-direction: column; gap: 12px; }
+.hotelSummary { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: 8px; }
+.statusBadge { display: flex; width: 117px; height: 22px; align-items: center; padding: 4px; background: var(--color-green-main); color: var(--color-black-main); font-size: 12px; font-weight: 400; line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.hotelText { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: 2px; }
+.hotelText h2 { margin: 0; font-size: 14px; font-weight: 500; line-height: normal; letter-spacing: -.7px; }
+.address { margin: 0; color: var(--color-black-main); font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; opacity: .7; }
+
+.stayDates { position: relative; display: flex; width: 318px; height: 87px; flex: 0 0 87px; align-items: center; justify-content: space-between; padding: 16px; background: transparent; }
+.dateEvent { display: flex; width: 127px; flex: 0 0 127px; align-items: center; gap: 8px; }
+.dateEvent > img { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+.dateDetails { display: flex; width: 103px; flex-direction: column; align-items: flex-start; gap: 2px; }
+.dateDetails > span, .dateDetails > small { color: var(--color-black-main); font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; opacity: .7; white-space: nowrap; }
+.dateDetails > strong { color: var(--color-black-main); font-size: 14px; font-weight: 500; line-height: normal; letter-spacing: -.7px; white-space: nowrap; }
+.dateDivider { width: 1px; height: 50px; flex: 0 0 1px; background: var(--color-grey-light); }
+.dateCorner { position: absolute; width: 24px; height: 24px; }
+.dateCornerTopLeft { top: -5px; left: -5px; }
+.dateCornerBottomLeft { bottom: -5px; left: -5px; transform: scaleY(-1); }
+.dateCornerTopRight { top: -5px; right: -5px; transform: rotate(180deg) scaleY(-1); }
+.dateCornerBottomRight { right: -5px; bottom: -5px; transform: rotate(180deg); }
+
+.helpSection { display: flex; width: 350px; height: 131px; flex-direction: column; }
+.helpRow { display: flex; width: 350px; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid var(--color-black-main); color: var(--color-black-main); text-decoration: none; }
+.helpRow:first-child { height: 66px; flex: 0 0 66px; }
+.helpRow:last-child { height: 65px; flex: 0 0 65px; border-top: 0; }
+.helpContent { display: flex; align-items: center; gap: 8px; }
+.helpContent > img { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.helpText { display: flex; flex-direction: column; align-items: flex-start; }
+.helpText strong { font-size: 14px; font-weight: 500; line-height: normal; letter-spacing: -.7px; white-space: nowrap; }
+.helpText small { color: var(--color-black-main); font-size: 12px; font-weight: 400; line-height: normal; letter-spacing: -.6px; opacity: .7; white-space: nowrap; }
+.helpArrow { display: block; width: 32px; height: 32px; flex: 0 0 32px; }
+
+.hotelInfo { display: flex; width: 350px; flex-direction: column; gap: 12px; }
+.hotelInfo h2, .contactHeading { margin: 0; font-size: 16px; font-weight: 600; line-height: normal; letter-spacing: -.8px; }
+.infoRows { display: flex; width: 350px; flex-direction: column; }
+.infoRow { display: flex; width: 350px; align-items: center; justify-content: space-between; color: var(--color-black-main); font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; opacity: .7; white-space: nowrap; }
+.infoRowFirst { min-height: 25px; padding-bottom: 8px; }
+.infoRowMiddle { min-height: 34px; padding: 8px 0; border-top: 1px solid var(--color-field-outline); }
+.infoRowLast { min-height: 35px; padding: 8px 0; border-top: 1px solid var(--color-field-outline); border-bottom: 1px solid var(--color-field-outline); }
+.infoRow strong { font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; }
+
+.contacts { display: flex; width: 350px; flex-direction: column; gap: 12px; }
+.contactHeading { color: var(--color-black-main); }
+.contactActions { display: grid; width: 350px; height: 61px; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-black-main); }
+.contactAction { display: flex; height: 59px; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px; color: var(--color-black-main); font-size: 14px; font-weight: 500; line-height: normal; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
+.contactAction + .contactAction { border-left: 1px solid var(--color-black-main); }
+.contactAction img { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
+.error { margin: 16px 20px; color: var(--color-danger); font-size: 14px; }
+
+@media (max-width: 389px) {
+  .page { width: 100%; }
+  .statusBar { width: calc(100% - 32px); margin-inline: 16px; }
+  .header { margin-left: 16px; }
+  .content { width: calc(100% - 32px); margin-left: 16px; }
+  .bookingCard, .helpSection, .helpRow, .hotelInfo, .infoRows, .infoRow, .contacts, .contactActions { width: 100%; }
+  .gallery, .gallerySlide { width: calc(100vw - 64px); }
+  .gallerySlide { flex-basis: calc(100vw - 64px); }
+  .bookingDetails, .stayDates { width: calc(100vw - 64px); }
+  .dateEvent { width: calc((100vw - 154px) / 2); flex-basis: calc((100vw - 154px) / 2); }
+  .dateDetails { width: calc((100vw - 186px) / 2); }
+  .hotelSummary, .hotelText { max-width: 100%; }
+  .helpRow { flex-shrink: 0; }
+  .helpContent { min-width: 0; }
+  .helpText { min-width: 0; }
+  .helpText strong, .helpText small { white-space: normal; }
+  .infoRow { gap: 12px; }
+  .infoRow strong { text-align: right; white-space: normal; }
+  .contactAction { padding-inline: 4px; font-size: 13px; }
+}
