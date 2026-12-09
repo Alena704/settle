@@ -67,7 +67,7 @@ export default async function BookingsPage() {
             <header className={styles.header}>
               <Image className={styles.logo} src="/assets/bookings/logo.svg?v=2" alt="Settle" width={32} height={32} priority />
               <LogoutButton className={styles.profileButton} aria-label="Выйти из аккаунта">
-                <Image src="/assets/bookings/account-header.svg" alt="" width={32} height={32} />
+                <Image src="/assets/bookings/profile-avatar.png" alt="" width={40} height={40} priority />
               </LogoutButton>
             </header>
             <div className={styles.currentHeading}>

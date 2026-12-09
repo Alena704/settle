@@ -19,22 +19,26 @@ export function CurrentBookingCard({ booking }: { booking: BookingCardData }) {
   return (
     <article className={styles.currentCard} aria-label={`Текущее бронирование: ${booking.hotelName}`}>
       <div className={styles.currentPhotoWrap}>
-        <Image className={styles.currentPhoto} src={booking.photo} alt={`Фотография: ${booking.hotelName}`} fill priority sizes="326px" unoptimized />
+        <Image className={styles.currentPhoto} src={booking.photo} alt={`Фотография: ${booking.hotelName}`} fill priority sizes="350px" unoptimized />
         <div className={styles.photoShade} />
       </div>
       <CornerMarks />
-      <span className={styles.stayBadge}>/ Можно заселяться</span>
-      <div className={styles.currentDetails}>
-        <p className={styles.currentDates}>/ {formatDateRange(booking.checkIn, booking.checkOut)}</p>
-        <div className={styles.currentHotelDetails}>
-          <h2>{booking.hotelName}</h2>
-          <p className={styles.currentCity}>{booking.city}</p>
+      <div className={styles.currentContent}>
+        <div className={styles.currentSummary}>
+          <span className={styles.stayBadge}>/ Можно заселяться</span>
+          <div className={styles.currentDetails}>
+            <p className={styles.currentDates}>/ {formatDateRange(booking.checkIn, booking.checkOut)}</p>
+            <div className={styles.currentHotelDetails}>
+              <h2>{booking.hotelName}</h2>
+              <p className={styles.currentCity}>{booking.city}</p>
+            </div>
+          </div>
         </div>
+        <Link className={styles.detailsButton} href={`/bookings/${booking.id}`}>
+          <Image src="/assets/bookings/arrow-right.svg" alt="" width={24} height={24} />
+          <span>Подробнее</span>
+        </Link>
       </div>
-      <Link className={styles.detailsButton} href={`/bookings/${booking.id}`}>
-        <Image src="/assets/bookings/arrow-right.svg" alt="" width={24} height={24} />
-        <span>Подробнее</span>
-      </Link>
     </article>
   );
 }
