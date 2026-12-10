@@ -45,7 +45,11 @@ export function CurrentBookingCard({ booking }: { booking: BookingCardData }) {
 
 export function UpcomingBookingCard({ booking }: { booking: BookingCardData }) {
   return (
-    <article className={styles.upcomingCard} aria-label={`Предстоящая поездка: ${booking.hotelName}`}>
+    <Link
+      className={styles.upcomingCard}
+      href={`/bookings/${booking.id}`}
+      aria-label={`Открыть бронирование в отеле ${booking.hotelName}`}
+    >
       <div className={styles.upcomingContent}>
         <div className={styles.upcomingMeta}>
           <h3>{booking.hotelName}</h3>
@@ -56,7 +60,7 @@ export function UpcomingBookingCard({ booking }: { booking: BookingCardData }) {
         </div>
       </div>
       <p className={styles.upcomingDates}>/ {formatDateRange(booking.checkIn, booking.checkOut)}</p>
-    </article>
+    </Link>
   );
 }
 
