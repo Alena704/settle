@@ -182,7 +182,7 @@ export default function Home() {
               <button className="auth-tab active" type="button" role="tab" aria-selected="true">Вход</button>
               <button className="auth-tab" type="button" role="tab" aria-selected="false" onClick={() => { setMessage(""); setMode("signup"); }}>Регистрация</button>
             </div>
-            <form className="login-form" onSubmit={handleSubmit}>
+            <form className="login-form" method="post" action="/" onSubmit={handleSubmit}>
               <div className="login-fields">
                 <TextField kind="email" mode={mode} />
                 <TextField kind="password" mode={mode} visible={passwordVisible} onToggleVisibility={() => setPasswordVisible(!passwordVisible)} />
@@ -202,7 +202,7 @@ export default function Home() {
             <Image src="/assets/auth/back-arrow.svg" alt="" width={32} height={32} />
           </button>
           <BrandLockup login={false} />
-          <form className="signup-form" onSubmit={handleSubmit}>
+          <form className="signup-form" method="post" action="/" onSubmit={handleSubmit}>
             <div className="signup-fields">
               <TextField kind="name" mode={mode} />
               <TextField kind="email" mode={mode} />
