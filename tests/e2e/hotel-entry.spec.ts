@@ -30,6 +30,17 @@ test("гость проходит экраны заселения и возвр�
   expect(originalBookingError).toBeNull();
   originalStatus = originalBooking!.status as string;
 
+  // The flow starts before check-in regardless of the previous test run's result.
+  // Restore the original status in finally so repeated E2E runs remain isolated.
+  const { data: preparedBooking, error: prepareError } = await admin
+    .from("bookings")
+    .update({ status: "confirmed" })
+    .eq("id", bookingId!)
+    .select("id, status")
+    .single();
+  expect(prepareError).toBeNull();
+  expect(preparedBooking?.status).toBe("confirmed");
+
   await page.goto(`/bookings/${bookingId}/entrance`);
   await page.getByRole("link", { name: "Я у входа", exact: true }).click();
   await page.waitForURL(new RegExp(`/bookings/${bookingId}/entry$`));
@@ -83,6 +94,31 @@ test("гость проходит экраны заселения и возвр�
 
   await page.getByRole("link", { name: "Вернуться к заселению", exact: true }).click();
   await page.waitForURL(new RegExp(`/bookings/${bookingId}/check-in$`));
+  await page.getByRole("link", { name: "Перейти на главную", exact: true }).click();
+  await page.waitForURL(/\/bookings\/?$/);
+  await expect(page.getByRole("heading", { name: "Все для вашего отдыха", exact: true })).toBeVisible();
+  await expect(page.getByText("/ Вы заселены", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Подробнее", exact: true })).toBeVisible();
+  await page.screenshot({ path: "/private/tmp/settle-post-check-in-home.png" });
+
+  await page.getByRole("button", { name: "Открыть дверь", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Дверь открыта. Приятного отдыха!" })).toBeVisible();
+  const { data: reopenedBooking, error: reopenedBookingError } = await admin.from("bookings").select("status").eq("id", bookingId!).single();
+  expect(reopenedBookingError).toBeNull();
+  expect(reopenedBooking?.status).toBe("checked_in");
+  await page.reload();
+  await expect(page.getByRole("heading", { name: "Все для вашего отдыха", exact: true })).toBeVisible();
+  await expect(page.getByText("/ Вы заселены", { exact: true })).toBeVisible();
+
+  await page.getByRole("link", { name: "Подробнее", exact: true }).click();
+  await page.waitForURL(new RegExp(`/bookings/${bookingId}$`));
+  await expect(page.getByText("/ Вы заселены", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Все необходимое под рукой", exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Как подключиться к Wi-Fi/ })).toHaveAttribute("href", `/bookings/${bookingId}/wifi`);
+  await page.screenshot({ path: "/private/tmp/settle-post-check-in-details.png" });
+
+  await page.goto(`/bookings/${bookingId}/check-in`);
+  await expect(page.getByRole("heading", { name: "Вы заселились", exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Вернуться к открытию номера", exact: true }).click();
   await page.waitForURL(new RegExp(`/bookings/${bookingId}/room/open$`));
   await page.getByRole("button", { name: "Открыть дверь", exact: true }).click();

@@ -19,6 +19,7 @@
 .header h1 { margin: 0; font-family: var(--font-heading-screen); font-size: var(--text-heading-screen); font-weight: var(--text-heading-screen--font-weight); line-height: normal; letter-spacing: -.52px; }
 .content { display: flex; width: 350px; flex-direction: column; gap: var(--spacing-gap-section); margin-left: 20px; }
 .contentUpcoming { gap: var(--spacing-gap-group); }
+.contentCheckedIn { gap: var(--spacing-gap-group); }
 
 .bookingCard { display: flex; width: 350px; height: 397px; flex: 0 0 397px; flex-direction: column; gap: var(--spacing-gap-group); padding: var(--spacing-padding-card); background: var(--color-white-main); }
 .bookingCardUpcoming { height: auto; flex: 0 0 auto; }
@@ -33,6 +34,7 @@
 .bookingDetails { display: flex; width: 318px; flex-direction: column; gap: var(--spacing-gap-element); }
 .hotelSummary { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-small); }
 .statusBadge { display: flex; width: 117px; height: 22px; align-items: center; padding: var(--spacing-padding-button-tight); background: var(--color-green-main); color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.bookingStatusCheckedIn { width: max-content; background: var(--color-blue-sky); }
 .hotelText { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-micro); }
 .hotelText h2 { margin: 0; font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; }
 .address { margin: 0; color: var(--color-black-main); font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; opacity: .7; }
@@ -55,6 +57,14 @@
 .bookingConfirmedBadge { background: var(--color-blue-main); }
 .daysBadge { background: var(--color-orange-light); }
 .bookingStatusAndHelp { display: flex; width: 350px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-element); }
+.checkedInHelp { display: flex; width: 350px; flex-direction: column; gap: var(--spacing-gap-small); }
+.checkedInHelp h2 { margin: 0; font-size: var(--text-heading-h3); font-weight: var(--text-heading-h3--font-weight); line-height: 19px; letter-spacing: -.8px; }
+.checkedInWifiLink { display: flex; width: 350px; min-height: 66px; align-items: center; justify-content: space-between; gap: var(--spacing-gap-small); padding: var(--spacing-padding-card); border: 1px solid var(--color-black-main); color: var(--color-black-main); text-decoration: none; }
+.checkedInWifiLink > img:first-child { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.checkedInWifiText { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; align-items: flex-start; }
+.checkedInWifiText strong { font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; white-space: nowrap; }
+.checkedInWifiText small { color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 15px; letter-spacing: -.6px; opacity: .7; }
+.checkedInWifiArrow { display: block; width: 32px; height: 32px; flex: 0 0 32px; }
 
 .paymentSection { display: flex; width: 318px; flex: 0 0 auto; flex-direction: column; color: var(--color-black-main); }
 .paymentSectionOutstanding { height: 212px; gap: var(--spacing-gap-element); }
@@ -124,6 +134,7 @@
   .content { width: calc(100% - 32px); margin-left: 16px; }
   .bookingCard, .helpSection, .helpRow, .hotelInfo, .infoRows, .infoRow, .contacts, .contactActions { width: 100%; }
   .paymentSection, .paymentHeader, .paymentRows, .paymentRow, .paymentFrameOutstanding, .paymentBodyOutstanding, .paymentBodyPaid, .payButton, .receiptAction { width: 100%; }
+  .checkedInHelp, .checkedInWifiLink { width: 100%; }
   .gallery, .gallerySlide { width: calc(100vw - 64px); }
   .gallerySlide { flex-basis: calc(100vw - 64px); }
   .bookingDetails, .stayDates { width: calc(100vw - 64px); }
