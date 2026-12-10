@@ -223,7 +223,7 @@ button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid 
 .legal-copy { margin: 7px 0 0; color: var(--color-ink); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 15px; letter-spacing: -0.6px; opacity: .7; text-align: center; }
 .legal-copy a { color: inherit; text-decoration: underline; text-underline-offset: 1px; }
 
-.back-button { position: absolute; top: 54px; left: var(--spacing-auth-screen-gutter); display: block; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.back-button { position: absolute; top: 62px; left: var(--spacing-auth-screen-gutter); display: block; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .back-button img { display: block; width: 32px; height: 32px; transform: scaleX(-1); }
 .signup-form { position: absolute; top: 331px; left: var(--spacing-auth-screen-gutter); width: calc(100% - var(--spacing-auth-screen-gutter) - var(--spacing-auth-screen-gutter)); }
 .auth-screen-signup .field-icon-frame { width: 16px; flex-basis: 16px; }

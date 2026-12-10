@@ -22,15 +22,15 @@ function BottomNavigation() {
   return (
     <nav className={styles.bottomNav} aria-label="Основная навигация">
       <a className={`${styles.navItem} ${styles.navItemActive}`} href="/bookings" aria-current="page">
-        <Image src="/assets/bookings/home.svg" alt="" width={24} height={24} />
+        <span className={styles.navIcon}><Image src="/assets/bookings/home.svg" alt="" width={24} height={24} /></span>
         <span>Главная</span>
       </a>
       <a className={`${styles.navItem} ${styles.navItemInactive}`} href="#map">
-        <Image src="/assets/bookings/map.svg" alt="" width={24} height={24} />
+        <span className={styles.navIcon}><Image src="/assets/bookings/map.svg" alt="" width={24} height={24} /></span>
         <span>Карта</span>
       </a>
       <a className={`${styles.navItem} ${styles.navItemInactive}`} href="#profile">
-        <Image src="/assets/bookings/account.svg" alt="" width={24} height={24} />
+        <span className={styles.navIcon}><Image src="/assets/bookings/account.svg" alt="" width={24} height={24} /></span>
         <span>Профиль</span>
       </a>
     </nav>

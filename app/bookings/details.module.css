@@ -2,7 +2,7 @@
   width: min(100%, 390px);
   min-height: 973px;
   margin: 0 auto;
-  padding-top: 10px;
+  padding: 10px 0 calc(var(--spacing-base-24) + env(safe-area-inset-bottom, 0px));
   background: var(--color-background-grey);
   color: var(--color-black-main);
 }
@@ -16,31 +16,34 @@
 .header { display: flex; width: 236px; height: 32px; align-items: center; justify-content: space-between; margin: 24px 20px 12px; }
 .back { display: flex; width: 32px; height: 32px; flex: 0 0 32px; align-items: center; justify-content: center; }
 .back img { display: block; width: 32px; height: 32px; transform: rotate(180deg); }
-.header h1 { margin: 0; font-family: var(--font-heading-screen); font-size: 26px; font-weight: 700; line-height: normal; letter-spacing: -.52px; }
-.content { display: flex; width: 350px; flex-direction: column; gap: 32px; margin-left: 20px; }
+.header h1 { margin: 0; font-family: var(--font-heading-screen); font-size: var(--text-heading-screen); font-weight: var(--text-heading-screen--font-weight); line-height: normal; letter-spacing: -.52px; }
+.content { display: flex; width: 350px; flex-direction: column; gap: var(--spacing-gap-section); margin-left: 20px; }
+.contentUpcoming { gap: var(--spacing-gap-group); }
 
-.bookingCard { display: flex; width: 350px; height: 397px; flex: 0 0 397px; flex-direction: column; gap: 24px; padding: 16px; background: var(--color-white-main); }
+.bookingCard { display: flex; width: 350px; height: 397px; flex: 0 0 397px; flex-direction: column; gap: var(--spacing-gap-group); padding: var(--spacing-padding-card); background: var(--color-white-main); }
+.bookingCardUpcoming { height: auto; flex: 0 0 auto; }
 .gallery { position: relative; width: 318px; height: 175px; flex: 0 0 175px; overflow: hidden; background: var(--color-grey-light); }
 .galleryTrack { display: flex; width: 100%; height: 100%; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
 .galleryTrack::-webkit-scrollbar { display: none; }
 .gallerySlide { position: relative; width: 318px; height: 175px; flex: 0 0 318px; scroll-snap-align: start; }
 .gallerySlide img { object-fit: cover; }
 .galleryShade { position: absolute; z-index: 1; inset: 0; pointer-events: none; background: linear-gradient(143.8646deg, rgb(0 0 0 / 20%) 10.031%, rgb(102 102 102 / 0%) 21.248%); }
-.galleryCount { position: absolute; z-index: 2; top: 4px; left: 4px; display: flex; min-height: 24px; align-items: center; padding: 4px; backdrop-filter: blur(3px); background: rgb(255 255 255 / 20%); color: var(--color-white-main); font-size: 12px; font-weight: 400; line-height: 14px; letter-spacing: -.6px; }
+.galleryCount { position: absolute; z-index: 2; top: var(--spacing-base-4); left: var(--spacing-base-4); display: flex; min-height: 24px; align-items: center; padding: var(--spacing-padding-button-tight); backdrop-filter: blur(3px); background: rgb(255 255 255 / 20%); color: var(--color-white-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; }
 
-.bookingDetails { display: flex; width: 318px; flex-direction: column; gap: 12px; }
-.hotelSummary { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: 8px; }
-.statusBadge { display: flex; width: 117px; height: 22px; align-items: center; padding: 4px; background: var(--color-green-main); color: var(--color-black-main); font-size: 12px; font-weight: 400; line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
-.hotelText { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: 2px; }
-.hotelText h2 { margin: 0; font-size: 14px; font-weight: 500; line-height: normal; letter-spacing: -.7px; }
-.address { margin: 0; color: var(--color-black-main); font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; opacity: .7; }
+.bookingDetails { display: flex; width: 318px; flex-direction: column; gap: var(--spacing-gap-element); }
+.hotelSummary { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-small); }
+.statusBadge { display: flex; width: 117px; height: 22px; align-items: center; padding: var(--spacing-padding-button-tight); background: var(--color-green-main); color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.hotelText { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-micro); }
+.hotelText h2 { margin: 0; font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; }
+.address { margin: 0; color: var(--color-black-main); font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; opacity: .7; }
+.addressUpcoming { white-space: nowrap; }
 
-.stayDates { position: relative; display: flex; width: 318px; height: 87px; flex: 0 0 87px; align-items: center; justify-content: space-between; padding: 16px; background: transparent; }
-.dateEvent { display: flex; width: 127px; flex: 0 0 127px; align-items: center; gap: 8px; }
+.stayDates { position: relative; display: flex; width: 318px; height: 87px; flex: 0 0 87px; align-items: center; justify-content: space-between; padding: var(--spacing-padding-card); background: transparent; }
+.dateEvent { display: flex; width: 127px; flex: 0 0 127px; align-items: center; gap: var(--spacing-gap-small); }
 .dateEvent > img { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
-.dateDetails { display: flex; width: 103px; flex-direction: column; align-items: flex-start; gap: 2px; }
-.dateDetails > span, .dateDetails > small { color: var(--color-black-main); font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; opacity: .7; white-space: nowrap; }
-.dateDetails > strong { color: var(--color-black-main); font-size: 14px; font-weight: 500; line-height: normal; letter-spacing: -.7px; white-space: nowrap; }
+.dateDetails { display: flex; width: 103px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-micro); }
+.dateDetails > span, .dateDetails > small { color: var(--color-black-main); font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; opacity: .7; white-space: nowrap; }
+.dateDetails > strong { color: var(--color-black-main); font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; white-space: nowrap; }
 .dateDivider { width: 1px; height: 50px; flex: 0 0 1px; background: var(--color-grey-light); }
 .dateCorner { position: absolute; width: 24px; height: 24px; }
 .dateCornerTopLeft { top: -5px; left: -5px; }
@@ -48,30 +51,68 @@
 .dateCornerTopRight { top: -5px; right: -5px; transform: rotate(180deg) scaleY(-1); }
 .dateCornerBottomRight { right: -5px; bottom: -5px; transform: rotate(180deg); }
 
+.bookingConfirmedBadge, .daysBadge { display: flex; width: max-content; min-height: 23px; align-items: center; padding: var(--spacing-padding-button-tight); color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.bookingConfirmedBadge { background: var(--color-blue-main); }
+.daysBadge { background: var(--color-orange-light); }
+.bookingStatusAndHelp { display: flex; width: 350px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-element); }
+
+.paymentSection { display: flex; width: 318px; flex: 0 0 auto; flex-direction: column; color: var(--color-black-main); }
+.paymentSectionOutstanding { height: 212px; gap: var(--spacing-gap-element); }
+.paymentSectionPaid { height: 142px; gap: var(--spacing-gap-element); }
+.paymentFrameOutstanding { display: flex; height: 152px; flex: 0 0 152px; flex-direction: column; gap: var(--spacing-gap-element); }
+.paymentHeader { display: flex; width: 318px; height: 23px; flex: 0 0 23px; align-items: center; justify-content: space-between; }
+.paymentHeader h2 { margin: 0; font-size: var(--text-heading-h3); font-weight: var(--text-heading-h3--font-weight); line-height: 19px; letter-spacing: -.8px; }
+.paymentBadge { display: flex; min-height: 23px; align-items: center; justify-content: center; padding: var(--spacing-padding-button-tight); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.paymentBadgeOutstanding { background: var(--color-red-main); }
+.paymentBadgePaid { background: var(--color-green-light); }
+.paymentBodyOutstanding { display: flex; height: 117px; flex: 0 0 117px; flex-direction: column; gap: var(--spacing-gap-micro); }
+.paymentBodyPaid { display: flex; height: 107px; flex: 0 0 107px; flex-direction: column; gap: var(--spacing-gap-small); }
+.paymentRows { display: flex; width: 318px; flex-direction: column; }
+.paymentBodyOutstanding .paymentRows { height: 100px; flex: 0 0 100px; }
+.paymentBodyPaid .paymentRows { height: 67px; flex: 0 0 67px; }
+.paymentRow { display: flex; width: 318px; align-items: center; justify-content: space-between; padding: var(--spacing-padding-card-compact) 0; font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: 17px; letter-spacing: -.7px; white-space: nowrap; }
+.paymentRowTotal { height: 33px; flex: 0 0 33px; }
+.paymentRowPaid { height: 33px; flex: 0 0 33px; }
+.paymentRowPaidFull { height: 34px; flex: 0 0 34px; border-bottom: 1px solid var(--color-grey-light); }
+.paymentRowBalance { height: 34px; flex: 0 0 34px; border-top: 1px solid var(--color-grey-light); font-weight: 500; }
+.paymentRow span { opacity: .7; }
+.paymentRow strong { color: var(--color-black-main); font-weight: 400; }
+.paymentRowBalance span, .paymentRowBalance strong { opacity: 1; font-weight: 500; }
+.paymentBodyOutstanding > p { height: 15px; flex: 0 0 15px; margin: 0; color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 15px; letter-spacing: -.6px; opacity: .7; white-space: nowrap; }
+.payButton { display: flex; width: 318px; height: 48px; flex: 0 0 48px; align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); background: var(--color-black-main); color: var(--color-white-main); }
+.payButton img { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.payButton strong { font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: 19px; letter-spacing: -.8px; }
+.receiptAction { display: flex; width: 318px; height: 32px; flex: 0 0 32px; align-items: center; justify-content: flex-start; gap: var(--spacing-gap-small); color: var(--color-black-main); text-decoration: none; }
+.receiptAction > img:first-child { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.receiptText { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; align-items: flex-start; }
+.receiptText strong { font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: 17px; letter-spacing: -.7px; white-space: nowrap; }
+.receiptText small { font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; opacity: .7; white-space: nowrap; }
+.receiptArrow { display: block; width: 32px; height: 32px; flex: 0 0 32px; margin-left: auto; }
+
 .helpSection { display: flex; width: 350px; height: 131px; flex-direction: column; }
-.helpRow { display: flex; width: 350px; align-items: center; justify-content: space-between; padding: 16px; border: 1px solid var(--color-black-main); color: var(--color-black-main); text-decoration: none; }
+.helpRow { display: flex; width: 350px; align-items: center; justify-content: space-between; padding: var(--spacing-padding-card); border: 1px solid var(--color-black-main); color: var(--color-black-main); text-decoration: none; }
 .helpRow:first-child { height: 66px; flex: 0 0 66px; }
 .helpRow:last-child { height: 65px; flex: 0 0 65px; border-top: 0; }
-.helpContent { display: flex; align-items: center; gap: 8px; }
+.helpContent { display: flex; align-items: center; gap: var(--spacing-gap-small); }
 .helpContent > img { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
 .helpText { display: flex; flex-direction: column; align-items: flex-start; }
-.helpText strong { font-size: 14px; font-weight: 500; line-height: normal; letter-spacing: -.7px; white-space: nowrap; }
-.helpText small { color: var(--color-black-main); font-size: 12px; font-weight: 400; line-height: normal; letter-spacing: -.6px; opacity: .7; white-space: nowrap; }
+.helpText strong { font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; white-space: nowrap; }
+.helpText small { color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: normal; letter-spacing: -.6px; opacity: .7; white-space: nowrap; }
 .helpArrow { display: block; width: 32px; height: 32px; flex: 0 0 32px; }
 
-.hotelInfo { display: flex; width: 350px; flex-direction: column; gap: 12px; }
-.hotelInfo h2, .contactHeading { margin: 0; font-size: 16px; font-weight: 600; line-height: normal; letter-spacing: -.8px; }
+.hotelInfo { display: flex; width: 350px; flex-direction: column; gap: var(--spacing-gap-element); }
+.hotelInfo h2, .contactHeading { margin: 0; font-size: var(--text-heading-h3); font-weight: var(--text-heading-h3--font-weight); line-height: normal; letter-spacing: -.8px; }
 .infoRows { display: flex; width: 350px; flex-direction: column; }
-.infoRow { display: flex; width: 350px; align-items: center; justify-content: space-between; color: var(--color-black-main); font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; opacity: .7; white-space: nowrap; }
-.infoRowFirst { min-height: 25px; padding-bottom: 8px; }
-.infoRowMiddle { min-height: 34px; padding: 8px 0; border-top: 1px solid var(--color-field-outline); }
-.infoRowLast { min-height: 35px; padding: 8px 0; border-top: 1px solid var(--color-field-outline); border-bottom: 1px solid var(--color-field-outline); }
-.infoRow strong { font-size: 14px; font-weight: 400; line-height: normal; letter-spacing: -.7px; }
+.infoRow { display: flex; width: 350px; align-items: center; justify-content: space-between; color: var(--color-black-main); font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; opacity: .7; white-space: nowrap; }
+.infoRowFirst { min-height: 25px; padding-bottom: var(--spacing-padding-card-compact); }
+.infoRowMiddle { min-height: 34px; padding: var(--spacing-padding-card-compact) 0; border-top: 1px solid var(--color-field-outline); }
+.infoRowLast { min-height: 35px; padding: var(--spacing-padding-card-compact) 0; border-top: 1px solid var(--color-field-outline); border-bottom: 1px solid var(--color-field-outline); }
+.infoRow strong { font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; }
 
-.contacts { display: flex; width: 350px; flex-direction: column; gap: 12px; }
+.contacts { display: flex; width: 350px; flex-direction: column; gap: var(--spacing-gap-element); }
 .contactHeading { color: var(--color-black-main); }
 .contactActions { display: grid; width: 350px; height: 61px; grid-template-columns: repeat(3, 1fr); border: 1px solid var(--color-black-main); }
-.contactAction { display: flex; height: 59px; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 12px; color: var(--color-black-main); font-size: 14px; font-weight: 500; line-height: normal; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
+.contactAction { display: flex; height: 59px; min-width: 0; flex-direction: column; align-items: center; justify-content: center; gap: var(--spacing-gap-micro); padding: var(--spacing-padding-button); color: var(--color-black-main); font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
 .contactAction + .contactAction { border-left: 1px solid var(--color-black-main); }
 .contactAction img { display: block; width: 16px; height: 16px; flex: 0 0 16px; }
 .error { margin: 16px 20px; color: var(--color-danger); font-size: 14px; }
@@ -82,6 +123,7 @@
   .header { margin-left: 16px; }
   .content { width: calc(100% - 32px); margin-left: 16px; }
   .bookingCard, .helpSection, .helpRow, .hotelInfo, .infoRows, .infoRow, .contacts, .contactActions { width: 100%; }
+  .paymentSection, .paymentHeader, .paymentRows, .paymentRow, .paymentFrameOutstanding, .paymentBodyOutstanding, .paymentBodyPaid, .payButton, .receiptAction { width: 100%; }
   .gallery, .gallerySlide { width: calc(100vw - 64px); }
   .gallerySlide { flex-basis: calc(100vw - 64px); }
   .bookingDetails, .stayDates { width: calc(100vw - 64px); }
@@ -92,7 +134,7 @@
   .helpContent { min-width: 0; }
   .helpText { min-width: 0; }
   .helpText strong, .helpText small { white-space: normal; }
-  .infoRow { gap: 12px; }
+  .infoRow { gap: var(--spacing-gap-element); }
   .infoRow strong { text-align: right; white-space: normal; }
   .contactAction { padding-inline: 4px; font-size: 13px; }
 }
