@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
+import { CornerMarks } from "@/components/bookings/corner-marks";
 import BookingPhotoGallery from "@/components/bookings/booking-photo-gallery";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import type { BookingRecord } from "@/lib/bookings/data";
@@ -149,16 +150,24 @@ function PaymentSummary({ record, receiptUrl }: { record: BookingRecord; receipt
   );
 }
 
-function HelpLinks() {
+function HelpLinks({ bookingId, entranceEnabled }: { bookingId: string; entranceEnabled: boolean }) {
+  const entranceRow = (
+    <>
+      <span className={styles.helpContent}>
+        <Image src="/assets/bookings/details/location-marker.svg" alt="" width={24} height={24} />
+        <span className={styles.helpText}><strong>Как найти вход?</strong><small>Фото входа и ориентиры</small></span>
+      </span>
+      <Image className={styles.helpArrow} src="/assets/bookings/details/arrow-right.svg" alt="" width={32} height={32} />
+    </>
+  );
+
   return (
     <div className={styles.helpSection}>
-      <div className={styles.helpRow}>
-        <span className={styles.helpContent}>
-          <Image src="/assets/bookings/details/location-marker.svg" alt="" width={24} height={24} />
-          <span className={styles.helpText}><strong>Как найти вход?</strong><small>Фото входа и ориентиры</small></span>
-        </span>
-        <Image className={styles.helpArrow} src="/assets/bookings/details/arrow-right.svg" alt="" width={32} height={32} />
-      </div>
+      {entranceEnabled ? (
+        <Link className={styles.helpRow} href={`/bookings/${bookingId}/entrance`}>{entranceRow}</Link>
+      ) : (
+        <div className={styles.helpRow}>{entranceRow}</div>
+      )}
       <div className={styles.helpRow}>
         <span className={styles.helpContent}>
           <Image src="/assets/bookings/details/clipboard.svg" alt="" width={24} height={24} />
@@ -229,10 +238,14 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
               </div>
             </div>
             <div className={styles.stayDates}>
-              <Image className={`${styles.dateCorner} ${styles.dateCornerTopLeft}`} src="/assets/bookings/details/corner-bracket.svg" alt="" width={24} height={24} />
-              <Image className={`${styles.dateCorner} ${styles.dateCornerBottomLeft}`} src="/assets/bookings/details/corner-bracket.svg" alt="" width={24} height={24} />
-              <Image className={`${styles.dateCorner} ${styles.dateCornerTopRight}`} src="/assets/bookings/details/corner-bracket.svg" alt="" width={24} height={24} />
-              <Image className={`${styles.dateCorner} ${styles.dateCornerBottomRight}`} src="/assets/bookings/details/corner-bracket.svg" alt="" width={24} height={24} />
+            <CornerMarks
+              classNames={{
+                topLeft: `${styles.dateCorner} ${styles.dateCornerTopLeft}`,
+                topRight: `${styles.dateCorner} ${styles.dateCornerTopRight}`,
+                bottomLeft: `${styles.dateCorner} ${styles.dateCornerBottomLeft}`,
+                bottomRight: `${styles.dateCorner} ${styles.dateCornerBottomRight}`,
+              }}
+            />
               <div className={styles.dateEvent}>
                 <Image src="/assets/bookings/details/calendar.svg" alt="" width={16} height={16} />
                 <div className={styles.dateDetails}>
@@ -258,10 +271,10 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
         {isUpcoming ? (
           <section className={styles.bookingStatusAndHelp} aria-label="Статус бронирования и информация для заселения">
             <span className={styles.daysBadge}>/ {daysLabel(daysUntilCheckIn(record.check_in))}</span>
-            <HelpLinks />
+            <HelpLinks bookingId={id} entranceEnabled={booking.status === "current"} />
           </section>
         ) : (
-          <HelpLinks />
+          <HelpLinks bookingId={id} entranceEnabled={booking.status === "current"} />
         )}
 
         <section className={styles.hotelInfo} aria-labelledby="hotel-info-heading">
