@@ -3,9 +3,12 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import styles from "@/app/bookings/[id]/entrance/route/route.module.css";
+import { confirmsHotelArrival } from "@/lib/bookings/arrival";
 import { formatRouteDuration, formatRouteInstruction } from "@/lib/bookings/route-format";
+import { getHotelEntryHref } from "@/lib/bookings/routes";
 
 type LatLng = [number, number];
 type RouteStep = { action: string; street: string };
@@ -93,6 +96,7 @@ export function HotelRouteMap({
   backHref: string;
   landmarks?: HotelRouteLandmark[];
 }) {
+  const router = useRouter();
   const [routeState, setRouteState] = useState<RouteState>("loading-map");
   const [message, setMessage] = useState("");
   const [routeError, setRouteError] = useState<RouteError>(null);
@@ -109,6 +113,7 @@ export function HotelRouteMap({
   const routeLineRef = useRef<LatLng[] | null>(null);
   const lastRouteOriginRef = useRef<LatLng | null>(null);
   const lastRouteRequestAtRef = useRef(0);
+  const arrivalHandledRef = useRef(false);
 
   const apiUrl = `/api/bookings/${encodeURIComponent(bookingId)}/route${testMode ? "?testMode=1" : ""}`;
 
@@ -215,6 +220,17 @@ export function HotelRouteMap({
       ({ coords }) => {
         const point: LatLng = [coords.latitude, coords.longitude];
         setCurrentPosition(point);
+        if (
+          !testMode
+          && !arrivalHandledRef.current
+          && destinationPoint
+          && confirmsHotelArrival(point, coords.accuracy, destinationPoint)
+        ) {
+          arrivalHandledRef.current = true;
+          stopWatchingLocation();
+          router.replace(getHotelEntryHref(bookingId));
+          return;
+        }
         if (!navigator.onLine) {
           setRouteState("offline");
           setRouteError("service");
@@ -245,7 +261,7 @@ export function HotelRouteMap({
       },
       { enableHighAccuracy: true, timeout: 15_000, maximumAge: 5_000 },
     );
-  }, [buildRoute, stopWatchingLocation]);
+  }, [bookingId, buildRoute, destinationPoint, router, stopWatchingLocation, testMode]);
 
   useEffect(() => {
     let active = true;

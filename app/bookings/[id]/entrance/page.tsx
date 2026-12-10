@@ -6,6 +6,7 @@ import { CornerMarks } from "@/components/bookings/corner-marks";
 import { Button } from "@/components/ui/button";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import { getEntranceGuideDemoData } from "@/lib/bookings/entrance-guide-demo-data";
+import { getHotelEntryHref } from "@/lib/bookings/routes";
 import styles from "./entrance.module.css";
 
 function StatusBar() {
@@ -132,9 +133,11 @@ export default async function EntranceDirectionsPage({ params }: { params: Promi
             <span>Построить маршрут</span>
           </Link>
         </Button>
-        <Button type="button" variant="ghost" className={styles.arrivalAction} disabled>
-          <Image src="/assets/bookings/entrance/arrival-arrow.svg" alt="" width={24} height={24} />
-          <span>Я у входа</span>
+        <Button asChild variant="ghost" className={styles.arrivalAction}>
+          <Link href={getHotelEntryHref(id)} aria-label="Я у входа">
+            <Image src="/assets/bookings/entrance/arrival-arrow.svg" alt="" width={24} height={24} />
+            <span>Я у входа</span>
+          </Link>
         </Button>
       </div>
     </main>
