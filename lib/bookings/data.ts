@@ -34,6 +34,8 @@ export type HotelRecord = {
   name: string;
   city: string;
   address: string;
+  latitude: number | null;
+  longitude: number | null;
   check_in_time: string;
   check_out_time: string;
   contact_phone: string | null;
@@ -81,7 +83,7 @@ export async function fetchBookingViews(options: { guestId?: string; bookingId?:
   const hotelIds = [...new Set(records.map((record) => record.hotel_id))];
   const guestIds = [...new Set(records.map((record) => record.guest_id))];
   const [hotelsResult, profilesResult] = await Promise.all([
-    hotelIds.length ? supabase.from("hotels").select("id,slug,name,city,address,check_in_time,check_out_time,contact_phone,contact_email,website").in("id", hotelIds) : Promise.resolve({ data: [], error: null }),
+    hotelIds.length ? supabase.from("hotels").select("id,slug,name,city,address,latitude,longitude,check_in_time,check_out_time,contact_phone,contact_email,website").in("id", hotelIds) : Promise.resolve({ data: [], error: null }),
     guestIds.length ? supabase.from("profiles").select("user_id,full_name,email").in("user_id", guestIds) : Promise.resolve({ data: [], error: null }),
   ]);
   if (hotelsResult.error) return { bookings: [], error: "Не удалось загрузить информацию об отелях." };

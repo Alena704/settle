@@ -36,7 +36,6 @@ export default async function EntranceDirectionsPage({ params }: { params: Promi
 
   const { hotel } = booking;
   const guide = getEntranceGuideDemoData(hotel.slug);
-  const mapQuery = `${hotel.name}, ${hotel.city}, ${hotel.address}`;
 
   return (
     <main className={styles.page}>
@@ -128,10 +127,10 @@ export default async function EntranceDirectionsPage({ params }: { params: Promi
 
       <div className={styles.actions}>
         <Button asChild variant="outline" className={styles.routeAction}>
-          <a href={`https://maps.google.com/?q=${encodeURIComponent(mapQuery)}`} target="_blank" rel="noreferrer">
+          <Link href={`/bookings/${id}/entrance/route`} aria-label={`Построить маршрут до ${hotel.name}`}>
             <Image src="/assets/bookings/entrance/route-arrow.svg" alt="" width={24} height={24} />
             <span>Построить маршрут</span>
-          </a>
+          </Link>
         </Button>
         <Button type="button" variant="ghost" className={styles.arrivalAction} disabled>
           <Image src="/assets/bookings/entrance/arrival-arrow.svg" alt="" width={24} height={24} />
