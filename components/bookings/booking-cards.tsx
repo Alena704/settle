@@ -1,19 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
+import { CornerMarks } from "@/components/bookings/corner-marks";
 import type { BookingCardData } from "@/lib/bookings/demo-data";
 import { formatDateRange } from "@/lib/bookings/demo-data";
 import styles from "@/app/bookings/bookings.module.css";
-
-function CornerMarks() {
-  return (
-    <>
-      <Image className={`${styles.corner} ${styles.cornerTopLeft}`} src="/assets/bookings/corner.svg" alt="" width={24} height={24} />
-      <Image className={`${styles.corner} ${styles.cornerTopRight}`} src="/assets/bookings/corner.svg" alt="" width={24} height={24} />
-      <Image className={`${styles.corner} ${styles.cornerBottomLeft}`} src="/assets/bookings/corner.svg" alt="" width={24} height={24} />
-      <Image className={`${styles.corner} ${styles.cornerBottomRight}`} src="/assets/bookings/corner.svg" alt="" width={24} height={24} />
-    </>
-  );
-}
 
 export function CurrentBookingCard({ booking }: { booking: BookingCardData }) {
   return (
@@ -22,7 +12,15 @@ export function CurrentBookingCard({ booking }: { booking: BookingCardData }) {
         <Image className={styles.currentPhoto} src={booking.photo} alt={`Фотография: ${booking.hotelName}`} fill priority sizes="350px" unoptimized />
         <div className={styles.photoShade} />
       </div>
-      <CornerMarks />
+      <CornerMarks
+        color="white"
+        classNames={{
+          topLeft: `${styles.corner} ${styles.cornerTopLeft}`,
+          topRight: `${styles.corner} ${styles.cornerTopRight}`,
+          bottomLeft: `${styles.corner} ${styles.cornerBottomLeft}`,
+          bottomRight: `${styles.corner} ${styles.cornerBottomRight}`,
+        }}
+      />
       <div className={styles.currentContent}>
         <div className={styles.currentSummary}>
           <span className={styles.stayBadge}>/ Можно заселяться</span>
