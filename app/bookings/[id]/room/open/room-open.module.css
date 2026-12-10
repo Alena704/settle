@@ -12,7 +12,9 @@
 .cornerBottomRight { right: -12px; bottom: 0; transform: rotate(180deg); }
 .description { min-height: 68px; margin: 0; color: var(--color-black-main); font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; opacity: .7; }
 .actions { position: fixed; z-index: 10; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; width: min(calc(100vw - 40px), 350px); transform: translateX(-50%); }
-.openButton { display: flex; width: 100%; height: var(--spacing-button-large-height); min-height: var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); border: 0; background: var(--color-black-main); color: var(--color-white-main); font-family: var(--font-ui); font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: normal; letter-spacing: -.8px; }
+.actions form { width: 100%; }
+.actions > p { margin: 0 0 var(--spacing-gap-small); padding: var(--spacing-gap-small); background: var(--color-white-main); }
+.openButton { display: flex; width: 100%; height: var(--spacing-button-large-height); min-height: var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); border: 0; background: var(--color-black-main); color: var(--color-white-main); font-family: var(--font-ui); font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: normal; letter-spacing: -.8px; text-decoration: none; }
 .openButton img { display: block; width: 24px; height: 24px; flex: 0 0 24px; filter: brightness(0) invert(1); }
 .openButton:disabled { background: var(--color-black-main); color: var(--color-white-main); opacity: 1; cursor: default; }
 .error { max-width: 350px; margin: 24px auto; color: var(--color-danger); font-size: var(--text-body-m-regular); }

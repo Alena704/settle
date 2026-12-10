@@ -9,3 +9,11 @@ export function getRoomSearchHref(bookingId: string) {
 export function getRoomOpenHref(bookingId: string) {
   return `${getRoomSearchHref(bookingId)}/open`;
 }
+
+export function getCheckInHref(bookingId: string) {
+  return `/bookings/${encodeURIComponent(bookingId)}/check-in`;
+}
+
+export function getWifiHref(bookingId: string) {
+  return `/bookings/${encodeURIComponent(bookingId)}/wifi`;
+}

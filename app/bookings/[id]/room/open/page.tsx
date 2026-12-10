@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import { CornerMarks } from "@/components/bookings/corner-marks";
-import { Button } from "@/components/ui/button";
 import { RoomFlowHeader, RoomFlowSteps, RoomFlowStatusBar, RoomHelpLink, RoomInfoCard } from "@/components/bookings/room-flow-components";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import { getRoomSearchHref } from "@/lib/bookings/routes";
+import { OpenDoorForm } from "./open-door-form";
 import styles from "./room-open.module.css";
 
 const OPENING_DESCRIPTION = "Подойдите к двери вашего номера и откройте её с помощью приложения. Дверь оборудована электронным замком. Нажмите кнопку ниже, чтобы открыть дверь номера.";
@@ -46,10 +46,7 @@ export default async function RoomOpenPage({ params }: { params: Promise<{ id: s
         </div>
       </div>
       <div className={styles.actions}>
-        <Button className={styles.openButton} type="button" disabled>
-          <Image src="/assets/bookings/room/open-key.svg" alt="" width={24} height={24} />
-          <span>Открыть дверь</span>
-        </Button>
+        <OpenDoorForm bookingId={id} />
       </div>
     </main>
   );

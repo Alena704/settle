@@ -28,7 +28,7 @@ export function RoomFlowHeader({ title, backHref, backLabel }: { title: string; 
   );
 }
 
-export function RoomFlowSteps({ activeStep }: { activeStep: 3 | 4 }) {
+export function RoomFlowSteps({ activeStep }: { activeStep: 3 | 4 | 5 }) {
   return (
     <nav className={styles.steps} aria-label="Шаги самостоятельного заселения">
       {[1, 2, 3, 4, 5].map((step) => (
