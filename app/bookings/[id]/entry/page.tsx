@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { CornerMarks } from "@/components/bookings/corner-marks";
 import { Button } from "@/components/ui/button";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
+import { getRoomSearchHref } from "@/lib/bookings/routes";
 import styles from "./entry.module.css";
 
 const ENTRY_INSTRUCTIONS = "Подойдите к главному входу и откройте дверь с помощью приложения. Дверь оборудована электронным замком. Нажмите кнопку ниже, чтобы открыть вход.";
@@ -113,9 +114,11 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
           </div>
         </div>
 
-        <Button type="button" className={styles.openButton} disabled>
-          <Image src="/assets/bookings/hotel-entry/door-key.svg" alt="" width={24} height={24} />
-          <span>Открыть вход</span>
+        <Button asChild className={styles.openButton}>
+          <Link href={getRoomSearchHref(id)} aria-label="Открыть вход">
+            <Image src="/assets/bookings/hotel-entry/door-key.svg" alt="" width={24} height={24} />
+            <span>Открыть вход</span>
+          </Link>
         </Button>
       </div>
     </main>
