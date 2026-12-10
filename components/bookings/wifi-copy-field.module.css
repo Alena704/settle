@@ -1,0 +1,9 @@
+.fieldGroup { display: flex; min-width: 0; flex-direction: column; gap: var(--spacing-gap-tight); }
+.label { font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: normal; letter-spacing: -.6px; }
+.field { position: relative; display: flex; width: 100%; height: 42px; align-items: center; justify-content: space-between; gap: var(--spacing-gap-small); padding: var(--spacing-padding-button); }
+.value { min-width: 0; overflow: hidden; color: var(--color-black-main); font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; text-overflow: ellipsis; white-space: nowrap; }
+.copyButton { position: relative; z-index: 1; display: flex; width: 20px; height: 20px; flex: 0 0 20px; align-items: center; justify-content: center; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.copyButton img { display: block; width: 16px; height: 16px; }
+.copyButton:disabled { cursor: default; opacity: .35; }
+.outline { position: absolute; z-index: 0; inset: 0; display: block; width: 100%; height: 42px; pointer-events: none; }
+.copied { color: var(--color-success); font-size: var(--text-body-s-regular); line-height: 16px; }

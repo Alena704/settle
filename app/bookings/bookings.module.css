@@ -18,6 +18,7 @@
 .scrollArea::-webkit-scrollbar { display: none; }
 
 .hero { position: relative; height: 627px; overflow: hidden; color: var(--color-white-main); }
+.heroCheckedIn { height: 608px; }
 .heroBackdrop { position: absolute; z-index: 0; inset: -12px -12px auto; height: 679px; overflow: visible; -webkit-filter: blur(12px); filter: blur(12px); pointer-events: none; }
 .backdropImageClip { position: absolute; inset: 0; overflow: hidden; }
 .backdropPhoto { left: calc(15.1344px - 13.06%) !important; top: 12px !important; width: calc(125.96% - 30.2304px) !important; height: calc(100% - 24px) !important; max-width: none !important; object-fit: cover; }
@@ -39,19 +40,26 @@
 .currentHeading { display: flex; flex-direction: column; gap: var(--spacing-gap-micro); margin-top: var(--spacing-gap-group); }
 .currentHeading p { margin: 0; font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: 17px; letter-spacing: -.7px; }
 .currentHeading h1 { margin: 0; font-size: var(--text-heading-section); font-weight: var(--text-heading-section--font-weight); line-height: 24px; letter-spacing: -1px; }
+.currentHeadingCheckedIn h1 { line-height: 24px; }
+.currentHeadingCheckedIn + .currentCard { margin-top: 12px; }
 
 .currentCard { position: relative; width: 100%; height: 424px; margin-top: var(--spacing-gap-element); }
 .currentPhotoWrap { position: absolute; top: 12px; left: 0; width: 100%; height: 400px; overflow: hidden; }
 .currentPhoto { display: block; object-fit: cover; }
 .photoShade { position: absolute; inset: 0; background: linear-gradient(21.964deg, rgb(0 0 0 / 45%) 24.033%, transparent 50.814%); }
 .stayBadge { display: flex; width: 117px; height: 22px; align-items: center; padding: var(--spacing-padding-button-tight); background: var(--color-green-main); color: var(--color-ink); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.stayBadgeCheckedIn { width: max-content; background: var(--color-blue-sky); }
 .currentContent { position: absolute; right: var(--spacing-padding-card); bottom: 28px; left: var(--spacing-padding-card); display: flex; flex-direction: column; gap: var(--spacing-gap-group); }
 .currentSummary { display: flex; width: 137px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-small); }
+.currentSummaryCheckedIn { width: max-content; max-width: 100%; }
 .currentDetails { display: flex; width: 100%; flex-direction: column; gap: var(--spacing-gap-tight); color: var(--color-white-main); }
 .currentDates { margin: 0; font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: 17px; letter-spacing: -.7px; }
 .currentHotelDetails { display: flex; flex-direction: column; gap: var(--spacing-gap-micro); }
 .currentDetails h2 { margin: 0; font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: 17px; letter-spacing: -.7px; }
 .currentCity { margin: 0; font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 15px; letter-spacing: -.6px; }
+.currentDetailsCheckedIn { display: flex; flex-direction: column; gap: var(--spacing-gap-tight); color: var(--color-white-main); }
+.currentHotelLine { margin: 0; font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: 17px; letter-spacing: -.7px; white-space: nowrap; }
+.currentCheckout { margin: 0; font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 15px; letter-spacing: -.6px; white-space: nowrap; }
 .corner { position: absolute; z-index: 1; width: 24px; height: 24px; }
 .cornerTopLeft { top: 0; left: -12px; }
 .cornerTopRight { top: 0; right: -12px; transform: rotate(90deg); }
@@ -59,8 +67,19 @@
 .cornerBottomLeft { bottom: 0; left: -12px; transform: rotate(270deg); }
 .detailsButton { display: flex; width: 100%; height: var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); border: 0; background: var(--color-page); color: var(--color-ink); cursor: pointer; font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: 20px; letter-spacing: -.8px; }
 .detailsButton img { display: block; width: 24px; height: 24px; filter: brightness(0); }
+.currentActions { display: flex; width: 100%; flex-direction: column; gap: var(--spacing-gap-small); }
+.detailsButtonCheckedIn { border: 1px solid var(--color-white-main); background: rgb(255 255 255 / 10%); color: var(--color-white-main); backdrop-filter: blur(4px); }
+.detailsButtonCheckedIn img { filter: brightness(0) invert(1); }
 
 .content { display: flex; width: min(350px, calc(100% - 32px)); flex-direction: column; gap: var(--spacing-gap-group); margin: var(--spacing-gap-group) 0 0 max(16px, calc((100% - 344px) / 2)); padding-bottom: 100px; }
+.contentCheckedIn { width: 350px; margin: var(--spacing-gap-group) auto 0; }
+.nearbyCard { display: flex; width: 100%; flex-direction: column; align-items: center; gap: var(--spacing-gap-group); padding: var(--spacing-padding-card); background: var(--color-white-main); }
+.nearbyDetails { display: flex; width: 100%; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-micro); }
+.nearbyDetails h2 { margin: 0; font-size: var(--text-heading-h3); font-weight: var(--text-heading-h3--font-weight); line-height: 19px; letter-spacing: -.8px; }
+.nearbyDetails p { margin: 0; color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 15px; letter-spacing: -.6px; opacity: .7; }
+.nearbyMap { display: block; width: 150px; height: 175px; object-fit: cover; }
+.nearbyButton { display: flex; width: 100%; min-height: var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); border: 1px solid var(--color-black-main); background: rgb(255 255 255 / 10%); color: var(--color-black-main); cursor: pointer; font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: 20px; letter-spacing: -.8px; text-decoration: none; backdrop-filter: blur(4px); }
+.nearbyButton img { display: block; width: 24px; height: 24px; flex: 0 0 24px; filter: brightness(0); }
 .upcomingSection, .pastSection { display: flex; flex-direction: column; gap: var(--spacing-gap-element); }
 .sectionHeading { display: flex; min-height: 19px; align-items: center; justify-content: space-between; gap: var(--spacing-gap-small); }
 .sectionHeading h2, .pastSection > h2 { margin: 0; font-size: var(--text-heading-h3); font-weight: var(--text-heading-h3--font-weight); line-height: 19px; letter-spacing: -.8px; }
@@ -95,8 +114,11 @@
 
 @media (max-width: 350px) {
   .heroInner, .content { width: calc(100% - 32px); }
+  .contentCheckedIn { width: calc(100% - 32px); }
   .content { margin-left: 16px; }
+  .contentCheckedIn { margin-inline: auto; }
   .currentContent { right: 12px; left: 12px; }
   .currentSummary { width: min(137px, 100%); }
   .upcomingTrack { margin-right: -16px; padding-right: 16px; }
+  .nearbyButton { width: 100%; }
 }

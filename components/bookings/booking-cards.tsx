@@ -1,11 +1,16 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CornerMarks } from "@/components/bookings/corner-marks";
+import { ReopenDoorButton } from "@/components/bookings/reopen-door-button";
 import type { BookingCardData } from "@/lib/bookings/demo-data";
+import type { BookingRecord } from "@/lib/bookings/data";
 import { formatDateRange } from "@/lib/bookings/demo-data";
 import styles from "@/app/bookings/bookings.module.css";
 
-export function CurrentBookingCard({ booking }: { booking: BookingCardData }) {
+export function CurrentBookingCard({ booking }: { booking: BookingCardData & { record?: Pick<BookingRecord, "status" | "room_number"> } }) {
+  const isCheckedIn = booking.record?.status === "checked_in";
+  const checkoutDate = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long" }).format(new Date(`${booking.checkOut}T12:00:00`));
+
   return (
     <article className={styles.currentCard} aria-label={`Текущее бронирование: ${booking.hotelName}`}>
       <div className={styles.currentPhotoWrap}>
@@ -22,20 +27,41 @@ export function CurrentBookingCard({ booking }: { booking: BookingCardData }) {
         }}
       />
       <div className={styles.currentContent}>
-        <div className={styles.currentSummary}>
-          <span className={styles.stayBadge}>/ Можно заселяться</span>
-          <div className={styles.currentDetails}>
-            <p className={styles.currentDates}>/ {formatDateRange(booking.checkIn, booking.checkOut)}</p>
-            <div className={styles.currentHotelDetails}>
-              <h2>{booking.hotelName}</h2>
-              <p className={styles.currentCity}>{booking.city}</p>
+        <div className={`${styles.currentSummary} ${isCheckedIn ? styles.currentSummaryCheckedIn : ""}`}>
+          <span className={`${styles.stayBadge} ${isCheckedIn ? styles.stayBadgeCheckedIn : ""}`}>
+            {isCheckedIn ? "/ Вы заселены" : "/ Можно заселяться"}
+          </span>
+          {isCheckedIn ? (
+            <div className={styles.currentDetailsCheckedIn}>
+              <p className={styles.currentHotelLine}>
+                {booking.hotelName}{booking.record?.room_number ? ` / № ${booking.record.room_number}` : ""}
+              </p>
+              <p className={styles.currentCheckout}>Выезд {checkoutDate}</p>
             </div>
-          </div>
+          ) : (
+            <div className={styles.currentDetails}>
+              <p className={styles.currentDates}>/ {formatDateRange(booking.checkIn, booking.checkOut)}</p>
+              <div className={styles.currentHotelDetails}>
+                <h2>{booking.hotelName}</h2>
+                <p className={styles.currentCity}>{booking.city}</p>
+              </div>
+            </div>
+          )}
         </div>
-        <Link className={styles.detailsButton} href={`/bookings/${booking.id}`}>
-          <Image src="/assets/bookings/arrow-right.svg" alt="" width={24} height={24} />
-          <span>Подробнее</span>
-        </Link>
+        {isCheckedIn ? (
+          <div className={styles.currentActions}>
+            <Link className={`${styles.detailsButton} ${styles.detailsButtonCheckedIn}`} href={`/bookings/${booking.id}`}>
+              <Image src="/assets/bookings/arrow-right.svg" alt="" width={24} height={24} />
+              <span>Подробнее</span>
+            </Link>
+            <ReopenDoorButton bookingId={booking.id} />
+          </div>
+        ) : (
+          <Link className={styles.detailsButton} href={`/bookings/${booking.id}`}>
+            <Image src="/assets/bookings/arrow-right.svg" alt="" width={24} height={24} />
+            <span>Подробнее</span>
+          </Link>
+        )}
       </div>
     </article>
   );

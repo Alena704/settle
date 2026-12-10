@@ -56,6 +56,7 @@ test("Supabase RLS, roles, constraints, and admin CRUD", async () => {
   const guestId = guestSession.user.id;
 
   let createdIds: string[] = [];
+  let checkInFixtureId: string | null = null;
   let originalMetadata: Record<string, unknown> | null = null;
   let shouldRestoreMetadata = false;
   const suffix = `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
@@ -98,6 +99,75 @@ test("Supabase RLS, roles, constraints, and admin CRUD", async () => {
     expect(insertError).toBeNull();
     const fixtureId = inserted!.id as string;
     createdIds.push(fixtureId);
+
+    const { data: severny, error: hotelLookupError } = await admin.from("hotels").select("id").eq("slug", "hotel-severny-demo").single();
+    expect(hotelLookupError).toBeNull();
+    expect(severny?.id).toBeTruthy();
+    const today = new Date().toISOString().slice(0, 10);
+    const tomorrow = new Date(`${today}T00:00:00.000Z`);
+    tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+    const { data: checkInFixture, error: checkInInsertError } = await admin.from("bookings").insert({
+      ...basePayload,
+      guest_id: guestId,
+      hotel_id: severny!.id,
+      external_source: "settle-e2e-check-in",
+      external_booking_id: suffix,
+      check_in: today,
+      check_out: tomorrow.toISOString().slice(0, 10),
+      room_type: "Тестовый номер для заселения",
+    }).select("id").single();
+    expect(checkInInsertError).toBeNull();
+    checkInFixtureId = checkInFixture!.id as string;
+    createdIds.push(checkInFixtureId);
+
+    const { error: anonymousCheckInError } = await anonymous.rpc("complete_guest_check_in", { p_booking_id: checkInFixtureId });
+    expect(anonymousCheckInError).not.toBeNull();
+
+    const futureCheckIn = new Date(`${today}T00:00:00.000Z`);
+    futureCheckIn.setUTCDate(futureCheckIn.getUTCDate() + 3);
+    const futureCheckOut = new Date(futureCheckIn);
+    futureCheckOut.setUTCDate(futureCheckOut.getUTCDate() + 1);
+    const futureExternalId = `${suffix}-future`;
+    const { data: futureFixture, error: futureInsertError } = await admin.from("bookings").insert({
+      ...basePayload,
+      guest_id: guestId,
+      hotel_id: severny!.id,
+      external_source: "settle-e2e-check-in",
+      external_booking_id: futureExternalId,
+      check_in: futureCheckIn.toISOString().slice(0, 10),
+      check_out: futureCheckOut.toISOString().slice(0, 10),
+      room_type: "Тестовый будущий номер",
+    }).select("id").single();
+    expect(futureInsertError).toBeNull();
+    const futureFixtureId = futureFixture!.id as string;
+    createdIds.push(futureFixtureId);
+    const { data: earlyTransition, error: earlyTransitionError } = await guest.rpc("complete_guest_check_in", { p_booking_id: futureFixtureId });
+    expect(earlyTransitionError).toBeNull();
+    expect(earlyTransition).toBe(false);
+
+    const { data: transitioned, error: checkInError } = await guest.rpc("complete_guest_check_in", { p_booking_id: checkInFixtureId });
+    expect(checkInError).toBeNull();
+    expect(transitioned).toBe(true);
+    const { data: adminTransition, error: adminTransitionError } = await admin.rpc("complete_guest_check_in", { p_booking_id: checkInFixtureId });
+    expect(adminTransitionError).toBeNull();
+    expect(adminTransition).toBe(false);
+    const { data: repeated, error: repeatedError } = await guest.rpc("complete_guest_check_in", { p_booking_id: checkInFixtureId });
+    expect(repeatedError).toBeNull();
+    expect(repeated).toBe(true);
+    const { data: persisted, error: persistedError } = await guest.from("bookings").select("status,room_type").eq("id", checkInFixtureId).single();
+    expect(persistedError).toBeNull();
+    expect(persisted?.status).toBe("checked_in");
+    expect(persisted?.room_type).toBe("Тестовый номер для заселения");
+    const { data: ownWifi, error: ownWifiError } = await guest.rpc("get_booking_wifi", { p_booking_id: checkInFixtureId });
+    expect(ownWifiError).toBeNull();
+    expect(ownWifi).toHaveLength(1);
+    const { data: foreignTransition, error: foreignTransitionError } = await guest.rpc("complete_guest_check_in", { p_booking_id: fixtureId });
+    expect(foreignTransitionError).toBeNull();
+    expect(foreignTransition).toBe(false);
+    const { data: guestFieldUpdate, error: guestFieldUpdateError } = await guest.from("bookings")
+      .update({ room_type: "Изменение поля гостем запрещено" }).eq("id", checkInFixtureId).select("id");
+    expect(guestFieldUpdateError).toBeNull();
+    expect(guestFieldUpdate).toHaveLength(0);
 
     const foreignRead = await apiRequest(`/rest/v1/bookings?select=id&id=eq.${fixtureId}`, guestToken);
     recordEvidence(evidence, "foreignBookingRead", { http: foreignRead.status, rows: Array.isArray(foreignRead.body) ? foreignRead.body.length : null });
@@ -164,7 +234,7 @@ test("Supabase RLS, roles, constraints, and admin CRUD", async () => {
   } finally {
     if (originalMetadata && shouldRestoreMetadata) await guest.auth.updateUser({ data: originalMetadata });
     const { data: fixtures } = await admin.from("bookings").select("id")
-      .eq("external_source", "settle-e2e").in("external_booking_id", [suffix, `${suffix}-guest`]);
+      .in("external_source", ["settle-e2e", "settle-e2e-check-in"]).in("external_booking_id", [suffix, `${suffix}-guest`, `${suffix}-future`]);
     const fixtureIds = [...createdIds, ...(fixtures ?? []).map((row) => row.id as string)];
     if (fixtureIds.length) await admin.from("bookings").delete().in("id", [...new Set(fixtureIds)]);
   }

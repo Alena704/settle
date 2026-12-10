@@ -4,6 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { CornerMarks } from "@/components/bookings/corner-marks";
 import BookingPhotoGallery from "@/components/bookings/booking-photo-gallery";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
+import { getWifiHref } from "@/lib/bookings/routes";
 import type { BookingRecord } from "@/lib/bookings/data";
 import styles from "../details.module.css";
 
@@ -37,7 +38,8 @@ function guestLabel(count: number) {
 }
 
 function currentStatus(booking: { status: string }, displayStatus: string) {
-  if (displayStatus === "current" || booking.status === "checked_in") return "Можно заселяться";
+  if (booking.status === "checked_in") return "Вы заселены";
+  if (displayStatus === "current") return "Можно заселяться";
   if (booking.status === "completed") return "Завершено";
   if (booking.status === "cancelled") return "Отменено";
   return "Подтверждено";
@@ -191,6 +193,7 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
   if (!booking?.hotel) notFound();
 
   const { record, hotel } = booking;
+  const isCheckedIn = record.status === "checked_in";
   const isUpcoming = booking.status === "upcoming";
   let receiptUrl: string | null = null;
   if (isUpcoming && record.payment_status === "paid" && record.receipt_path) {
@@ -219,7 +222,7 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
         <h1>Бронирование</h1>
       </header>
 
-      <div className={`${styles.content} ${isUpcoming ? styles.contentUpcoming : ""}`}>
+      <div className={`${styles.content} ${isUpcoming ? styles.contentUpcoming : ""} ${isCheckedIn ? styles.contentCheckedIn : ""}`}>
         <section
           className={`${styles.bookingCard} ${isUpcoming ? styles.bookingCardUpcoming : ""}`}
           aria-label={`Бронирование в отеле ${hotel.name}`}
@@ -227,7 +230,7 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
           <BookingPhotoGallery photos={booking.photos} hotelName={hotel.name} fallbackPhoto={booking.photo} />
           <div className={styles.bookingDetails}>
             <div className={styles.hotelSummary}>
-              <span className={isUpcoming ? styles.bookingConfirmedBadge : styles.statusBadge}>
+              <span className={isUpcoming ? styles.bookingConfirmedBadge : `${styles.statusBadge} ${isCheckedIn ? styles.bookingStatusCheckedIn : ""}`}>
                 {isUpcoming ? "/ Бронирование подтверждено" : `/ ${currentStatus(record, booking.status)}`}
               </span>
               <div className={styles.hotelText}>
@@ -268,38 +271,71 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
           {isUpcoming && <PaymentSummary record={record} receiptUrl={receiptUrl} />}
         </section>
 
-        {isUpcoming ? (
-          <section className={styles.bookingStatusAndHelp} aria-label="Статус бронирования и информация для заселения">
-            <span className={styles.daysBadge}>/ {daysLabel(daysUntilCheckIn(record.check_in))}</span>
-            <HelpLinks bookingId={id} entranceEnabled={booking.status === "current"} />
-          </section>
-        ) : (
-          <HelpLinks bookingId={id} entranceEnabled={booking.status === "current"} />
-        )}
-
-        <section className={styles.hotelInfo} aria-labelledby="hotel-info-heading">
-          <h2 id="hotel-info-heading">О бронировании</h2>
-          <div className={styles.infoRows}>
-            {infoRows.map((row, index) => (
-              <div className={`${styles.infoRow} ${index === 0 ? styles.infoRowFirst : index === infoRows.length - 1 ? styles.infoRowLast : styles.infoRowMiddle}`} key={row.label}>
-                <span>{row.label}</span>
-                <strong>{row.value}</strong>
+        {isCheckedIn ? (
+          <>
+            <section className={styles.contacts} aria-labelledby="contacts-heading">
+              <h2 className={styles.contactHeading} id="contacts-heading">Связаться с отелем</h2>
+              <div className={styles.contactActions}>
+                <ContactLink kind="call" label="Позвонить" href={hotel.contact_phone ? `tel:${hotel.contact_phone}` : undefined} />
+                <ContactLink kind="chat" label="Написать" href={hotel.contact_phone ? `sms:${hotel.contact_phone}` : undefined} />
+                <ContactLink kind="email" label="Email" href={hotel.contact_email ? `mailto:${hotel.contact_email}` : undefined} />
               </div>
-            ))}
-          </div>
-        </section>
+            </section>
 
-        <section className={styles.contacts} aria-labelledby="contacts-heading">
-          <h2 className={styles.contactHeading} id="contacts-heading">Связаться с отелем</h2>
-          <div className={styles.contactActions}>
-            <ContactLink kind="call" label="Позвонить" href={hotel.contact_phone ? `tel:${hotel.contact_phone}` : undefined} />
-            <ContactLink kind="chat" label="Написать" href={hotel.contact_phone ? `sms:${hotel.contact_phone}` : undefined} />
-            <ContactLink kind="email" label="Email" href={hotel.contact_email ? `mailto:${hotel.contact_email}` : undefined} />
-          </div>
-        </section>
+            <section className={styles.checkedInHelp} aria-labelledby="checked-in-help-heading">
+              <h2 id="checked-in-help-heading">Все необходимое под рукой</h2>
+              <Link className={styles.checkedInWifiLink} href={getWifiHref(id)}>
+                <Image src="/assets/bookings/hotel-entry/help-wifi.svg" alt="" width={24} height={24} />
+                <span className={styles.checkedInWifiText}>
+                  <strong>Как подключиться к Wi-Fi?</strong>
+                  <small>Название сети и пароль</small>
+                </span>
+                <Image className={styles.checkedInWifiArrow} src="/assets/bookings/details/arrow-right.svg" alt="" width={32} height={32} />
+              </Link>
+            </section>
+
+            <HotelInfo rows={infoRows} />
+          </>
+        ) : (
+          <>
+            {isUpcoming ? (
+              <section className={styles.bookingStatusAndHelp} aria-label="Статус бронирования и информация для заселения">
+                <span className={styles.daysBadge}>/ {daysLabel(daysUntilCheckIn(record.check_in))}</span>
+                <HelpLinks bookingId={id} entranceEnabled={booking.status === "current"} />
+              </section>
+            ) : (
+              <HelpLinks bookingId={id} entranceEnabled={booking.status === "current"} />
+            )}
+            <HotelInfo rows={infoRows} />
+            <section className={styles.contacts} aria-labelledby="contacts-heading">
+              <h2 className={styles.contactHeading} id="contacts-heading">Связаться с отелем</h2>
+              <div className={styles.contactActions}>
+                <ContactLink kind="call" label="Позвонить" href={hotel.contact_phone ? `tel:${hotel.contact_phone}` : undefined} />
+                <ContactLink kind="chat" label="Написать" href={hotel.contact_phone ? `sms:${hotel.contact_phone}` : undefined} />
+                <ContactLink kind="email" label="Email" href={hotel.contact_email ? `mailto:${hotel.contact_email}` : undefined} />
+              </div>
+            </section>
+          </>
+        )}
 
       </div>
     </main>
+  );
+}
+
+function HotelInfo({ rows }: { rows: { label: string; value: string }[] }) {
+  return (
+    <section className={styles.hotelInfo} aria-labelledby="hotel-info-heading">
+      <h2 id="hotel-info-heading">О бронировании</h2>
+      <div className={styles.infoRows}>
+        {rows.map((row, index) => (
+          <div className={`${styles.infoRow} ${index === 0 ? styles.infoRowFirst : index === rows.length - 1 ? styles.infoRowLast : styles.infoRowMiddle}`} key={row.label}>
+            <span>{row.label}</span>
+            <strong>{row.value}</strong>
+          </div>
+        ))}
+      </div>
+    </section>
   );
 }
 

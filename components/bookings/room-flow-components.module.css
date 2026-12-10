@@ -1,0 +1,37 @@
+.statusBar { position: static; z-index: auto; top: auto; left: auto; width: 100%; height: 28px; flex: 0 0 28px; margin: 0; }
+.statusBar > span:last-child { gap: 11px; }
+.statusBar > span:last-child > img { width: 19.458px; height: 13.785px; }
+.statusBar .battery { width: 24.348px; height: 11.033px; border-width: 1.141px; }
+.statusBar .battery::after { top: 3.8px; right: -3.424px; width: 1.522px; height: 3.424px; }
+.statusBar .battery i { inset: .76px; }
+
+.header { position: relative; display: flex; width: 100%; height: 32px; flex: 0 0 32px; align-items: center; }
+.header h1 { position: absolute; left: 50%; margin: 0; transform: translateX(-50%); font-family: var(--font-heading-screen); font-size: var(--text-heading-screen); font-weight: var(--text-heading-screen--font-weight); line-height: normal; letter-spacing: -.52px; white-space: nowrap; }
+.backLink { display: flex; width: 32px; height: 32px; flex: 0 0 32px; align-items: center; justify-content: center; }
+.backLink img { display: block; width: 32px; height: 32px; transform: rotate(180deg); }
+
+.steps { display: flex; align-items: center; justify-content: center; gap: var(--spacing-gap-small); }
+.step, .activeStep { display: flex; width: 26px; height: 26px; flex: 0 0 26px; align-items: center; justify-content: center; background: var(--color-white-main); color: var(--color-black-main); font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: normal; letter-spacing: -.8px; }
+.activeStep { border: 2px solid var(--color-black-main); background: var(--color-black-main); color: var(--color-white-main); }
+
+.roomCardFrame { position: relative; width: 100%; height: 152px; flex: 0 0 152px; }
+.roomCard { position: absolute; top: 12px; left: 0; display: flex; width: 100%; height: 128px; align-items: flex-start; padding: var(--spacing-padding-card); background: var(--color-white-main); }
+.roomCardFrameOpening { height: 128px; flex-basis: 128px; }
+.roomCardOpening { top: 0; height: 128px; }
+.roomText { display: flex; width: 100%; min-width: 0; flex: 1 1 auto; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-micro); }
+.roomLabel { font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; }
+.roomNumber { max-width: 100%; overflow: hidden; font-size: 48px; font-weight: 600; line-height: normal; letter-spacing: -2.4px; text-overflow: ellipsis; white-space: nowrap; }
+.roomDescription { max-width: 100%; overflow: hidden; font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; text-overflow: ellipsis; white-space: nowrap; }
+.floor { position: absolute; top: 16px; right: 16px; flex: 0 0 auto; padding: var(--spacing-gap-tight); background: var(--color-green-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: normal; letter-spacing: -.6px; }
+.corner { position: absolute; z-index: 1; width: 24px; height: 24px; }
+.cornerTopLeft { top: 0; left: -12px; }
+.cornerTopRight { top: 0; right: -12px; transform: rotate(180deg) scaleY(-1); }
+.cornerBottomLeft { bottom: 0; left: -12px; transform: scaleY(-1); }
+.cornerBottomRight { right: -12px; bottom: 0; transform: rotate(180deg); }
+
+.helpLink { display: flex; width: 100%; min-height: 66px; flex: 0 0 66px; align-items: center; justify-content: space-between; gap: var(--spacing-gap-small); padding: var(--spacing-padding-card); border: 1px solid var(--color-black-main); color: var(--color-black-main); text-decoration: none; }
+.helpIcon { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.helpText { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; align-items: flex-start; }
+.helpText strong { font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; }
+.helpText small { max-width: 100%; color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: normal; letter-spacing: -.6px; opacity: .7; }
+.helpArrow { display: block; width: 32px; height: 32px; flex: 0 0 32px; }

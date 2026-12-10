@@ -49,13 +49,14 @@ export default async function BookingsPage() {
   const name = profileResult.data?.full_name?.trim() || user.user_metadata?.full_name?.trim() || "Гость";
   const greetingName = name.split(/\s+/)[0];
   const current = bookings.find((booking) => booking.status === "current");
+  const isCheckedIn = current?.record.status === "checked_in";
   const upcoming = bookings.filter((booking) => booking.status === "upcoming");
   const past = bookings.filter((booking) => booking.status === "completed");
 
   return (
     <main className={styles.screen}>
       <div className={styles.scrollArea}>
-        <section className={styles.hero} aria-label="Текущее бронирование">
+        <section className={`${styles.hero} ${isCheckedIn ? styles.heroCheckedIn : ""}`} aria-label="Текущее бронирование">
           <div className={styles.heroBackdrop} aria-hidden="true">
             <div className={styles.backdropImageClip}>
               <Image className={styles.backdropPhoto} src={current?.photo ?? "/assets/bookings/severny-original.png"} alt="" fill priority sizes="390px" />
@@ -70,16 +71,35 @@ export default async function BookingsPage() {
                 <Image src="/assets/bookings/profile-avatar.png" alt="" width={40} height={40} priority />
               </LogoutButton>
             </header>
-            <div className={styles.currentHeading}>
-              <p>Привет, {greetingName}!</p>
-              <h1 id="current-heading">Ваше бронирование</h1>
-            </div>
+            {isCheckedIn ? (
+              <div className={`${styles.currentHeading} ${styles.currentHeadingCheckedIn}`}>
+                <h1 id="current-heading">Все для вашего отдыха</h1>
+              </div>
+            ) : (
+              <div className={styles.currentHeading}>
+                <p>Привет, {greetingName}!</p>
+                <h1 id="current-heading">Ваше бронирование</h1>
+              </div>
+            )}
             {current ? <CurrentBookingCard booking={current} /> : <p className={styles.emptyState}>Сейчас у вас нет активного бронирования</p>}
           </div>
         </section>
 
-        <div className={styles.content}>
+        <div className={`${styles.content} ${isCheckedIn ? styles.contentCheckedIn : ""}`}>
           {error && <p className={styles.emptyState} role="alert">{error}</p>}
+          {isCheckedIn && current && (
+            <section className={styles.nearbyCard} aria-label="Рядом много интересного">
+              <div className={styles.nearbyDetails}>
+                <h2>Рядом много интересного</h2>
+                <p>Исследуйте окрестности на карте и не переставайте открывать новое.</p>
+              </div>
+              <Image className={styles.nearbyMap} src="/assets/bookings/neighborhood-map.png" alt="Иллюстрация карты окрестностей" width={150} height={175} />
+              <a className={styles.nearbyButton} href={`/bookings/${current.id}/entrance/route`}>
+                <Image src="/assets/bookings/arrow-right.svg" alt="" width={24} height={24} />
+                <span>Исследовать</span>
+              </a>
+            </section>
+          )}
           <section className={styles.upcomingSection} aria-labelledby="upcoming-heading">
             <div className={styles.sectionHeading}>
               <h2 id="upcoming-heading">Предстоящие поездки</h2>
