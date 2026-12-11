@@ -8,6 +8,7 @@ const adminPassword = process.env.SETTLE_E2E_ADMIN_PASSWORD;
 test.skip(!supabaseUrl || !publishableKey || !guestPassword || !adminPassword, "Для сценария заселения задайте локальные пароли гостя и администратора.");
 
 test("гость проходит экраны заселения и возвращается на предыдущие шаги", async ({ page }) => {
+  test.setTimeout(60_000);
   const admin = createClient(supabaseUrl!, publishableKey!, { auth: { persistSession: false, autoRefreshToken: false } });
   const { error: adminAuthError } = await admin.auth.signInWithPassword({ email: "admin@settle.example", password: adminPassword! });
   expect(adminAuthError).toBeNull();
@@ -41,7 +42,18 @@ test("гость проходит экраны заселения и возвр�
   expect(prepareError).toBeNull();
   expect(preparedBooking?.status).toBe("confirmed");
 
-  await page.goto(`/bookings/${bookingId}/entrance`);
+  await page.goto(`/bookings/${bookingId}`);
+  const findEntranceLink = page.getByRole("link", { name: /Как найти вход\?/ });
+  await expect(findEntranceLink).toHaveAttribute("href", `/bookings/${bookingId}/entrance`);
+  const findRoomLink = page.getByRole("link", { name: /Как заселиться\?/ });
+  await expect(findRoomLink).toHaveAttribute("href", `/bookings/${bookingId}/room`);
+  await findRoomLink.click();
+  await page.waitForURL(new RegExp(`/bookings/${bookingId}/room$`));
+  await expect(page.getByRole("heading", { name: "Как найти номер", exact: true })).toBeVisible();
+
+  await page.goto(`/bookings/${bookingId}`);
+  await findEntranceLink.click();
+  await page.waitForURL(new RegExp(`/bookings/${bookingId}/entrance$`));
   await page.getByRole("link", { name: "Я у входа", exact: true }).click();
   await page.waitForURL(new RegExp(`/bookings/${bookingId}/entry$`));
   await expect(page.getByRole("heading", { name: "Вход в отель", exact: true })).toBeVisible();
@@ -101,11 +113,21 @@ test("гость проходит экраны заселения и возвр�
   await expect(page.getByRole("link", { name: "Подробнее", exact: true })).toBeVisible();
   await page.screenshot({ path: "/private/tmp/settle-post-check-in-home.png" });
 
-  await page.getByRole("button", { name: "Открыть дверь", exact: true }).click();
-  await expect(page.getByRole("status").filter({ hasText: "Дверь открыта. Приятного отдыха!" })).toBeVisible();
+  const reopenDoor = page.getByRole("button", { name: "Открыть дверь", exact: true });
+  await reopenDoor.screenshot({ path: "/private/tmp/settle-reopen-door-before.png" });
+  await reopenDoor.click();
+  const openedDoor = page.getByRole("button", { name: "Дверь открыта", exact: true });
+  await expect(openedDoor).toBeVisible();
+  await expect(page.getByText("Дверь открыта. Приятного отдыха!", { exact: true })).toHaveCount(0);
+  await expect.poll(() => openedDoor.evaluate((button) => getComputedStyle(button).backgroundColor)).toBe("rgb(203, 216, 128)");
+  await expect(openedDoor.locator("img")).toHaveAttribute("src", /door-open-check\.svg/);
+  await openedDoor.screenshot({ path: "/private/tmp/settle-reopen-door-after.png" });
   const { data: reopenedBooking, error: reopenedBookingError } = await admin.from("bookings").select("status").eq("id", bookingId!).single();
   expect(reopenedBookingError).toBeNull();
   expect(reopenedBooking?.status).toBe("checked_in");
+  await expect(page.getByRole("button", { name: "Открыть дверь", exact: true })).toBeVisible({ timeout: 4500 });
+  await page.getByRole("button", { name: "Открыть дверь", exact: true }).click();
+  await expect(page.getByRole("button", { name: "Дверь открыта", exact: true })).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "Все для вашего отдыха", exact: true })).toBeVisible();
   await expect(page.getByText("/ Вы заселены", { exact: true })).toBeVisible();
