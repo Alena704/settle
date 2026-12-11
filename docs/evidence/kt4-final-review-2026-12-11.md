@@ -18,7 +18,7 @@
 
 [`runtime-monitoring-2026-12-11.md`](runtime-monitoring-2026-12-11.md) фиксирует исходную проверку Runtime Errors и контролируемое испытание на Preview. HTTP 500 на `/api/monitoring-test` был намеренно вызван временным тестовым серверным маршрутом, а не найденным дефектом Settle. Временный маршрут отсутствует в рабочем дереве и в `main`.
 
-Ссылка на фактическую запись [Runtime Logs Preview](https://vercel.com/alena-760f/settle/logs?search=deploymentId%3Adpl_8gLLXsPXaKZHqvDzVD9MNU3SRMqD) проверена в браузере. **Четвёртый локальный скриншот Runtime Logs пока не сохранён**: средство захвата в этой среде не смогло записать изображение в репозиторий. Это остаётся незавершённым доказательством; файл нельзя считать частью набора.
+Ссылка на фактическую запись [Runtime Logs Preview](https://vercel.com/alena-760f/settle/logs?search=deploymentId%3Adpl_8gLLXsPXaKZHqvDzVD9MNU3SRMqD) проверена в браузере. Скриншот сохранён в [`runtime-monitoring-preview-error-2026-12-11.png`](runtime-monitoring-preview-error-2026-12-11.png); он показывает контролируемую ошибку Preview, а не дефект приложения.
 
 ## Учет миграций Supabase
 
