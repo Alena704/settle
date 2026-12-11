@@ -1,0 +1,41 @@
+.screen { position: relative; width: min(100%, 390px); height: 100svh; margin-inline: auto; overflow: hidden; background: var(--color-canvas); color: var(--color-ink); }
+.scrollArea { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none; }
+.scrollArea::-webkit-scrollbar { display: none; }
+.content { display: flex; width: min(350px, calc(100% - 40px)); flex-direction: column; gap: var(--spacing-gap-group); margin: 10px auto 0; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+.statusBar { display: flex; width: 100%; height: 28px; align-items: flex-start; justify-content: space-between; color: var(--color-ink); }
+.statusTime { margin-top: -1px; font-family: var(--font-status); font-size: 21px; font-weight: 600; line-height: 25px; letter-spacing: -.65px; }
+.statusIndicators { display: flex; height: 16px; align-items: center; gap: 7px; padding-top: var(--spacing-base-2); }
+.statusIndicators > img { display: block; opacity: .92; }
+.cellBars { display: flex; width: 20px; height: 13px; align-items: end; gap: 1.5px; }
+.cellBars i { width: 3.8px; background: var(--color-ink); }
+.cellBars i:nth-child(1) { height: 5px; }
+.cellBars i:nth-child(2) { height: 7px; }
+.cellBars i:nth-child(3) { height: 10px; }
+.cellBars i:nth-child(4) { height: 13px; }
+.battery { position: relative; display: block; width: 25px; height: 12px; border: 1.15px solid var(--color-status-muted); }
+.battery::after { position: absolute; top: 3px; right: -3px; width: 2px; height: 4px; background: var(--color-status-muted); content: ""; }
+.battery i { position: absolute; inset: 1px; background: var(--color-ink); }
+.pageTitle { margin: 0; font-family: var(--font-heading-screen); font-size: var(--text-heading-screen); font-weight: var(--text-heading-screen--font-weight); line-height: 26px; letter-spacing: -.52px; }
+.profileSection { display: flex; flex-direction: column; gap: var(--spacing-gap-element); }
+.profileSection > h2 { margin: 0; font-size: var(--text-heading-h3); font-weight: var(--text-heading-h3--font-weight); line-height: 19px; letter-spacing: -.8px; }
+.accountCard { position: relative; height: 108px; }
+.accountCardSurface { position: absolute; inset: 12px 0; display: flex; align-items: center; gap: var(--spacing-gap-small); padding: 12px; background: var(--color-surface-secondary); }
+.avatar { display: block; width: 60px; height: 60px; flex: 0 0 60px; object-fit: cover; }
+.identity { display: flex; min-width: 0; flex-direction: column; gap: var(--spacing-gap-tight); }
+.identity p { overflow: hidden; max-width: 100%; margin: 0; text-overflow: ellipsis; white-space: nowrap; }
+.name { font-size: 16px; font-weight: 600; line-height: normal; letter-spacing: -.8px; }
+.email { font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; opacity: .7; }
+.cornerTopLeft, .cornerTopRight, .cornerBottomLeft, .cornerBottomRight { position: absolute; width: 24px; height: 24px; }
+.cornerTopLeft { top: 0; left: -12px; }
+.cornerTopRight { top: 0; right: -12px; transform: rotate(90deg); }
+.cornerBottomRight { right: -12px; bottom: 0; transform: rotate(180deg); }
+.cornerBottomLeft { bottom: 0; left: -12px; transform: rotate(270deg); }
+.menuList { display: flex; flex-direction: column; }
+.menuRow { display: flex; width: 100%; height: 64px; min-height: 64px; align-items: center; gap: var(--spacing-gap-small); padding: var(--spacing-padding-card); border: 1px solid var(--color-ink); background: transparent; font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; }
+.menuRowJoined { margin-top: -1px; }
+.menuIcon { display: block; width: 16px; height: 16px; flex: 0 0 16px; object-fit: contain; }
+.menuRow > span { min-width: 0; flex: 1; }
+.rowArrow { display: block; width: 32px; height: 32px; flex: 0 0 32px; }
+.logoutButton { display: flex; width: 100%; height: var(--spacing-button-large-height); min-height: var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); border: 0; background: var(--color-primary); color: var(--color-on-primary); cursor: pointer; font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: 20px; letter-spacing: -.8px; }
+.logoutButton img { display: block; flex: 0 0 auto; }
+@media (max-width: 350px) { .content { width: calc(100% - 32px); } }

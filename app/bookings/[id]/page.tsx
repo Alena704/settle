@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { CornerMarks } from "@/components/bookings/corner-marks";
 import BookingPhotoGallery from "@/components/bookings/booking-photo-gallery";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
-import { getWifiHref } from "@/lib/bookings/routes";
+import { getRoomSearchHref, getWifiHref } from "@/lib/bookings/routes";
 import type { BookingRecord } from "@/lib/bookings/data";
 import styles from "../details.module.css";
 
@@ -170,13 +170,13 @@ function HelpLinks({ bookingId, entranceEnabled }: { bookingId: string; entrance
       ) : (
         <div className={styles.helpRow}>{entranceRow}</div>
       )}
-      <div className={styles.helpRow}>
+      <Link className={styles.helpRow} href={getRoomSearchHref(bookingId)}>
         <span className={styles.helpContent}>
           <Image src="/assets/bookings/details/clipboard.svg" alt="" width={24} height={24} />
           <span className={styles.helpText}><strong>Как заселиться?</strong><small>Пошаговая инструкция</small></span>
         </span>
         <Image className={styles.helpArrow} src="/assets/bookings/details/arrow-right.svg" alt="" width={32} height={32} />
-      </div>
+      </Link>
     </div>
   );
 }

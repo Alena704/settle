@@ -2,7 +2,7 @@
 
 import { requireUser } from "@/lib/bookings/data";
 
-export type ReopenDoorState = { error: string | null; success: string | null };
+export type ReopenDoorState = { error: string | null; completedAt: number | null };
 
 const UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
@@ -21,13 +21,13 @@ export async function reopenCheckedInDoorAction(
   _formData: FormData,
 ): Promise<ReopenDoorState> {
   if (!UUID_PATTERN.test(bookingId)) {
-    return { error: "Не удалось открыть дверь. Обновите страницу и попробуйте ещё раз.", success: null };
+    return { error: "Не удалось открыть дверь. Обновите страницу и попробуйте ещё раз.", completedAt: null };
   }
 
   try {
     const { user, role, supabase } = await requireUser();
     if (!user || role !== "guest") {
-      return { error: "Войдите в аккаунт гостя, чтобы открыть дверь номера.", success: null };
+      return { error: "Войдите в аккаунт гостя, чтобы открыть дверь номера.", completedAt: null };
     }
 
     const { data: booking, error } = await supabase
@@ -39,11 +39,11 @@ export async function reopenCheckedInDoorAction(
 
     const today = moscowDateToday();
     if (error || !booking || booking.status !== "checked_in" || booking.check_in > today || booking.check_out <= today) {
-      return { error: "Повторное открытие доступно во время активного проживания.", success: null };
+      return { error: "Повторное открытие доступно во время активного проживания.", completedAt: null };
     }
 
-    return { error: null, success: "Дверь открыта. Приятного отдыха!" };
+    return { error: null, completedAt: Math.max(Date.now(), (_previousState.completedAt ?? 0) + 1) };
   } catch {
-    return { error: "Не удалось открыть дверь. Проверьте подключение и повторите попытку.", success: null };
+    return { error: "Не удалось открыть дверь. Проверьте подключение и повторите попытку.", completedAt: null };
   }
 }
