@@ -18,6 +18,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
     env: {
+      SETTLE_NEXT_DIST_DIR: ".next-e2e",
       COURSE_DEMO: "true",
       LLM_MODE: "fixture",
       // Use the local project's Supabase settings when provided; placeholders keep CI smoke tests bootable.
