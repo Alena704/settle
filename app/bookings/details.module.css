@@ -33,8 +33,8 @@
 
 .bookingDetails { display: flex; width: 318px; flex-direction: column; gap: var(--spacing-gap-element); }
 .hotelSummary { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-small); }
-.statusBadge { display: flex; width: 117px; height: 22px; align-items: center; padding: var(--spacing-padding-button-tight); background: var(--color-green-main); color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
-.bookingStatusCheckedIn { width: max-content; background: var(--color-blue-sky); }
+.statusBadge { display: flex; width: 117px; height: 22px; align-items: center; padding: var(--spacing-padding-button-tight); background: var(--color-blue-sky); color: var(--color-black-main); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: 14px; letter-spacing: -.6px; white-space: nowrap; }
+.bookingStatusCheckedIn { width: max-content; background: var(--color-green-main); }
 .hotelText { display: flex; width: 238px; flex-direction: column; align-items: flex-start; gap: var(--spacing-gap-micro); }
 .hotelText h2 { margin: 0; font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: normal; letter-spacing: -.7px; }
 .address { margin: 0; color: var(--color-black-main); font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: normal; letter-spacing: -.7px; opacity: .7; }
