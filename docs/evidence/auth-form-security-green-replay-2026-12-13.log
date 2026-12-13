@@ -1,0 +1,26 @@
+Повторная проверка после исправления исторического бага передачи пароля в URL. Это не оригинальные логи от 10 декабря.
+Дата: 2026-12-13 (Europe/Moscow)
+Команда: npm run test:e2e -- tests/e2e/auth-form-security.spec.ts --reporter=list
+Коммит с исправлением: 58e91a02a0c6160ec42f27e01c90a7f1492cad8f
+Красный коммит с теми же тестами: b762ed7908b6fb9a36ebca251baef1b0942c548e
+Данные: только синтетические значения из теста.
+
+
+> technical-literacy-starter@1.0.0 test:e2e
+> playwright test tests/e2e/auth-form-security.spec.ts --reporter=list
+
+
+Running 2 tests using 1 worker
+
+  ✓  1 [chromium] › tests/e2e/auth-form-security.spec.ts:26:1 › форма входа не передает пароль в URL до гидратации (649ms)
+  ✓  2 [chromium] › tests/e2e/auth-form-security.spec.ts:52:1 › форма регистрации не передает пароль в URL при нативной отправке без обработчика (1.2s)
+
+  2 passed (5.1s)
+[WebServer] (node:84092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:84093) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:84103) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Код завершения команды: 0
