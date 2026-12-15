@@ -4,7 +4,7 @@ import { notFound, redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { RoomFlowHeader, RoomFlowSteps, RoomFlowStatusBar, RoomHelpLink, RoomInfoCard } from "@/components/bookings/room-flow-components";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
-import { getRoomOpenHref, getHotelEntryHref } from "@/lib/bookings/routes";
+import { getHotelEntryHref, getRoomArHref, getRoomOpenHref } from "@/lib/bookings/routes";
 import { getRoomWayfindingDemo } from "@/lib/bookings/room-guide-demo-data";
 import styles from "./room-search.module.css";
 
@@ -62,10 +62,19 @@ export default async function RoomSearchPage({ params }: { params: Promise<{ id:
       </div>
 
       <div className={styles.actions}>
-        <Button type="button" variant="outline" className={styles.arButton} disabled>
-          <Image src="/assets/bookings/room/ar-arrow.svg" alt="" width={24} height={24} />
-          <span>Включить AR-навигацию</span>
-        </Button>
+        {wayfinding ? (
+          <Button asChild variant="outline" className={styles.arButton}>
+            <Link href={getRoomArHref(id)} aria-label="Включить AR-навигацию">
+              <Image src="/assets/bookings/room/ar-arrow.svg" alt="" width={24} height={24} />
+              <span>Включить AR-навигацию</span>
+            </Link>
+          </Button>
+        ) : (
+          <Button type="button" variant="outline" className={styles.arButton} disabled>
+            <Image src="/assets/bookings/room/ar-arrow.svg" alt="" width={24} height={24} />
+            <span>Включить AR-навигацию</span>
+          </Button>
+        )}
         <Button asChild className={styles.confirmButton}>
           <Link href={getRoomOpenHref(id)} aria-label="Я у номера">
             <Image src="/assets/bookings/entrance/arrival-arrow.svg" alt="" width={24} height={24} />

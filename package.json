@@ -6,12 +6,18 @@
     "node": ">=24 <25"
   },
   "scripts": {
-    "dev": "next dev --webpack",
+    "predev": "node scripts/check-local-ports.mjs 3100 3101",
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 3100",
+    "predev:e2e": "node scripts/check-local-ports.mjs 3100 3101",
+    "dev:e2e": "env SETTLE_NEXT_DIST_DIR=.next-e2e next dev --webpack --hostname 127.0.0.1 --port 3101",
+    "prebuild": "node scripts/check-local-ports.mjs 3100 3101",
     "build": "next build --webpack",
+    "prestart": "node scripts/check-local-ports.mjs 3100 3101",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "pretest:e2e": "node scripts/check-local-ports.mjs 3100 3101",
     "test:e2e": "playwright test"
   },
   "dependencies": {

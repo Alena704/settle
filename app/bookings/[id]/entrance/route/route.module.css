@@ -201,28 +201,34 @@
   flex: 0 0 auto;
   max-height: 72%;
   min-height: 0;
-  padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px));
+  padding: var(--spacing-base-12) 20px calc(20px + env(safe-area-inset-bottom, 0px));
   overflow: hidden;
   background: var(--color-white-main);
   color: var(--color-black-main);
 }
 .sheetWithRoute { height: 46%; flex-basis: 46%; max-height: 46%; }
-.sheetCompact { max-height: 48%; padding-top: 24px; }
+.sheetExpanded { height: 58%; flex-basis: 58%; max-height: 58%; }
+.sheetCollapsed { height: auto; flex-basis: auto; max-height: 48%; }
+.sheetCompact { max-height: 58%; }
+.handleButton { display: grid; width: 100%; height: 16px; flex: 0 0 16px; place-items: center; margin: 0 0 var(--spacing-gap-small); padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; }
+.handleButton:active { cursor: grabbing; }
 .handle {
-  position: absolute;
-  top: 4px;
-  left: 50%;
-  width: 32px;
-  height: 2px;
-  transform: translateX(-50%);
+  width: 48px;
+  height: 4px;
+  border-radius: 2px;
   background: var(--color-grey-dark);
 }
-.sheetContent { min-height: 0; flex: 0 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.sheetContent { min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .sheetContent::-webkit-scrollbar { display: none; }
 .sheetWithRoute .sheetContent { flex: 1 1 auto; }
+.sheetCollapsed .sheetContent { flex: 0 1 auto; overflow-y: auto; }
+.sheetCollapsed .instructions,
+.sheetCollapsed .testMode { display: none; }
+.sheetExpanded .instructions { display: flex; }
 .sheetHeading { display: flex; flex-direction: column; gap: var(--spacing-gap-micro); }
 .sheetHeading h2 { margin: 0; font-size: var(--text-heading-h3); font-weight: var(--text-heading-h3--font-weight); line-height: normal; letter-spacing: -0.8px; }
 .summary { margin: 0; color: var(--color-ink); font-size: var(--text-body-s-regular); font-weight: var(--text-body-s-regular--font-weight); line-height: normal; letter-spacing: -0.7px; opacity: .7; }
+.collapsedHint { margin: var(--spacing-gap-small) 0 0; color: var(--color-ink); font-size: var(--text-body-m-regular); line-height: 18px; letter-spacing: -.5px; }
 .instructions { display: flex; width: 253px; max-width: 100%; flex-direction: column; align-items: flex-start; margin-top: var(--spacing-gap-element); }
 .stepGroup { position: relative; width: 100%; padding-bottom: 24px; }
 .stepGroup:not(:last-child)::after { position: absolute; top: 16px; bottom: 0; left: 7px; width: 2px; background: var(--color-grey-light); content: ""; }
@@ -252,11 +258,12 @@
   display: flex;
   width: 100%;
   min-height: 48px;
+  height: var(--spacing-button-large-height);
   flex: 0 0 48px;
   align-items: center;
   justify-content: center;
   gap: var(--spacing-gap-tight);
-  margin-top: 32px;
+  margin-top: var(--spacing-gap-element);
   padding: var(--spacing-padding-button);
   border: 0;
   background: var(--color-black-main);
@@ -270,6 +277,8 @@
 .bottomAction img,
 .retryButton img { width: 24px; height: 24px; }
 .retryButton { margin-top: var(--spacing-gap-element); }
+.bottomAction:disabled { background: var(--color-grey-dark); cursor: not-allowed; }
+.sheetExpanded .bottomAction { margin-top: var(--spacing-gap-small); }
 .pageError { padding: 24px; color: var(--color-danger); }
 
 @media (max-width: 389px) {

@@ -1,4 +1,5 @@
 import { requireUser } from "@/lib/bookings/data";
+import { isAllowedRequestOrigin } from "@/lib/bookings/request-origin";
 
 const ORS_BASE_URL = "https://api.heigit.org";
 const COORDINATE_LIMITS = { latitude: 90, longitude: 180 };
@@ -150,8 +151,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 export async function POST(request: Request, context: { params: Promise<{ id: string }> }) {
-  const requestOrigin = request.headers.get("origin");
-  if (requestOrigin && requestOrigin !== new URL(request.url).origin) return json({ error: "invalid-origin" }, 403);
+  if (!isAllowedRequestOrigin(request)) return json({ error: "invalid-origin" }, 403);
   if (!request.headers.get("content-type")?.toLowerCase().includes("application/json")) return json({ error: "invalid-content-type" }, 415);
   const contentLength = Number(request.headers.get("content-length") ?? 0);
   if (contentLength > MAX_BODY_BYTES) return json({ error: "request-too-large" }, 413);

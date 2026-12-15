@@ -1,0 +1,1 @@
+.errorPage { display: flex; width: min(100%, 390px); min-height: 100svh; align-items: flex-start; margin: 0 auto; padding: 32px 20px; background: var(--color-background-grey); color: var(--color-danger); font-size: var(--text-body-m-regular); }

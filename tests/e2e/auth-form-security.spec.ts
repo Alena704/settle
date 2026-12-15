@@ -1,6 +1,6 @@
 import { test, expect, type Page, type Request } from "@playwright/test";
 
-const baseURL = "http://127.0.0.1:3100";
+const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:3101";
 
 async function interceptNativeFormNavigation(page: Page) {
   await page.route("**/*", async (route) => {

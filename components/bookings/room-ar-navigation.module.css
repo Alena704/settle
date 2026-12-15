@@ -1,0 +1,52 @@
+.screen { width: min(100%, 390px); height: 100svh; min-height: 600px; margin: 0 auto; overflow: hidden; background: #171717; color: var(--color-white-main); }
+.cameraStage { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #555 0, #292929 48%, #171717 100%); }
+.video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.cameraPlaceholder { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(155deg, #474747, #222 60%, #151515); }
+.placeholderGlyph { color: rgb(255 255 255 / 28%); font-size: 64px; line-height: 1; }
+.shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(0 0 0 / 28%) 0, transparent 30%, transparent 58%, rgb(0 0 0 / 20%) 100%); }
+.statusBar { position: absolute; z-index: 3; top: max(8px, env(safe-area-inset-top, 0px)); right: 20px; left: 20px; }
+.statusBar :global(.status-bar) { position: static; width: 100%; height: 28px; color: var(--color-white-main); }
+.statusBar :global(.status-time) { color: var(--color-white-main); }
+.statusBar :global(.cell-bars i) { background: var(--color-white-main); }
+.statusBar :global(.status-indicators > img) { filter: brightness(0) invert(1); }
+.statusBar :global(.battery) { border-color: rgb(255 255 255 / 75%); }
+.statusBar :global(.battery::after), .statusBar :global(.battery i) { background: var(--color-white-main); }
+.header { position: absolute; z-index: 3; top: calc(max(8px, env(safe-area-inset-top, 0px)) + 36px); right: 20px; left: 20px; display: flex; height: 40px; align-items: center; justify-content: space-between; }
+.back { display: flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: flex-start; }
+.back img { width: 32px; height: 32px; transform: rotate(180deg); filter: brightness(0) invert(1); }
+.header h1 { margin: 0; font-family: var(--font-heading-screen); font-size: var(--text-heading-screen); font-weight: var(--text-heading-screen--font-weight); letter-spacing: -.52px; }
+.headerSpacer { width: 40px; flex: 0 0 40px; }
+.focusFrame { position: absolute; top: 34%; left: 50%; width: min(76vw, 296px); height: 216px; transform: translateX(-50%); }
+.focusFrame > img { position: absolute; width: 24px; height: 24px; }
+.cornerTopLeft { top: 0; left: 0; }
+.cornerTopRight { top: 0; right: 0; transform: rotate(180deg) scaleY(-1); }
+.cornerBottomLeft { bottom: 0; left: 0; transform: scaleY(-1); }
+.cornerBottomRight { right: 0; bottom: 0; transform: rotate(180deg); }
+.arrowTrail { position: absolute; top: 50%; left: 50%; display: flex; transform: translate(-50%, -50%); flex-direction: column; align-items: center; color: var(--color-white-main); filter: drop-shadow(0 2px 6px rgb(0 0 0 / 50%)); }
+.arrowTrail svg:nth-child(2) { opacity: .75; }
+.arrowTrail svg:nth-child(3) { opacity: .5; }
+.arrowTrail[data-direction="left"] { rotate: -90deg; }
+.arrowTrail[data-direction="right"] { rotate: 90deg; }
+.panelContent { display: flex; flex-direction: column; gap: var(--spacing-gap-small); }
+.panelContent h2, .panelContent p { margin: 0; }
+.panelContent h2 { font-size: var(--text-heading-section); font-weight: var(--text-heading-section--font-weight); line-height: 24px; letter-spacing: -.8px; }
+.panelContent p { font-size: var(--text-body-m-regular); font-weight: var(--text-body-m-regular--font-weight); line-height: 20px; letter-spacing: -.45px; }
+.progressRow { display: flex; align-items: center; justify-content: space-between; gap: var(--spacing-gap-small); }
+.progressRow > span { font-size: var(--text-body-s-regular); color: var(--color-grey-dark); }
+.eyebrow, .note { color: var(--color-grey-dark); font-size: var(--text-body-s-regular) !important; line-height: 16px !important; }
+.note { margin-top: calc(-1 * var(--spacing-gap-tight)) !important; }
+.stepActions, .errorActions { display: flex; align-items: stretch; gap: var(--spacing-gap-small); margin-top: var(--spacing-gap-tight); }
+.primaryAction, .secondaryAction, .cameraAction { display: flex; min-height: var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); border-radius: 0; font-family: var(--font-ui); font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: 20px; letter-spacing: -.8px; text-align: center; text-decoration: none; }
+.stepActions > .primaryAction, .stepActions > .secondaryAction { height: var(--spacing-button-large-height); flex: 1 1 0; min-width: 0; }
+.primaryAction, .secondaryAction { white-space: nowrap; }
+.primaryAction img, .secondaryAction img { flex: 0 0 24px; width: 24px; height: 24px; }
+.primaryAction.arrivalAction { width: 100%; height: 52px; min-height: 52px; flex: 0 0 52px; }
+.primaryAction { flex: 1 1 auto; border: 0; background: var(--color-black-main); color: var(--color-white-main); }
+.secondaryAction { flex: 1 1 auto; border: 1px solid var(--color-black-main); background: transparent; color: var(--color-black-main); }
+.cameraAction { min-height: 40px; height: 40px; align-self: flex-start; padding: var(--spacing-padding-button-compact); border: 0; background: transparent; color: var(--color-black-main); text-decoration: underline; }
+.errorActions { flex-direction: column; }
+.errorActions > * { width: 100%; flex: 0 0 auto; }
+.primaryAction img { display: block; width: 24px; height: 24px; }
+.leftArrow { transform: rotate(180deg); }
+@media (max-height: 700px) { .focusFrame { top: 31%; height: 160px; } }
+@media (max-width: 389px) { .statusBar, .header { right: 16px; left: 16px; } }

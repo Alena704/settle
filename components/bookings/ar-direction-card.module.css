@@ -1,0 +1,32 @@
+.card {
+  position: absolute;
+  z-index: 2;
+  top: calc(max(8px, env(safe-area-inset-top, 0px)) + 96px);
+  left: 50%;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  min-height: 64px;
+  align-items: center;
+  gap: var(--spacing-gap-element);
+  padding: var(--spacing-padding-card-compact);
+  transform: translateX(-50%);
+  border-radius: 0;
+  background: var(--color-white-main);
+  color: var(--color-black-main);
+}
+.icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  background: var(--color-green-main);
+  color: var(--color-black-main);
+}
+.left svg { transform: rotate(-90deg); }
+.right svg { transform: rotate(90deg); }
+.copy { min-width: 0; max-width: 270px; max-height: min(24svh, 180px); overflow-y: auto; overflow-wrap: anywhere; }
+.copy h2, .copy p { margin: 0; }
+.copy h2 { font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); line-height: 18px; letter-spacing: -.7px; }
+.copy p { margin-top: var(--spacing-gap-tight); color: var(--color-grey-dark); font-size: var(--text-body-s-regular); line-height: 16px; letter-spacing: -.4px; }
