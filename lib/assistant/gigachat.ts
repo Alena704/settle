@@ -27,7 +27,7 @@ export async function askGigaChat(question: string): Promise<string> {
   const key = process.env.GIGACHAT_AUTH_KEY;
   if (!key) throw new AssistantProviderError(503, "Помощник пока не подключен. Вы можете связаться с отелем через карточку бронирования.");
 
-  const tokenResponse = await timedFetch(`${GIGACHAT_BASE}/api/v2/oauth`, {
+  const tokenResponse = await timedFetch("https://ngw.devices.sberbank.ru:9443/api/v2/oauth", {
     method: "POST",
     headers: {
       "Authorization": `Basic ${key}`,
