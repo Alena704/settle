@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { CornerMarks } from "@/components/bookings/corner-marks";
 import { Button } from "@/components/ui/button";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import { getRoomSearchHref } from "@/lib/bookings/routes";
@@ -54,14 +53,6 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
             <div className={styles.mainContent}>
               <div className={styles.illustrationAndInstructions}>
                 <section className={styles.illustrationFrame} aria-label={`Вход в отель ${hotel.name}`}>
-                  <CornerMarks
-                    classNames={{
-                      topLeft: `${styles.corner} ${styles.cornerTopLeft}`,
-                      topRight: `${styles.corner} ${styles.cornerTopRight}`,
-                      bottomLeft: `${styles.corner} ${styles.cornerBottomLeft}`,
-                      bottomRight: `${styles.corner} ${styles.cornerBottomRight}`,
-                    }}
-                  />
                   <Image
                     className={styles.illustration}
                     src="/assets/bookings/hotel-entry/door-illustration.png"
@@ -71,6 +62,10 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
                     priority
                     unoptimized
                   />
+                  <span className={`${styles.corner} ${styles.cornerTopLeft}`} aria-hidden="true" />
+                  <span className={`${styles.corner} ${styles.cornerTopRight}`} aria-hidden="true" />
+                  <span className={`${styles.corner} ${styles.cornerBottomLeft}`} aria-hidden="true" />
+                  <span className={`${styles.corner} ${styles.cornerBottomRight}`} aria-hidden="true" />
                 </section>
 
                 <p className={styles.instructions}>{ENTRY_INSTRUCTIONS}</p>
