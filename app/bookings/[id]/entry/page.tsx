@@ -9,19 +9,6 @@ import styles from "./entry.module.css";
 
 const ENTRY_INSTRUCTIONS = "Подойдите к главному входу и откройте дверь с помощью приложения. Дверь оборудована электронным замком. Нажмите кнопку ниже, чтобы открыть вход.";
 
-function StatusBar() {
-  return (
-    <div className={`status-bar ${styles.statusBar}`} aria-hidden="true">
-      <span className="status-time">9:41</span>
-      <span className="status-indicators">
-        <span className="cell-bars"><i /><i /><i /><i /></span>
-        <Image src="/assets/bookings/details/wifi.svg" alt="" width={19} height={14} />
-        <span className="battery"><i /></span>
-      </span>
-    </div>
-  );
-}
-
 export default async function HotelEntryPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { user, role } = await requireUser();
@@ -32,7 +19,6 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
   if (error) {
     return (
       <main className={styles.page}>
-        <StatusBar />
         <div className={styles.errorLayout}>
           <Link className={styles.backLink} href={`/bookings/${id}/entrance`} aria-label="Вернуться к поиску входа">
             <Image src="/assets/bookings/details/back-arrow.svg" alt="" width={32} height={32} />
@@ -49,7 +35,6 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
 
   return (
     <main className={styles.page}>
-      <StatusBar />
       <div className={styles.layout}>
         <div className={styles.topContent}>
           <header className={styles.header}>

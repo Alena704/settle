@@ -60,7 +60,7 @@ export function ArInstructionSheet({ children }: { children: ReactNode }) {
           dragged.current = false;
           setExpanded((current) => !current);
         }}
-      ><span className={styles.indicator} aria-hidden="true" /></button>
+      ><span className="sheet-drag-indicator" aria-hidden="true" /></button>
       <div id={contentId} className={styles.content} hidden={!expanded} aria-live="polite">
         {children}
       </div>

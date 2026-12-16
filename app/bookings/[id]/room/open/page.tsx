@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import { CornerMarks } from "@/components/bookings/corner-marks";
-import { RoomFlowHeader, RoomFlowSteps, RoomFlowStatusBar, RoomHelpLink, RoomInfoCard } from "@/components/bookings/room-flow-components";
+import { RoomFlowHeader, RoomFlowSteps, RoomHelpLink, RoomInfoCard } from "@/components/bookings/room-flow-components";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import { getRoomSearchHref } from "@/lib/bookings/routes";
 import { OpenDoorForm } from "./open-door-form";
@@ -16,13 +16,13 @@ export default async function RoomOpenPage({ params }: { params: Promise<{ id: s
   if (role === "admin") redirect(`/admin/bookings/${id}`);
 
   const { bookings, error } = await fetchBookingViews({ guestId: user.id, bookingId: id });
-  if (error) return <main className={styles.page}><RoomFlowStatusBar /><p className={styles.error} role="alert">{error}</p></main>;
+  if (error) return <main className={styles.page}><p className={styles.error} role="alert">{error}</p></main>;
   const booking = bookings[0];
   if (!booking?.hotel) notFound();
 
   return (
     <main className={styles.page}>
-      <RoomFlowStatusBar />
+
       <div className={styles.layout}>
         <div className={styles.topContent}>
           <RoomFlowHeader title="Открытие номера" backHref={getRoomSearchHref(id)} backLabel="Вернуться к поиску номера" />

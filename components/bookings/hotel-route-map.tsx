@@ -419,10 +419,6 @@ export function HotelRouteMap({
         </span>
         {routeState === "offline" && <div className={styles.mapFallback}><p>{message || "Нет подключения к интернету. Карта и маршрут временно недоступны."}</p></div>}
         {routeState === "error" && !destinationPoint && <div className={styles.mapFallback}><p role="alert">{message}</p></div>}
-        <div className={`status-bar ${styles.statusBar}`} aria-hidden="true">
-          <span className="status-time">9:41</span>
-          <span className="status-indicators"><span className="cell-bars"><i /><i /><i /><i /></span><Image src="/assets/bookings/details/wifi.svg" alt="" width={19} height={14} /><span className="battery"><i /></span></span>
-        </div>
         <header className={styles.header}><h1>Расположение на карте</h1></header>
         <Link className={styles.back} href={backHref} aria-label="Вернуться к поиску входа"><Image src="/assets/bookings/details/back-arrow.svg" alt="" width={32} height={32} /></Link>
         {destinationPoint && <button className={styles.recenter} type="button" onClick={recenterMap} aria-label="Определить мое местоположение" disabled={routeState === "locating" || routeState === "building"}>
@@ -442,7 +438,7 @@ export function HotelRouteMap({
           onPointerMove={onSheetPointerMove}
           onPointerUp={onSheetPointerUp}
           onPointerCancel={() => { sheetPointerStartYRef.current = null; }}
-        ><span className={styles.handle} aria-hidden="true" /></button>
+        ><span className="sheet-drag-indicator" aria-hidden="true" /></button>
         <div className={styles.sheetContent} id="route-sheet-content">
           {testMode && <span className={styles.testBadge}>Тестовый режим</span>}
           {isPermissionError ? (

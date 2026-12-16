@@ -1,10 +1,3 @@
-.statusBar { position: static; z-index: auto; top: auto; left: auto; width: 100%; height: 28px; flex: 0 0 28px; margin: 0; }
-.statusBar > span:last-child { gap: 11px; }
-.statusBar > span:last-child > img { width: 19.458px; height: 13.785px; }
-.statusBar .battery { width: 24.348px; height: 11.033px; border-width: 1.141px; }
-.statusBar .battery::after { top: 3.8px; right: -3.424px; width: 1.522px; height: 3.424px; }
-.statusBar .battery i { inset: .76px; }
-
 .header { position: relative; display: flex; width: 100%; height: 32px; flex: 0 0 32px; align-items: center; }
 .header h1 { position: absolute; left: 50%; margin: 0; transform: translateX(-50%); font-family: var(--font-heading-screen); font-size: var(--text-heading-screen); font-weight: var(--text-heading-screen--font-weight); line-height: normal; letter-spacing: -.52px; white-space: nowrap; }
 .backLink { display: flex; width: 32px; height: 32px; flex: 0 0 32px; align-items: center; justify-content: center; }

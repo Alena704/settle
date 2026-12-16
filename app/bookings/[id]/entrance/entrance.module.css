@@ -1,19 +1,13 @@
 .page {
   width: min(100%, 390px);
-  min-height: 100svh;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0 auto;
-  padding: 10px 0 calc(148px + env(safe-area-inset-bottom, 0px));
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 0 calc(20px + 2 * var(--spacing-button-large-height) + var(--spacing-gap-small) + var(--spacing-gap-group) + env(safe-area-inset-bottom, 0px));
   overflow: clip;
   background: var(--color-background-grey);
   color: var(--color-black-main);
 }
-
-.statusBar { position: static; z-index: auto; top: auto; left: auto; width: 350px; height: 28px; margin: 0 20px; }
-.statusBar > span:last-child { gap: 11px; }
-.statusBar > span:last-child > img { width: 19.458px; height: 13.785px; }
-.statusBar .battery { width: 24.348px; height: 11.033px; border-width: 1.141px; }
-.statusBar .battery::after { top: 3.8px; right: -3.424px; width: 1.522px; height: 3.424px; }
-.statusBar .battery i { inset: .76px; }
 
 .layout { width: 350px; margin: 24px 20px 0; }
 .header { position: relative; display: flex; width: 100%; height: 32px; align-items: center; }
@@ -68,14 +62,13 @@
 .actions { position: fixed; z-index: 10; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); left: 50%; display: flex; width: min(calc(100vw - 40px), 350px); flex-direction: column; gap: var(--spacing-gap-small); transform: translateX(-50%); }
 .routeAction, .arrivalAction { display: flex; width: 100%; height: var(--spacing-button-large-height); min-height: var(--spacing-button-large-height); flex: 0 0 var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: var(--spacing-padding-button); font-family: var(--font-ui); font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: normal; letter-spacing: -.8px; text-decoration: none; }
 .routeAction span, .arrivalAction span { font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); line-height: normal; letter-spacing: -.8px; }
-.actions .routeAction { border: 1px solid var(--color-black-main); backdrop-filter: blur(4px); background: rgb(255 255 255 / 10%); color: var(--color-black-main); }
+.actions .routeAction { border: 1px solid var(--color-black-main); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); background: rgb(255 255 255 / 10%); color: var(--color-black-main); }
 .actions .arrivalAction { border: 0; background: var(--color-black-main); color: var(--color-white-main); }
 .routeAction img, .arrivalAction img { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
 .actions .arrivalAction:disabled { background: var(--color-black-main); color: var(--color-white-main); opacity: 1; cursor: default; }
 .error { margin: 16px 20px; color: var(--color-danger); font-size: 14px; }
 
 @media (max-width: 389px) {
-  .statusBar { width: calc(100% - 32px); margin-inline: 16px; }
   .layout { width: calc(100% - 32px); margin-inline: 16px; }
   .landmarkList { width: calc(100% + 16px); }
   .actions { width: calc(100vw - 32px); }

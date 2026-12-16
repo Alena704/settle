@@ -14,19 +14,6 @@ const socialProviders: { name: Provider; label: string }[] = [
   { name: "vk", label: "VK" },
 ];
 
-function StatusBar() {
-  return (
-    <div className="status-bar" aria-hidden="true">
-      <span className="status-time">9:41</span>
-      <span className="status-indicators">
-        <span className="cell-bars"><i /><i /><i /><i /></span>
-        <Image src="/assets/auth/wifi.svg" alt="" width={20} height={14} />
-        <span className="battery"><i /></span>
-      </span>
-    </div>
-  );
-}
-
 function BrandLockup({ login }: { login: boolean }) {
   return (
     <div className={`brand-lockup ${login ? "brand-lockup-login" : "brand-lockup-signup"}`}>
@@ -163,7 +150,6 @@ export default function Home() {
 
   return (
     <main className={`auth-screen auth-screen-${mode}`}>
-      <StatusBar />
 
       {mode === "login" ? (
         <>

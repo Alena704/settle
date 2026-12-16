@@ -107,12 +107,7 @@ export function OutdoorRouteArNavigation({
       {cameraState === "ready" && <video ref={videoRef} className={styles.video} autoPlay muted playsInline aria-label="Изображение с камеры телефона" />}
       {cameraState !== "ready" && <div className={styles.placeholder} aria-hidden="true"><span>⌖</span></div>}
       <div className={styles.shade} />
-      <div className={styles.statusBar}>
-        <div className="status-bar">
-          <span className="status-time">9:41</span>
-          <span className="status-indicators"><span className="cell-bars"><i /><i /><i /><i /></span><Image src="/assets/bookings/details/wifi.svg" alt="" width={19} height={14} /><span className="battery"><i /></span></span>
-        </div>
-      </div>
+
       <header className={styles.header}>
         <button ref={backButtonRef} className={styles.back} type="button" onClick={onClose} aria-label="Вернуться к карте">
           <Image src="/assets/bookings/details/back-arrow.svg" alt="" width={32} height={32} />

@@ -23,15 +23,7 @@
 .backdropImageClip { position: absolute; inset: 0; overflow: hidden; }
 .backdropPhoto { left: calc(15.1344px - 13.06%) !important; top: 12px !important; width: calc(125.96% - 30.2304px) !important; height: calc(100% - 24px) !important; max-width: none !important; object-fit: cover; }
 .backdropShade { position: absolute; inset: 0; background: rgb(0 0 0 / 10%); }
-.statusBar { top: 20px; color: var(--color-white-main); }
-.statusBar :global(.status-time) { color: var(--color-white-main); }
-.statusBar :global(.cell-bars i) { background: var(--color-white-main); }
-.statusBar :global(.status-indicators > img) { filter: brightness(0) invert(1); opacity: .9; }
-.statusBar :global(.battery) { border-color: rgb(255 255 255 / 65%); }
-.statusBar :global(.battery::after) { background: rgb(255 255 255 / 65%); }
-.statusBar :global(.battery i) { background: var(--color-white-main); }
-
-.heroInner { position: relative; z-index: 1; width: calc(100% - 40px); max-width: 350px; margin-inline: auto; padding-top: 72px; }
+.heroInner { position: relative; z-index: 1; width: calc(100% - 40px); max-width: 350px; margin-inline: auto; padding-top: calc(24px + env(safe-area-inset-top, 0px)); }
 .header { display: flex; height: 40px; align-items: center; justify-content: space-between; }
 .logo { display: block; width: 32px; height: 32px; }
 .logo { filter: brightness(0) invert(1); }

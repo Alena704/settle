@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "leaflet/dist/leaflet.css";
 import "./globals.css";
+export const viewport: Viewport = { viewportFit: "cover" };
 export const metadata: Metadata = {
   title: "Settle",
   description: "Приложение для самостоятельного заселения в отель.",

@@ -8,19 +8,6 @@ import { getRoomSearchHref, getWifiHref } from "@/lib/bookings/routes";
 import type { BookingRecord } from "@/lib/bookings/data";
 import styles from "../details.module.css";
 
-function StatusBar() {
-  return (
-    <div className={`status-bar ${styles.statusBar}`} aria-hidden="true">
-      <span className="status-time">9:41</span>
-      <span className="status-indicators">
-        <span className="cell-bars"><i /><i /><i /><i /></span>
-        <Image src="/assets/bookings/details/wifi.svg" alt="" width={19} height={14} />
-        <span className="battery"><i /></span>
-      </span>
-    </div>
-  );
-}
-
 function formatBookingDate(value: string) {
   const date = new Date(`${value}T12:00:00`);
   const parts = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", year: "numeric" }).formatToParts(date);
@@ -214,7 +201,6 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
 
   return (
     <main className={styles.page}>
-      <StatusBar />
       <header className={styles.header}>
         <Link className={styles.back} href="/bookings" aria-label="Вернуться к моим бронированиям">
           <Image src="/assets/bookings/details/back-arrow.svg" alt="" width={32} height={32} />

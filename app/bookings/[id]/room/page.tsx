@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { RoomFlowHeader, RoomFlowSteps, RoomFlowStatusBar, RoomHelpLink, RoomInfoCard } from "@/components/bookings/room-flow-components";
+import { RoomFlowHeader, RoomFlowSteps, RoomHelpLink, RoomInfoCard } from "@/components/bookings/room-flow-components";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import { getHotelEntryHref, getRoomArHref, getRoomOpenHref } from "@/lib/bookings/routes";
 import { getRoomWayfindingDemo } from "@/lib/bookings/room-guide-demo-data";
@@ -15,7 +15,7 @@ export default async function RoomSearchPage({ params }: { params: Promise<{ id:
   if (role === "admin") redirect(`/admin/bookings/${id}`);
 
   const { bookings, error } = await fetchBookingViews({ guestId: user.id, bookingId: id });
-  if (error) return <main className={styles.page}><RoomFlowStatusBar /><p className={styles.error} role="alert">{error}</p></main>;
+  if (error) return <main className={styles.page}><p className={styles.error} role="alert">{error}</p></main>;
   const booking = bookings[0];
   if (!booking?.hotel) notFound();
 
@@ -24,7 +24,7 @@ export default async function RoomSearchPage({ params }: { params: Promise<{ id:
 
   return (
     <main className={styles.page}>
-      <RoomFlowStatusBar />
+
       <div className={styles.layout}>
         <div className={styles.topContent}>
           <RoomFlowHeader title="Как найти номер" backHref={getHotelEntryHref(id)} backLabel="Вернуться ко входу в отель" />

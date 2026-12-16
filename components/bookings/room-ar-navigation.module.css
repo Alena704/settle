@@ -1,17 +1,10 @@
-.screen { width: min(100%, 390px); height: 100svh; min-height: 600px; margin: 0 auto; overflow: hidden; background: #171717; color: var(--color-white-main); }
+.screen { width: min(100%, 390px); height: 100vh; height: 100dvh; min-height: 0; margin: 0 auto; overflow: hidden; background: #171717; color: var(--color-white-main); }
 .cameraStage { position: relative; width: 100%; height: 100%; overflow: hidden; background: radial-gradient(ellipse at 50% 42%, #555 0, #292929 48%, #171717 100%); }
 .video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
 .cameraPlaceholder { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(155deg, #474747, #222 60%, #151515); }
 .placeholderGlyph { color: rgb(255 255 255 / 28%); font-size: 64px; line-height: 1; }
 .shade { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgb(0 0 0 / 28%) 0, transparent 30%, transparent 58%, rgb(0 0 0 / 20%) 100%); }
-.statusBar { position: absolute; z-index: 3; top: max(8px, env(safe-area-inset-top, 0px)); right: 20px; left: 20px; }
-.statusBar :global(.status-bar) { position: static; width: 100%; height: 28px; color: var(--color-white-main); }
-.statusBar :global(.status-time) { color: var(--color-white-main); }
-.statusBar :global(.cell-bars i) { background: var(--color-white-main); }
-.statusBar :global(.status-indicators > img) { filter: brightness(0) invert(1); }
-.statusBar :global(.battery) { border-color: rgb(255 255 255 / 75%); }
-.statusBar :global(.battery::after), .statusBar :global(.battery i) { background: var(--color-white-main); }
-.header { position: absolute; z-index: 3; top: calc(max(8px, env(safe-area-inset-top, 0px)) + 36px); right: 20px; left: 20px; display: flex; height: 40px; align-items: center; justify-content: space-between; }
+.header { position: absolute; z-index: 3; top: calc(16px + env(safe-area-inset-top, 0px)); right: 20px; left: 20px; display: flex; height: 40px; align-items: center; justify-content: space-between; }
 .back { display: flex; width: 40px; height: 40px; flex: 0 0 40px; align-items: center; justify-content: flex-start; }
 .back img { width: 32px; height: 32px; transform: rotate(180deg); filter: brightness(0) invert(1); }
 .header h1 { margin: 0; font-family: var(--font-heading-screen); font-size: var(--text-heading-screen); font-weight: var(--text-heading-screen--font-weight); letter-spacing: -.52px; }
@@ -49,4 +42,4 @@
 .primaryAction img { display: block; width: 24px; height: 24px; }
 .leftArrow { transform: rotate(180deg); }
 @media (max-height: 700px) { .focusFrame { top: 31%; height: 160px; } }
-@media (max-width: 389px) { .statusBar, .header { right: 16px; left: 16px; } }
+@media (max-width: 389px) { .header { right: 16px; left: 16px; } }

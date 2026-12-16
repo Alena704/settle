@@ -34,7 +34,6 @@
 }
 .handleButton:active { cursor: grabbing; }
 .collapsed .handleButton { margin-bottom: 0; }
-.indicator { width: 48px; height: 4px; background: var(--color-grey-dark); pointer-events: none; }
 .content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 .content[hidden] { display: none; }
 @media (max-width: 389px) { .sheet { padding-inline: 16px; } }

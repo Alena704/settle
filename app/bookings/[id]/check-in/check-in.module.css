@@ -1,4 +1,4 @@
-.page { width: min(100%, 390px); min-height: 100svh; margin: 0 auto; padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px)); overflow-x: clip; background: var(--color-background-grey); color: var(--color-black-main); }
+.page { width: min(100%, 390px); min-height: 100svh; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top, 0px)) 20px calc(20px + env(safe-area-inset-bottom, 0px)); overflow-x: clip; background: var(--color-background-grey); color: var(--color-black-main); }
 .layout { display: flex; width: 100%; max-width: 350px; min-height: calc(100svh - 30px); margin: 0 auto; flex-direction: column; justify-content: space-between; gap: var(--spacing-gap-group); }
 .topContent { display: flex; flex-direction: column; gap: var(--spacing-gap-group); }
 .screenContent { display: flex; flex-direction: column; gap: var(--spacing-gap-element); }

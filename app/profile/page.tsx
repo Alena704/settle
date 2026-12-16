@@ -30,19 +30,6 @@ const profileSections = [
   },
 ];
 
-function StatusBar() {
-  return (
-    <div className={styles.statusBar} aria-hidden="true">
-      <span className={styles.statusTime}>9:41</span>
-      <span className={styles.statusIndicators}>
-        <span className={styles.cellBars}><i /><i /><i /><i /></span>
-        <Image src="/assets/auth/wifi.svg" alt="" width={20} height={14} />
-        <span className={styles.battery}><i /></span>
-      </span>
-    </div>
-  );
-}
-
 export default async function ProfilePage() {
   const { supabase, user } = await requireUser();
   if (!user) redirect("/");
@@ -60,7 +47,6 @@ export default async function ProfilePage() {
     <main className={styles.screen}>
       <div className={styles.scrollArea}>
         <div className={styles.content}>
-          <StatusBar />
           <h1 className={styles.pageTitle}>ПРОФИЛЬ</h1>
 
           <div className={styles.accountCard}>

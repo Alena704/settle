@@ -123,26 +123,10 @@
 }
 .mapFallback p { max-width: 290px; margin: 0; font-size: var(--text-body-m-regular); line-height: 1.4; }
 
-.statusBar {
-  position: absolute;
-  z-index: 5;
-  top: 10px;
-  left: 20px;
-  display: flex;
-  width: calc(100% - 40px);
-  height: 28px;
-  justify-content: space-between;
-  pointer-events: none;
-}
-.statusBar > span:last-child { display: flex; align-items: center; gap: 11px; }
-.statusBar > span:last-child > img { width: 19px; height: 14px; }
-.statusBar :global(.status-time),
-.statusBar :global(.status-indicators) { color: var(--color-black-main); }
-
 .header {
   position: absolute;
   z-index: 5;
-  top: 56px;
+  top: calc(16px + env(safe-area-inset-top, 0px));
   left: 20px;
   display: flex;
   width: calc(100% - 40px);
@@ -164,7 +148,7 @@
 .back {
   position: absolute;
   z-index: 7;
-  top: 56px;
+  top: calc(16px + env(safe-area-inset-top, 0px));
   left: 16px;
   display: flex;
   width: 36px;
@@ -212,12 +196,6 @@
 .sheetCompact { max-height: 58%; }
 .handleButton { display: grid; width: 100%; height: 16px; flex: 0 0 16px; place-items: center; margin: 0 0 var(--spacing-gap-small); padding: 0; border: 0; background: transparent; cursor: grab; touch-action: none; }
 .handleButton:active { cursor: grabbing; }
-.handle {
-  width: 48px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--color-grey-dark);
-}
 .sheetContent { min-height: 0; flex: 1 1 auto; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
 .sheetContent::-webkit-scrollbar { display: none; }
 .sheetWithRoute .sheetContent { flex: 1 1 auto; }
@@ -282,7 +260,6 @@
 .pageError { padding: 24px; color: var(--color-danger); }
 
 @media (max-width: 389px) {
-  .statusBar { left: 16px; width: calc(100% - 32px); }
   .header { left: 16px; width: calc(100% - 32px); }
   .sheet { padding-inline: 16px; }
   .bottomAction,

@@ -9,19 +9,6 @@ import { getEntranceGuideDemoData } from "@/lib/bookings/entrance-guide-demo-dat
 import { getHotelEntryHref } from "@/lib/bookings/routes";
 import styles from "./entrance.module.css";
 
-function StatusBar() {
-  return (
-    <div className={`status-bar ${styles.statusBar}`} aria-hidden="true">
-      <span className="status-time">9:41</span>
-      <span className="status-indicators">
-        <span className="cell-bars"><i /><i /><i /><i /></span>
-        <Image src="/assets/bookings/details/wifi.svg" alt="" width={19} height={14} />
-        <span className="battery"><i /></span>
-      </span>
-    </div>
-  );
-}
-
 export default async function EntranceDirectionsPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const { user, role } = await requireUser();
@@ -40,7 +27,6 @@ export default async function EntranceDirectionsPage({ params }: { params: Promi
 
   return (
     <main className={styles.page}>
-      <StatusBar />
       <div className={styles.layout}>
         <header className={styles.header}>
           <Link className={styles.backLink} href={`/bookings/${id}`} aria-label="Вернуться к деталям бронирования">

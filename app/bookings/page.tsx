@@ -6,19 +6,6 @@ import { LogoutButton } from "@/components/auth/logout-button";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import styles from "./bookings.module.css";
 
-function StatusBar() {
-  return (
-    <div className={`status-bar ${styles.statusBar}`} aria-hidden="true">
-      <span className="status-time">9:41</span>
-      <span className="status-indicators">
-        <span className="cell-bars"><i /><i /><i /><i /></span>
-        <Image src="/assets/auth/wifi.svg" alt="" width={20} height={14} />
-        <span className="battery"><i /></span>
-      </span>
-    </div>
-  );
-}
-
 export default async function BookingsPage() {
   const { user, role, supabase } = await requireUser();
   if (!user) redirect("/");
@@ -45,7 +32,6 @@ export default async function BookingsPage() {
             </div>
             <div className={styles.backdropShade} />
           </div>
-          <StatusBar />
           <div className={styles.heroInner}>
             <header className={styles.header}>
               <Image className={styles.logo} src="/assets/bookings/logo.svg?v=2" alt="Settle" width={32} height={32} priority />
