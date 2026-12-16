@@ -26,6 +26,11 @@ describe("Settle check-in assistant input", () => {
     expect(CHECKIN_ASSISTANT_PROMPT).toContain("Не обещай офлайн-доступ");
     expect(CHECKIN_ASSISTANT_PROMPT).toContain("УТОЧНИ");
   });
+  it("uses only implemented clarification examples for a confused guest", () => {
+    expect(CHECKIN_ASSISTANT_PROMPT).toContain("Не получается найти вход?");
+    expect(CHECKIN_ASSISTANT_PROMPT).toContain("Не понимаешь, как найти номер?");
+    expect(CHECKIN_ASSISTANT_PROMPT).toContain("НЕ ПРЕДЛАГАЙ список выдуманных этапов");
+  });
   it("avoids hallucinated physical keys, readers and Markdown artifacts", () => {
     expect(CHECKIN_ASSISTANT_PROMPT).toContain("с физическим ключом, считывателем");
     expect(CHECKIN_ASSISTANT_PROMPT).toContain("без Markdown");
