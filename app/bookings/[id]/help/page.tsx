@@ -5,8 +5,10 @@ import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import CheckinAssistant from "@/components/bookings/checkin-assistant";
 import styles from "./page.module.css";
 
-export default async function BookingHelpPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function BookingHelpPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ llm?: string }> }) {
   const { id } = await params;
+  const { llm } = await searchParams;
+  const demoState = llm === "loading" || llm === "error" || llm === "timeout" ? llm : undefined;
   const { user, role } = await requireUser();
   if (!user) redirect("/");
   if (role === "admin") redirect("/admin/bookings");
@@ -22,7 +24,7 @@ export default async function BookingHelpPage({ params }: { params: Promise<{ id
         <h1>Помощь</h1>
       </header>
       <div className={styles.content}>
-        <CheckinAssistant bookingId={id} />
+        <CheckinAssistant bookingId={id} demoState={demoState} />
         <section className={styles.contact}>
           <h2>Нужна помощь сотрудника?</h2>
           <p>Если проблема не решается, свяжись с отелем напрямую.</p>

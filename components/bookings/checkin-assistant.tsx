@@ -4,7 +4,7 @@ import { useState } from "react";
 import styles from "./checkin-assistant.module.css";
 import { ASSISTANT_SUGGESTIONS } from "@/lib/assistant/checkin";
 
-export default function CheckinAssistant({ bookingId }: { bookingId: string }) {
+export default function CheckinAssistant({ bookingId, demoState }: { bookingId: string; demoState?: "loading" | "error" | "timeout" }) {
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   const [error, setError] = useState("");
@@ -61,7 +61,11 @@ export default function CheckinAssistant({ bookingId }: { bookingId: string }) {
         <button className={styles.submit} disabled={loading || !question.trim()} type="submit">{loading ? "Подбираю решение..." : "Получить помощь ↗"}</button>
       </form>
 
-      <div className={styles.response} aria-live="polite" aria-busy={loading}>
+      {demoState && <div className={styles.demoNote}>Демонстрация состояния: {demoState === "loading" ? "ожидание" : demoState === "error" ? "ошибка" : "таймаут"}</div>}
+      <div className={styles.response} aria-live="polite" aria-busy={loading || demoState === "loading"}>
+        {demoState === "loading" && <p role="status">Помощник готовит ответ...</p>}
+        {demoState === "error" && <p role="alert" className={styles.error}>Не удалось получить ответ от модели. Попробуйте позже.</p>}
+        {demoState === "timeout" && <p role="alert" className={styles.error}>Ответ занимает слишком много времени. Попробуйте еще раз.</p>}
         {loading && <p role="status">Помощник готовит ответ...</p>}
         {error && <p role="alert" className={styles.error}>{error}</p>}
         {answer && <><strong>Что можно сделать</strong><p className={styles.answer}>{answer}</p></>}
