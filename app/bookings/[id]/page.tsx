@@ -304,6 +304,10 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
           </>
         )}
 
+        <Link className={styles.assistantLink} href={`/bookings/${id}/help`}>
+          <span><strong>Не получается заселиться?</strong><small>Спросить ИИ-помощника Settle</small></span>
+          <span aria-hidden="true">↗</span>
+        </Link>
       </div>
     </main>
   );

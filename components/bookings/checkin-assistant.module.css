@@ -1,0 +1,17 @@
+.panel { display: flex; flex-direction: column; gap: 16px; width: 350px; padding: 20px 16px; background: var(--color-white-main); color: var(--color-black-main); }
+.badge { width: fit-content; padding: 5px 8px; background: var(--color-green-light); font-size: 11px; font-weight: 600; letter-spacing: -.3px; }
+.panel h2 { margin: 0; font-size: 24px; font-weight: 700; line-height: 1.12; letter-spacing: -.8px; }
+.description { margin: 0; font-size: 13px; line-height: 1.5; color: var(--color-black-light); }
+.suggestions { display: flex; flex-wrap: wrap; gap: 7px; }
+.suggestion { border: 1px solid #d5d5d5; padding: 9px 10px; text-align: left; background: #f5f5f5; color: inherit; font-size: 12px; cursor: pointer; }
+.suggestion:disabled { opacity: .5; cursor: wait; }
+.form { display: flex; flex-direction: column; gap: 10px; }
+.form label { font-size: 13px; font-weight: 600; }
+.form textarea { width: 100%; resize: vertical; padding: 12px; border: 1px solid #bcbcbc; background: #fafafa; color: inherit; font: inherit; font-size: 13px; line-height: 1.5; }
+.submit { min-height: 44px; border: 0; padding: 12px; background: var(--color-black-main); color: white; font-size: 14px; font-weight: 600; cursor: pointer; }
+.submit:disabled { opacity: .5; cursor: not-allowed; }
+.response { min-height: 8px; font-size: 13px; line-height: 1.55; }
+.response p { margin: 8px 0 0; }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { color: #a52121; }
+.notice { padding-top: 12px; border-top: 1px solid #e8e8e8; margin: 0; font-size: 11px; line-height: 1.5; color: #626262; }
