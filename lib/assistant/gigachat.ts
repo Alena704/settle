@@ -79,7 +79,7 @@ export async function askGigaChat(question: string): Promise<string> {
       "Accept": "application/json",
     },
     body: JSON.stringify({
-      model: process.env.GIGACHAT_MODEL || "GigaChat",
+      model: process.env.GIGACHAT_MODEL || "GigaChat-3-Ultra",
       stream: false,
       temperature: 0.2,
       max_tokens: 350,
@@ -92,7 +92,7 @@ export async function askGigaChat(question: string): Promise<string> {
   if (!completionResponse.ok) {
     if (completionResponse.status === 401 || completionResponse.status === 403) throw new AssistantProviderError(502, "GigaChat отклонил запрос модели. Проверьте тариф и доступ.");
     if (completionResponse.status === 429) throw new AssistantProviderError(503, "Исчерпан лимит обращений к модели GigaChat.");
-    throw new AssistantProviderError(502, "Модель GigaChat не ответила (HTTP " + completionResponse.status + ").");
+    throw new AssistantProviderError(502, completionResponse.status === 404 ? "Модель GigaChat недоступна для этого API-ключа (HTTP 404). Проверьте доступные модели в Сбер Developer Studio." : "Модель GigaChat не ответила (HTTP " + completionResponse.status + ").");
   }
   const completion = (await completionResponse.json()) as CompletionResponse;
   const answer = completion.choices?.[0]?.message?.content?.trim();
