@@ -19,7 +19,7 @@
     "test:watch": "vitest",
     "pretest:e2e": "node scripts/check-local-ports.mjs 3100 3101",
     "test:e2e": "playwright test",
-    "test:e2e:full": "node scripts/require-full-e2e-env.mjs && playwright test --reporter=list"
+    "test:e2e:full": "node scripts/require-full-e2e-env.mjs && node scripts/assert-full-e2e-result.mjs"
   },
   "dependencies": {
     "@radix-ui/react-slot": "1.2.3",
