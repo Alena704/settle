@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import styles from "./checkin-assistant.module.css";
 import { ASSISTANT_SUGGESTIONS } from "@/lib/assistant/checkin";
 
@@ -51,14 +52,14 @@ export default function CheckinAssistant({ bookingId, demoState }: { bookingId: 
 
       <div className={styles.suggestions} aria-label="Примеры вопросов">
         {ASSISTANT_SUGGESTIONS.map((item) => (
-          <button type="button" className={styles.suggestion} key={item} disabled={loading} onClick={() => void submit(item)}>{item}</button>
+          <button type="button" className={styles.suggestion} key={item} disabled={loading} onClick={() => void submit(item)}><Image src="/assets/bookings/entrance/route-arrow.svg" alt="" width={24} height={24} /><span>{item}</span></button>
         ))}
       </div>
 
       <form className={styles.form} onSubmit={(event) => { event.preventDefault(); void submit(question); }}>
         <label htmlFor="assistant-question">Твой вопрос</label>
         <textarea id="assistant-question" value={question} onChange={(event) => setQuestion(event.target.value)} maxLength={700} rows={4} placeholder="Например, не могу найти вход..." disabled={loading} />
-        <button className={styles.submit} disabled={loading || !question.trim()} type="submit">{loading ? "Подбираю решение..." : "Получить помощь ↗"}</button>
+        <button className={styles.submit} disabled={loading || !question.trim()} type="submit"><Image src="/assets/bookings/entrance/arrival-arrow.svg" alt="" width={24} height={24} /><span>{loading ? "Подбираю решение..." : "Получить помощь"}</span></button>
       </form>
 
       {demoState && <div className={styles.demoNote}>Демонстрация состояния: {demoState === "loading" ? "ожидание" : demoState === "error" ? "ошибка" : "таймаут"}</div>}

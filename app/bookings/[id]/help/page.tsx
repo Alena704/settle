@@ -29,8 +29,8 @@ export default async function BookingHelpPage({ params, searchParams }: { params
           <h2>Нужна помощь сотрудника?</h2>
           <p>Если проблема не решается, свяжись с отелем напрямую.</p>
           {bookings[0].hotel.contact_phone
-            ? <a href={`tel:${bookings[0].hotel.contact_phone}`}>Позвонить в отель ↗</a>
-            : <Link href={`/bookings/${id}`}>Открыть карточку бронирования ↗</Link>}
+            ? <a href={`tel:${bookings[0].hotel.contact_phone}`}><Image src="/assets/bookings/entrance/arrival-arrow.svg" width={24} height={24} alt="" />Позвонить в отель</a>
+            : <Link href={`/bookings/${id}`}><Image src="/assets/bookings/entrance/arrival-arrow.svg" width={24} height={24} alt="" />Открыть бронирование</Link>}
         </section>
       </div>
     </main>

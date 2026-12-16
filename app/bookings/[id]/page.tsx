@@ -306,7 +306,7 @@ export default async function BookingDetailsPage({ params }: { params: Promise<{
 
         <Link className={styles.assistantLink} href={`/bookings/${id}/help`}>
           <span><strong>Не получается заселиться?</strong><small>Спросить ИИ-помощника Settle</small></span>
-          <span aria-hidden="true">↗</span>
+          <Image className={styles.assistantLinkArrow} src="/assets/bookings/details/arrow-right.svg" alt="" width={32} height={32} />
         </Link>
       </div>
     </main>

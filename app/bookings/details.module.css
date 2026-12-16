@@ -143,9 +143,10 @@
   .contactAction { padding-inline: 4px; font-size: 13px; }
 }
 
-/* Entry point for the optional, isolated LLM help flow. */
-.assistantLink { display: flex; width: 350px; min-height: 70px; justify-content: space-between; align-items: center; padding: 16px; background: var(--color-green-light); color: var(--color-black-main); text-decoration: none; }
-.assistantLink > span:first-child { display: flex; flex-direction: column; gap: 4px; }
+/* Entry point for the optional assistant, matching the dark Settle action style. */
+.assistantLink { display: flex; width: 350px; max-width: 100%; min-height: 72px; justify-content: space-between; align-items: center; gap: 12px; padding: 16px; background: var(--color-black-main); color: var(--color-white-main); text-decoration: none; }
+.assistantLink > span:first-child { display: flex; min-width: 0; flex-direction: column; gap: 4px; }
 .assistantLink strong { font-size: 14px; letter-spacing: -.4px; }
-.assistantLink small { font-size: 12px; opacity: .75; }
-.assistantLink > span:last-child { font-size: 24px; }
+.assistantLink small { font-size: 12px; opacity: .8; }
+.assistantLinkArrow { display: block; width: 32px; height: 32px; flex: 0 0 32px; filter: brightness(0) invert(1); }
+@media (max-width: 389px) { .assistantLink { width: 100%; } }
