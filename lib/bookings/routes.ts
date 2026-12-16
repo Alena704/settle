@@ -6,6 +6,10 @@ export function getRoomSearchHref(bookingId: string) {
   return `/bookings/${encodeURIComponent(bookingId)}/room`;
 }
 
+export function getRoomArHref(bookingId: string) {
+  return `${getRoomSearchHref(bookingId)}/ar`;
+}
+
 export function getRoomOpenHref(bookingId: string) {
   return `${getRoomSearchHref(bookingId)}/open`;
 }

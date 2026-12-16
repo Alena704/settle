@@ -5,8 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { OutdoorRouteArNavigation } from "@/components/bookings/outdoor-route-ar-navigation";
 import styles from "@/app/bookings/[id]/entrance/route/route.module.css";
 import { confirmsHotelArrival } from "@/lib/bookings/arrival";
+import { getExpandedSheetStateFromDrag } from "@/lib/bookings/route-sheet";
 import { formatRouteDuration, formatRouteInstruction } from "@/lib/bookings/route-format";
 import { getHotelEntryHref } from "@/lib/bookings/routes";
 
@@ -105,6 +107,8 @@ export function HotelRouteMap({
   const [currentPosition, setCurrentPosition] = useState<LatLng | null>(null);
   const [routeLine, setRouteLine] = useState<LatLng[] | null>(null);
   const [summary, setSummary] = useState<RouteSummary | null>(null);
+  const [sheetExpanded, setSheetExpanded] = useState(testMode);
+  const [outdoorArActive, setOutdoorArActive] = useState(false);
   const [destinationReady, setDestinationReady] = useState(false);
   const [recenterRequest, setRecenterRequest] = useState(0);
   const watchIdRef = useRef<number | null>(null);
@@ -114,6 +118,9 @@ export function HotelRouteMap({
   const lastRouteOriginRef = useRef<LatLng | null>(null);
   const lastRouteRequestAtRef = useRef(0);
   const arrivalHandledRef = useRef(false);
+  const sheetPointerStartYRef = useRef<number | null>(null);
+  const sheetWasDraggedRef = useRef(false);
+  const outdoorArButtonRef = useRef<HTMLButtonElement>(null);
 
   const apiUrl = `/api/bookings/${encodeURIComponent(bookingId)}/route${testMode ? "?testMode=1" : ""}`;
 
@@ -127,6 +134,7 @@ export function HotelRouteMap({
     const data = await response.json() as RouteApiResponse;
     if (!response.ok) {
       const error = data.error ?? "route-service-error";
+      if (error === "invalid-origin") throw new Error("Не удалось подключиться к карте. Обновите страницу и попробуйте снова.");
       if (error === "missing-api-key") throw new Error("Сервис маршрутов временно недоступен.");
       if (error === "booking-not-found") throw new Error("Бронирование не найдено или недоступно для этого аккаунта.");
       if (error === "origin-not-found") throw new Error("Не удалось найти начальный адрес. Уточните адрес и попробуйте снова.");
@@ -265,6 +273,11 @@ export function HotelRouteMap({
 
   useEffect(() => {
     let active = true;
+    if (destinationCoordinates) {
+      setDestinationReady(true);
+      setRouteState("ready");
+      return () => { active = false; };
+    }
     void readApiResponse().then((data) => {
       if (!active || !data.destination) return;
       setDestinationPoint([data.destination.coordinates[1], data.destination.coordinates[0]]);
@@ -278,7 +291,7 @@ export function HotelRouteMap({
       setMessage(error instanceof Error ? error.message : "Не удалось загрузить карту.");
     });
     return () => { active = false; };
-  }, [readApiResponse]);
+  }, [destinationCoordinates, readApiResponse]);
 
   useEffect(() => {
     if (testMode || !destinationReady || watchStartedRef.current) return;
@@ -355,9 +368,40 @@ export function HotelRouteMap({
   const isLocationError = routeError === "location";
   const hasCompactError = Boolean(routeError) || routeState === "offline";
 
+  const onSheetPointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    sheetPointerStartYRef.current = event.clientY;
+    sheetWasDraggedRef.current = false;
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const onSheetPointerMove = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const startY = sheetPointerStartYRef.current;
+    if (startY !== null && Math.abs(event.clientY - startY) > 8) sheetWasDraggedRef.current = true;
+  };
+  const onSheetPointerUp = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const startY = sheetPointerStartYRef.current;
+    if (startY === null) return;
+    const deltaY = event.clientY - startY;
+    if (Math.abs(deltaY) >= 28) {
+      setSheetExpanded((current) => getExpandedSheetStateFromDrag(deltaY, current));
+      sheetWasDraggedRef.current = true;
+    }
+    sheetPointerStartYRef.current = null;
+  };
+  const toggleSheet = () => {
+    if (sheetWasDraggedRef.current) {
+      sheetWasDraggedRef.current = false;
+      return;
+    }
+    setSheetExpanded((expanded) => !expanded);
+  };
+  const closeOutdoorAr = useCallback(() => {
+    setOutdoorArActive(false);
+    window.requestAnimationFrame(() => outdoorArButtonRef.current?.focus());
+  }, []);
+
   return (
     <>
-      <section className={styles.mapArea} aria-label={`Карта маршрута до отеля ${hotelName}`}>
+      <section className={styles.mapArea} aria-label={`Карта маршрута до отеля ${hotelName}`} aria-hidden={outdoorArActive}>
         {destinationPoint ? (
           <LeafletRouteMap
             destination={destinationPoint}
@@ -375,10 +419,6 @@ export function HotelRouteMap({
         </span>
         {routeState === "offline" && <div className={styles.mapFallback}><p>{message || "Нет подключения к интернету. Карта и маршрут временно недоступны."}</p></div>}
         {routeState === "error" && !destinationPoint && <div className={styles.mapFallback}><p role="alert">{message}</p></div>}
-        <div className={`status-bar ${styles.statusBar}`} aria-hidden="true">
-          <span className="status-time">9:41</span>
-          <span className="status-indicators"><span className="cell-bars"><i /><i /><i /><i /></span><Image src="/assets/bookings/details/wifi.svg" alt="" width={19} height={14} /><span className="battery"><i /></span></span>
-        </div>
         <header className={styles.header}><h1>Расположение на карте</h1></header>
         <Link className={styles.back} href={backHref} aria-label="Вернуться к поиску входа"><Image src="/assets/bookings/details/back-arrow.svg" alt="" width={32} height={32} /></Link>
         {destinationPoint && <button className={styles.recenter} type="button" onClick={recenterMap} aria-label="Определить мое местоположение" disabled={routeState === "locating" || routeState === "building"}>
@@ -386,9 +426,20 @@ export function HotelRouteMap({
         </button>}
       </section>
 
-      <section className={`${styles.sheet} ${summary ? styles.sheetWithRoute : ""} ${!summary && hasCompactError ? styles.sheetCompact : ""}`} aria-labelledby="route-title">
-        <span className={styles.handle} aria-hidden="true" />
-        <div className={styles.sheetContent}>
+      <section className={`${styles.sheet} ${summary ? styles.sheetWithRoute : ""} ${sheetExpanded ? styles.sheetExpanded : styles.sheetCollapsed} ${!summary && hasCompactError ? styles.sheetCompact : ""}`} aria-labelledby="route-title" aria-hidden={outdoorArActive}>
+        <button
+          className={styles.handleButton}
+          type="button"
+          aria-expanded={sheetExpanded}
+          aria-controls="route-sheet-content"
+          aria-label={sheetExpanded ? "Свернуть инструкции маршрута" : "Развернуть инструкции маршрута"}
+          onClick={toggleSheet}
+          onPointerDown={onSheetPointerDown}
+          onPointerMove={onSheetPointerMove}
+          onPointerUp={onSheetPointerUp}
+          onPointerCancel={() => { sheetPointerStartYRef.current = null; }}
+        ><span className="sheet-drag-indicator" aria-hidden="true" /></button>
+        <div className={styles.sheetContent} id="route-sheet-content">
           {testMode && <span className={styles.testBadge}>Тестовый режим</span>}
           {isPermissionError ? (
             <div className={styles.locationError}>
@@ -407,9 +458,13 @@ export function HotelRouteMap({
             </div>
           )}
 
+          {summary && !sheetExpanded && summary.steps[0] && (
+            <p className={styles.collapsedHint}>{formatRouteInstruction(summary.steps[0].action, summary.steps[0].street)}</p>
+          )}
+
           {summary && (
-            <div className={styles.instructions} aria-live="polite">
-              {summary.steps.length ? summary.steps.slice(0, 8).map((step, index) => <div className={styles.stepGroup} key={`${step.street}-${index}`}>
+            <div className={styles.instructions} aria-label="Пошаговые инструкции маршрута" aria-live="polite">
+              {summary.steps.length ? summary.steps.map((step, index) => <div className={styles.stepGroup} key={`${step.street}-${index}`}>
                 <div className={`${styles.step} ${index === 0 ? styles.stepFirst : ""}`}><span className={styles.stepMark} aria-hidden="true" /><p>{formatRouteInstruction(step.action, step.street)}</p></div>
               </div>) : <p className={styles.emptyState}>Маршрут показан на карте. Пошаговые указания для него не предоставлены сервисом.</p>}
             </div>
@@ -429,8 +484,8 @@ export function HotelRouteMap({
         </div>
 
         {summary ? (
-          <button className={styles.bottomAction} type="button">
-            <Image src="/assets/bookings/arrow-right.svg" alt="" width={24} height={24} />
+          <button ref={outdoorArButtonRef} className={styles.bottomAction} type="button" onClick={() => setOutdoorArActive(true)} disabled={!summary.steps.length} aria-label="Включить демонстрационную AR-навигацию до отеля">
+            <Image src="/assets/bookings/entrance/arrival-arrow.svg" alt="" width={24} height={24} />
             <span>Включить AR-навигацию</span>
           </button>
         ) : (routeState === "error" || routeState === "offline") && !testMode ? (
@@ -440,6 +495,12 @@ export function HotelRouteMap({
           </button>
         ) : null}
       </section>
+      {outdoorArActive && summary && <OutdoorRouteArNavigation
+        steps={summary.steps.map((step) => formatRouteInstruction(step.action, step.street))}
+        distance={summary.distance}
+        duration={summary.duration}
+        onClose={closeOutdoorAr}
+      />}
     </>
   );
 }

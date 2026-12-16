@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { notFound, redirect } from "next/navigation";
 import { CornerMarks } from "@/components/bookings/corner-marks";
-import { RoomFlowHeader, RoomFlowStatusBar } from "@/components/bookings/room-flow-components";
+import { RoomFlowHeader } from "@/components/bookings/room-flow-components";
 import { WifiCopyField } from "@/components/bookings/wifi-copy-field";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import { getCheckInHref } from "@/lib/bookings/routes";
@@ -16,7 +16,7 @@ export default async function BookingWifiPage({ params }: { params: Promise<{ id
   if (role === "admin") redirect(`/admin/bookings/${id}`);
 
   const { bookings, error } = await fetchBookingViews({ guestId: user.id, bookingId: id });
-  if (error) return <main className={styles.page}><RoomFlowStatusBar /><p className={styles.error} role="alert">{error}</p></main>;
+  if (error) return <main className={styles.page}><p className={styles.error} role="alert">{error}</p></main>;
   const booking = bookings[0];
   if (!booking?.hotel) notFound();
 
@@ -33,7 +33,7 @@ export default async function BookingWifiPage({ params }: { params: Promise<{ id
   return (
     <main className={styles.page}>
       <div className={styles.layout}>
-        <RoomFlowStatusBar />
+
         <RoomFlowHeader title="Wi-Fi" backHref={getCheckInHref(id)} backLabel="Вернуться к заселению" />
 
         <section className={styles.intro}>

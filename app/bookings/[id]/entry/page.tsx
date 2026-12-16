@@ -1,26 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
-import { CornerMarks } from "@/components/bookings/corner-marks";
 import { Button } from "@/components/ui/button";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import { getRoomSearchHref } from "@/lib/bookings/routes";
 import styles from "./entry.module.css";
 
 const ENTRY_INSTRUCTIONS = "Подойдите к главному входу и откройте дверь с помощью приложения. Дверь оборудована электронным замком. Нажмите кнопку ниже, чтобы открыть вход.";
-
-function StatusBar() {
-  return (
-    <div className={`status-bar ${styles.statusBar}`} aria-hidden="true">
-      <span className="status-time">9:41</span>
-      <span className="status-indicators">
-        <span className="cell-bars"><i /><i /><i /><i /></span>
-        <Image src="/assets/bookings/details/wifi.svg" alt="" width={19} height={14} />
-        <span className="battery"><i /></span>
-      </span>
-    </div>
-  );
-}
 
 export default async function HotelEntryPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -32,7 +18,6 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
   if (error) {
     return (
       <main className={styles.page}>
-        <StatusBar />
         <div className={styles.errorLayout}>
           <Link className={styles.backLink} href={`/bookings/${id}/entrance`} aria-label="Вернуться к поиску входа">
             <Image src="/assets/bookings/details/back-arrow.svg" alt="" width={32} height={32} />
@@ -49,7 +34,6 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
 
   return (
     <main className={styles.page}>
-      <StatusBar />
       <div className={styles.layout}>
         <div className={styles.topContent}>
           <header className={styles.header}>
@@ -69,14 +53,6 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
             <div className={styles.mainContent}>
               <div className={styles.illustrationAndInstructions}>
                 <section className={styles.illustrationFrame} aria-label={`Вход в отель ${hotel.name}`}>
-                  <CornerMarks
-                    classNames={{
-                      topLeft: `${styles.corner} ${styles.cornerTopLeft}`,
-                      topRight: `${styles.corner} ${styles.cornerTopRight}`,
-                      bottomLeft: `${styles.corner} ${styles.cornerBottomLeft}`,
-                      bottomRight: `${styles.corner} ${styles.cornerBottomRight}`,
-                    }}
-                  />
                   <Image
                     className={styles.illustration}
                     src="/assets/bookings/hotel-entry/door-illustration.png"
@@ -86,6 +62,12 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
                     priority
                     unoptimized
                   />
+                  <div className={styles.cornerFrame} aria-hidden="true">
+                    <span className={`${styles.corner} ${styles.cornerTopLeft}`} />
+                    <span className={`${styles.corner} ${styles.cornerTopRight}`} />
+                    <span className={`${styles.corner} ${styles.cornerBottomLeft}`} />
+                    <span className={`${styles.corner} ${styles.cornerBottomRight}`} />
+                  </div>
                 </section>
 
                 <p className={styles.instructions}>{ENTRY_INSTRUCTIONS}</p>

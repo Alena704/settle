@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CornerMarks } from "@/components/bookings/corner-marks";
 import { Button } from "@/components/ui/button";
-import { RoomFlowHeader, RoomFlowStatusBar, RoomFlowSteps } from "@/components/bookings/room-flow-components";
+import { RoomFlowHeader, RoomFlowSteps } from "@/components/bookings/room-flow-components";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
 import { getCheckInHref, getRoomOpenHref, getWifiHref } from "@/lib/bookings/routes";
 import styles from "./check-in.module.css";
@@ -15,7 +15,7 @@ export default async function CheckInPage({ params }: { params: Promise<{ id: st
   if (role === "admin") redirect(`/admin/bookings/${id}`);
 
   const { bookings, error } = await fetchBookingViews({ guestId: user.id, bookingId: id });
-  if (error) return <main className={styles.page}><RoomFlowStatusBar /><p className={styles.error} role="alert">{error}</p></main>;
+  if (error) return <main className={styles.page}><p className={styles.error} role="alert">{error}</p></main>;
   const booking = bookings[0];
   if (!booking?.hotel) notFound();
   if (booking.record.status !== "checked_in") redirect(getRoomOpenHref(id));
@@ -26,7 +26,7 @@ export default async function CheckInPage({ params }: { params: Promise<{ id: st
     <main className={styles.page}>
       <div className={styles.layout}>
         <div className={styles.topContent}>
-          <RoomFlowStatusBar />
+
           <div className={styles.screenContent}>
             <RoomFlowHeader title="Вы заселились" backHref={getRoomOpenHref(id)} backLabel="Вернуться к открытию номера" />
             <div className={styles.checkInContent}>

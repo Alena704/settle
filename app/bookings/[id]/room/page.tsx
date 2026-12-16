@@ -2,9 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { RoomFlowHeader, RoomFlowSteps, RoomFlowStatusBar, RoomHelpLink, RoomInfoCard } from "@/components/bookings/room-flow-components";
+import { RoomFlowHeader, RoomFlowSteps, RoomHelpLink, RoomInfoCard } from "@/components/bookings/room-flow-components";
 import { fetchBookingViews, requireUser } from "@/lib/bookings/data";
-import { getRoomOpenHref, getHotelEntryHref } from "@/lib/bookings/routes";
+import { getHotelEntryHref, getRoomArHref, getRoomOpenHref } from "@/lib/bookings/routes";
 import { getRoomWayfindingDemo } from "@/lib/bookings/room-guide-demo-data";
 import styles from "./room-search.module.css";
 
@@ -15,7 +15,7 @@ export default async function RoomSearchPage({ params }: { params: Promise<{ id:
   if (role === "admin") redirect(`/admin/bookings/${id}`);
 
   const { bookings, error } = await fetchBookingViews({ guestId: user.id, bookingId: id });
-  if (error) return <main className={styles.page}><RoomFlowStatusBar /><p className={styles.error} role="alert">{error}</p></main>;
+  if (error) return <main className={styles.page}><p className={styles.error} role="alert">{error}</p></main>;
   const booking = bookings[0];
   if (!booking?.hotel) notFound();
 
@@ -24,7 +24,7 @@ export default async function RoomSearchPage({ params }: { params: Promise<{ id:
 
   return (
     <main className={styles.page}>
-      <RoomFlowStatusBar />
+
       <div className={styles.layout}>
         <div className={styles.topContent}>
           <RoomFlowHeader title="Как найти номер" backHref={getHotelEntryHref(id)} backLabel="Вернуться ко входу в отель" />
@@ -62,10 +62,19 @@ export default async function RoomSearchPage({ params }: { params: Promise<{ id:
       </div>
 
       <div className={styles.actions}>
-        <Button type="button" variant="outline" className={styles.arButton} disabled>
-          <Image src="/assets/bookings/room/ar-arrow.svg" alt="" width={24} height={24} />
-          <span>Включить AR-навигацию</span>
-        </Button>
+        {wayfinding ? (
+          <Button asChild variant="outline" className={styles.arButton}>
+            <Link href={getRoomArHref(id)} aria-label="Включить AR-навигацию">
+              <Image src="/assets/bookings/room/ar-arrow.svg" alt="" width={24} height={24} />
+              <span>Включить AR-навигацию</span>
+            </Link>
+          </Button>
+        ) : (
+          <Button type="button" variant="outline" className={styles.arButton} disabled>
+            <Image src="/assets/bookings/room/ar-arrow.svg" alt="" width={24} height={24} />
+            <span>Включить AR-навигацию</span>
+          </Button>
+        )}
         <Button asChild className={styles.confirmButton}>
           <Link href={getRoomOpenHref(id)} aria-label="Я у номера">
             <Image src="/assets/bookings/entrance/arrival-arrow.svg" alt="" width={24} height={24} />

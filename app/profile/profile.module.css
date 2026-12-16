@@ -1,20 +1,7 @@
 .screen { position: relative; width: min(100%, 390px); height: 100svh; margin-inline: auto; overflow: hidden; background: var(--color-canvas); color: var(--color-ink); }
 .scrollArea { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scrollbar-width: none; }
 .scrollArea::-webkit-scrollbar { display: none; }
-.content { display: flex; width: min(350px, calc(100% - 40px)); flex-direction: column; gap: var(--spacing-gap-group); margin: 10px auto 0; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
-.statusBar { display: flex; width: 100%; height: 28px; align-items: flex-start; justify-content: space-between; color: var(--color-ink); }
-.statusTime { margin-top: -1px; font-family: var(--font-status); font-size: 21px; font-weight: 600; line-height: 25px; letter-spacing: -.65px; }
-.statusIndicators { display: flex; height: 16px; align-items: center; gap: 7px; padding-top: var(--spacing-base-2); }
-.statusIndicators > img { display: block; opacity: .92; }
-.cellBars { display: flex; width: 20px; height: 13px; align-items: end; gap: 1.5px; }
-.cellBars i { width: 3.8px; background: var(--color-ink); }
-.cellBars i:nth-child(1) { height: 5px; }
-.cellBars i:nth-child(2) { height: 7px; }
-.cellBars i:nth-child(3) { height: 10px; }
-.cellBars i:nth-child(4) { height: 13px; }
-.battery { position: relative; display: block; width: 25px; height: 12px; border: 1.15px solid var(--color-status-muted); }
-.battery::after { position: absolute; top: 3px; right: -3px; width: 2px; height: 4px; background: var(--color-status-muted); content: ""; }
-.battery i { position: absolute; inset: 1px; background: var(--color-ink); }
+.content { display: flex; width: min(350px, calc(100% - 40px)); flex-direction: column; gap: var(--spacing-gap-group); margin: calc(20px + env(safe-area-inset-top, 0px)) auto 0; padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
 .pageTitle { margin: 0; font-family: var(--font-heading-screen); font-size: var(--text-heading-screen); font-weight: var(--text-heading-screen--font-weight); line-height: 26px; letter-spacing: -.52px; }
 .profileSection { display: flex; flex-direction: column; gap: var(--spacing-gap-element); }
 .profileSection > h2 { margin: 0; font-size: var(--text-heading-h3); font-weight: var(--text-heading-h3--font-weight); line-height: 19px; letter-spacing: -.8px; }

@@ -4,19 +4,6 @@ import { CornerMarks } from "@/components/bookings/corner-marks";
 import type { BookingRecord } from "@/lib/bookings/data";
 import styles from "./room-flow-components.module.css";
 
-export function RoomFlowStatusBar() {
-  return (
-    <div className={`status-bar ${styles.statusBar}`} aria-hidden="true">
-      <span className="status-time">9:41</span>
-      <span className="status-indicators">
-        <span className="cell-bars"><i /><i /><i /><i /></span>
-        <Image src="/assets/bookings/details/wifi.svg" alt="" width={19} height={14} />
-        <span className="battery"><i /></span>
-      </span>
-    </div>
-  );
-}
-
 export function RoomFlowHeader({ title, backHref, backLabel }: { title: string; backHref: string; backLabel: string }) {
   return (
     <header className={styles.header}>
