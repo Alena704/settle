@@ -62,10 +62,12 @@ export default async function HotelEntryPage({ params }: { params: Promise<{ id:
                     priority
                     unoptimized
                   />
-                  <span className={`${styles.corner} ${styles.cornerTopLeft}`} aria-hidden="true" />
-                  <span className={`${styles.corner} ${styles.cornerTopRight}`} aria-hidden="true" />
-                  <span className={`${styles.corner} ${styles.cornerBottomLeft}`} aria-hidden="true" />
-                  <span className={`${styles.corner} ${styles.cornerBottomRight}`} aria-hidden="true" />
+                  <div className={styles.cornerFrame} aria-hidden="true">
+                    <span className={`${styles.corner} ${styles.cornerTopLeft}`} />
+                    <span className={`${styles.corner} ${styles.cornerTopRight}`} />
+                    <span className={`${styles.corner} ${styles.cornerBottomLeft}`} />
+                    <span className={`${styles.corner} ${styles.cornerBottomRight}`} />
+                  </div>
                 </section>
 
                 <p className={styles.instructions}>{ENTRY_INSTRUCTIONS}</p>
