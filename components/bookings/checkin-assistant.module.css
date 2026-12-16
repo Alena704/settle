@@ -1,0 +1,22 @@
+.panel { display: flex; width: 100%; min-width: 0; flex-direction: column; align-items: stretch; gap: 20px; padding: var(--spacing-padding-card); background: var(--color-white-main); color: var(--color-black-main); }
+.badge { display: flex; width: fit-content; min-height: 24px; align-items: center; padding: 4px 8px; background: var(--color-green-light); font-size: var(--text-body-s-regular); font-weight: 600; letter-spacing: -.4px; }
+.panel h2 { margin: 0; font-size: 22px; font-weight: 600; line-height: 1.16; letter-spacing: -.8px; }
+.description { margin: -4px 0 0; font-size: var(--text-body-m-regular); line-height: 1.5; }
+.suggestions { display: flex; flex-direction: column; gap: var(--spacing-gap-small); }
+.suggestion { display: flex; width: 100%; min-height: 48px; align-items: center; justify-content: flex-start; gap: var(--spacing-gap-small); padding: 12px; border: 1px solid var(--color-black-main); background: var(--color-white-main); color: var(--color-black-main); font: inherit; font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); letter-spacing: -.5px; text-align: left; cursor: pointer; }
+.suggestion img { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.suggestion span { min-width: 0; }
+.suggestion:disabled { opacity: .5; cursor: wait; }
+.form { display: flex; flex-direction: column; gap: var(--spacing-gap-element); }
+.form label { font-size: var(--text-body-m-medium); font-weight: var(--text-body-m-medium--font-weight); letter-spacing: -.5px; }
+.form textarea { display: block; width: 100%; min-height: 104px; resize: vertical; padding: 12px; border: 1px solid var(--color-field-outline); background: var(--color-background-grey); color: var(--color-black-main); font: inherit; font-size: var(--text-body-m-regular); line-height: 1.5; }
+.form textarea::placeholder { color: var(--color-grey-dark); }
+.submit { display: flex; width: 100%; min-height: var(--spacing-button-large-height); align-items: center; justify-content: center; gap: var(--spacing-gap-tight); padding: 12px; border: 0; background: var(--color-black-main); color: var(--color-white-main); font: inherit; font-size: var(--text-button-default); font-weight: var(--text-button-default--font-weight); letter-spacing: -.8px; cursor: pointer; }
+.submit img { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.submit:disabled { background: var(--color-grey-dark); cursor: not-allowed; }
+.response { min-height: 8px; font-size: var(--text-body-m-regular); line-height: 1.55; }
+.response p { margin: 8px 0 0; }
+.answer { white-space: pre-wrap; overflow-wrap: anywhere; }
+.error { color: var(--color-danger); }
+.notice { padding-top: var(--spacing-gap-element); border-top: 1px solid var(--color-grey-light); margin: 0; font-size: var(--text-body-s-regular); line-height: 1.5; opacity: .7; }
+.demoNote { padding: 8px; background: var(--color-background-grey); font-size: var(--text-body-s-regular); opacity: .7; }
